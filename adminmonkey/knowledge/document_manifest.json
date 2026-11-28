@@ -33398,6 +33398,366 @@
       "mapped_tracks": [
         "AZ-104"
       ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/azure-resource-manager/management/lock-resources",
+      "sha256": "7118c5410d250ac5ef21453b302ab4eeaa696d3e43e86f51d589b6fd4d00d2b8",
+      "captured_at": "2026-11-28T18:36:44.713651+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-security-overview",
+      "sha256": "0d370e4a523e24ff94d13a997fa81aa15df7d0e2cc7a7cf6ce8a6d4030d744e5",
+      "captured_at": "2026-11-28T18:36:44.832451+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-diagnostic-logs",
+      "sha256": "cafaad4d2d273e387be95a464b106aa1117410a951a0aafa97ad29da6bdb23f1",
+      "captured_at": "2026-11-28T18:36:45.048241+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-get-started-portal",
+      "sha256": "7a0854799847f441803bc2f0916dd6733a6c888ef79b227a978fb070d3b54747",
+      "captured_at": "2026-11-28T18:36:45.189772+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-secure-data",
+      "sha256": "4bf9b0c27155a99c417d8a3ba23a5c260f19e11cc9af39d5b506d3fb3015ebc9",
+      "captured_at": "2026-11-28T18:36:45.277901+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/create-portal-availability-zone",
+      "sha256": "425e44f1c502ef8a5640209a0959dc4bab03729c60559eb2a325a753558eff5c",
+      "captured_at": "2026-11-28T18:36:45.420695+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/linux-vm-connect",
+      "sha256": "b2d4aae07d1ed2d573f2df4a5e8ef41d2f576a3fb3c52cb80e81da6325de6dbe",
+      "captured_at": "2026-11-28T18:36:45.593301+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/auto-shutdown-vm",
+      "sha256": "4d4e7b446d2bdf00d824d3bd1d267f12cd418c9e14c6a3b44928347956fa1b7d",
+      "captured_at": "2026-11-28T18:36:45.740762+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-shell/persisting-shell-storage",
+      "sha256": "60b3d0bc2068a1de58881de0d0cbe3f0ce5bab2eef0365e8b5f93d9ed054d635",
+      "captured_at": "2026-11-28T18:36:46.433912+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/plan-to-manage-costs",
+      "sha256": "c9d76c53983d8b8bf135c6f083533ad9b2666b7ea421fb08540d462a8be5951e",
+      "captured_at": "2026-11-28T18:36:46.992844+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/public-dns-overview",
+      "sha256": "217e093f15585ab8e3a8cca7718c85fab55e85a322a9f94a73f41a47124ac886",
+      "captured_at": "2026-11-28T18:36:47.104409+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/private-dns-overview",
+      "sha256": "3947318a98b1206ad783ac003ed28b97ee4605a93bb63b1d32d411892140332a",
+      "captured_at": "2026-11-28T18:36:47.181625+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview",
+      "sha256": "457cdccd6f44ddc22a7858e1b8700ad176289cf37bc65299bd9af7eb7aa34aab",
+      "captured_at": "2026-11-28T18:36:47.378433+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview",
+      "sha256": "925eddb9941fecf18d0c8ad1dcb70b580d5f255e89b762ba4d4a830fc97d1666",
+      "captured_at": "2026-11-28T18:36:47.618050+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-security-policy",
+      "sha256": "c6c7c71fdf9de0f83e27f1d6d0201af58e5a17b7fe5a407ba7b9594dccf3383b",
+      "captured_at": "2026-11-28T18:36:47.858627+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-delegate-domain-azure-dns",
+      "sha256": "61d2805a92fbaf478edaa5e6271a749965128c34340f0affacd4340b69c999be",
+      "captured_at": "2026-11-28T18:36:48.161338+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/private-dns-privatednszone",
+      "sha256": "55ebc7fe2eaaa5d3d1977fce4c10b0050abdc072a2ba44f679a866ac35071d67",
+      "captured_at": "2026-11-28T18:36:48.267865+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/private-dns-autoregistration",
+      "sha256": "b9ed0f6aac231bdce1a79e32acb53a58a3ed91d03bab2a7d46da3ada1545f530",
+      "captured_at": "2026-11-28T18:36:48.439958+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/private-resolver-hybrid-dns",
+      "sha256": "8c47b7040a81a4b051e4f94f701dafab9716a15a4a5ee3338aeddfe1b5f056c0",
+      "captured_at": "2026-11-28T18:36:48.563429+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/azure-dns-private-resolver",
+      "sha256": "ea13815f7f501691544abcb2f277c6a86fbe47ab3aa6550ef2e6a765c05e72b2",
+      "captured_at": "2026-11-28T18:36:48.723696+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-alerts-metrics",
+      "sha256": "13b8d6e1e7cfe97e8bcb987db2083b7b9e7aadfa1dc491e30104294de7f4d988",
+      "captured_at": "2026-11-28T18:36:49.202548+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-for-azure-services",
+      "sha256": "9c7eacbb22a9ddabcb186b2c660ef259424625882ece623c7ec9f66f84dfbb9f",
+      "captured_at": "2026-11-28T18:36:49.454571+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/private-link-and-dns-integration-at-scale",
+      "sha256": "004a04b30e864ac29c857b7b6c6d7a960b757c19cf668a731e8f4db3a43b82d8",
+      "captured_at": "2026-11-28T18:36:49.599336+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-protect-zones-recordsets",
+      "sha256": "b81b34d2d35ee831aad7452fbb956228514b407dbb7bc810cd2300309b9d72b6",
+      "captured_at": "2026-11-28T18:36:49.822845+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-protect-private-zones-recordsets",
+      "sha256": "a0f6f8f01732a3bfc2377f0c073616f366a5dcb44ae33f8bad51ac38a7b6042b",
+      "captured_at": "2026-11-28T18:36:49.930191+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/private-resolver-reliability",
+      "sha256": "93e9f2faf3be28b747f6589d059616419456007346f583bc2b20f9a096ee08b7",
+      "captured_at": "2026-11-28T18:36:50.139632+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/tutorial-dns-private-resolver-failover",
+      "sha256": "5ae56a62dbb94a7bdfa593a3b3e7806face170cfba0241459ea38b80aed9196c",
+      "captured_at": "2026-11-28T18:36:50.327134+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-how-it-works",
+      "sha256": "1304deb39f651e8e86a9ccacb1328520f2340af8578881ffc7cb0c0d01b0df38",
+      "captured_at": "2026-11-28T18:36:50.445712+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-traffic-manager-linked-records",
+      "sha256": "a2ced151fc75d12bb3c713c89c257b593a4bc7cc709f97c918cf47291e405dc3",
+      "captured_at": "2026-11-28T18:36:50.652315+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-monitoring",
+      "sha256": "a7b47e045f32a1398614a2371940f57d8f29699e83a8afd1e1a0c897bf872b3e",
+      "captured_at": "2026-11-28T18:36:50.974021+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-configure-performance-routing-method",
+      "sha256": "27a93c67cc034194429484c5e6ebaf3475dec46780d844d7ef138c3c7297ddb1",
+      "captured_at": "2026-11-28T18:36:51.162676+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-traffic-view-overview",
+      "sha256": "e41d52b45069d0befdafa7bec107b865ca6e00f89c95b018ae2a249bb1a036e6",
+      "captured_at": "2026-11-28T18:36:51.483495+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-traffic-log-how-to",
+      "sha256": "56ebb60e84042675560b7471d050eb9367a812af7cfb5c1cec01c32cbaf93282",
+      "captured_at": "2026-11-28T18:36:51.645907+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-zones-records",
+      "sha256": "276d7906e19c5b8074ee28411ddcdeaffc0347604373fdcc561fc207c7860e68",
+      "captured_at": "2026-11-28T18:36:51.839389+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/private-resolver-endpoints-rulesets",
+      "sha256": "c52cceefa647c30374d2e3617b984ed499a417d4502b161dfbc4f44632a7802f",
+      "captured_at": "2026-11-28T18:36:51.997331+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-faq",
+      "sha256": "ea049a55a5e7b8ec00d7123482e7ebae4a86fda0b8106a2caa7fe91def392290",
+      "captured_at": "2026-11-28T18:36:52.255216+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
     }
   ],
   "seen": [
@@ -33549,6 +33909,7 @@
     "https://learn.microsoft.com/en-us/azure/architecture/identity/identity-get-started",
     "https://learn.microsoft.com/en-us/azure/architecture/identity/identity-start-here",
     "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/compute-options",
+    "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/azure-dns-private-resolver",
     "https://learn.microsoft.com/en-us/azure/architecture/patterns/",
     "https://learn.microsoft.com/en-us/azure/architecture/patterns/ambassador",
     "https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar",
@@ -33651,6 +34012,7 @@
     "https://learn.microsoft.com/en-us/azure/china/",
     "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/decision-guides/resource-tagging/",
     "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/azure-best-practices/migrate-best-practices-networking",
+    "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/private-link-and-dns-integration-at-scale",
     "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-naming",
     "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-setup-guide/identity",
     "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/considerations/fundamental-concepts",
@@ -33658,6 +34020,7 @@
     "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/",
     "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/azure-vmware/dual-region-virtual-wan-global-reach",
     "https://learn.microsoft.com/en-us/azure/cloud-shell/overview",
+    "https://learn.microsoft.com/en-us/azure/cloud-shell/persisting-shell-storage",
     "https://learn.microsoft.com/en-us/azure/cloud-shell/quickstart",
     "https://learn.microsoft.com/en-us/azure/communication-services/concepts/chat/concepts",
     "https://learn.microsoft.com/en-us/azure/confidential-computing/confidential-vm-overview",
@@ -33695,9 +34058,28 @@
     "https://learn.microsoft.com/en-us/azure/developer/terraform/",
     "https://learn.microsoft.com/en-us/azure/developer/terraform/overview",
     "https://learn.microsoft.com/en-us/azure/devops/mcp-server/mcp-server-overview",
+    "https://learn.microsoft.com/en-us/azure/dns/dns-alerts-metrics",
     "https://learn.microsoft.com/en-us/azure/dns/dns-custom-domain",
+    "https://learn.microsoft.com/en-us/azure/dns/dns-delegate-domain-azure-dns",
+    "https://learn.microsoft.com/en-us/azure/dns/dns-faq",
+    "https://learn.microsoft.com/en-us/azure/dns/dns-for-azure-services",
     "https://learn.microsoft.com/en-us/azure/dns/dns-getstarted-portal",
     "https://learn.microsoft.com/en-us/azure/dns/dns-overview",
+    "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview",
+    "https://learn.microsoft.com/en-us/azure/dns/dns-protect-private-zones-recordsets",
+    "https://learn.microsoft.com/en-us/azure/dns/dns-protect-zones-recordsets",
+    "https://learn.microsoft.com/en-us/azure/dns/dns-security-policy",
+    "https://learn.microsoft.com/en-us/azure/dns/dns-traffic-log-how-to",
+    "https://learn.microsoft.com/en-us/azure/dns/dns-traffic-manager-linked-records",
+    "https://learn.microsoft.com/en-us/azure/dns/dns-zones-records",
+    "https://learn.microsoft.com/en-us/azure/dns/private-dns-autoregistration",
+    "https://learn.microsoft.com/en-us/azure/dns/private-dns-overview",
+    "https://learn.microsoft.com/en-us/azure/dns/private-dns-privatednszone",
+    "https://learn.microsoft.com/en-us/azure/dns/private-resolver-endpoints-rulesets",
+    "https://learn.microsoft.com/en-us/azure/dns/private-resolver-hybrid-dns",
+    "https://learn.microsoft.com/en-us/azure/dns/private-resolver-reliability",
+    "https://learn.microsoft.com/en-us/azure/dns/public-dns-overview",
+    "https://learn.microsoft.com/en-us/azure/dns/tutorial-dns-private-resolver-failover",
     "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about",
     "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-create",
     "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-geo-dr",
@@ -33870,11 +34252,17 @@
     "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning",
     "https://learn.microsoft.com/en-us/azure/storage/queues/storage-queues-introduction",
     "https://learn.microsoft.com/en-us/azure/storage/tables/table-storage-overview",
+    "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-configure-performance-routing-method",
+    "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-how-it-works",
+    "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-monitoring",
+    "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview",
+    "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-traffic-view-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/flexible-virtual-machine-scale-sets-portal",
     "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview",
     "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/quick-create-portal",
     "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/",
+    "https://learn.microsoft.com/en-us/azure/virtual-machines/auto-shutdown-vm",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/availability",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/azure-vms-no-temp-disk",
@@ -33883,6 +34271,7 @@
     "https://learn.microsoft.com/en-us/azure/virtual-machines/co-location",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/compare-compute-products",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/create-fqdn",
+    "https://learn.microsoft.com/en-us/azure/virtual-machines/create-portal-availability-zone",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/dedicated-hosts/overview",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview",
@@ -33906,6 +34295,7 @@
     "https://learn.microsoft.com/en-us/azure/virtual-machines/faq-for-disks",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/flexible-virtual-machine-scale-sets",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/generation-2",
+    "https://learn.microsoft.com/en-us/azure/virtual-machines/linux-vm-connect",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/linux/add-disk",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/linux/attach-disk-portal",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/linux/azure-virtual-machine-utilities",
@@ -33955,6 +34345,7 @@
     "https://learn.microsoft.com/en-us/azure/virtual-machines/nv-series",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/nvme-linux",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/overview",
+    "https://learn.microsoft.com/en-us/azure/virtual-machines/plan-to-manage-costs",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/shared-image-galleries",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes-compute",
@@ -36673,13 +37064,18 @@
     "https://learn.microsoft.com/en-us/previous-versions/aspnet/",
     "https://learn.microsoft.com/en-us/previous-versions/aspnet/dd566231(v=vs.140)",
     "https://learn.microsoft.com/en-us/previous-versions/azure/",
+    "https://learn.microsoft.com/en-us/previous-versions/azure/azure-resource-manager/management/lock-resources",
     "https://learn.microsoft.com/en-us/previous-versions/azure/batch-ai/",
     "https://learn.microsoft.com/en-us/previous-versions/azure/bot-service/index-bf-sdk",
     "https://learn.microsoft.com/en-us/previous-versions/azure/bot-service/index-bf-sdk/",
     "https://learn.microsoft.com/en-us/previous-versions/azure/data-factory/connector-azure-data-lake-store",
     "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-copy-data-azure-storage-blob",
+    "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-diagnostic-logs",
     "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-disaster-recovery-guidance",
+    "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-get-started-portal",
     "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-get-started-powershell",
+    "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-secure-data",
+    "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-security-overview",
     "https://learn.microsoft.com/en-us/previous-versions/azure/devops/",
     "https://learn.microsoft.com/en-us/previous-versions/azure/devops/user-guide/what-is-azure-devops",
     "https://learn.microsoft.com/en-us/previous-versions/azure/governance/resource-graph/samples/samples-by-table",
@@ -37084,150 +37480,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/azure-resource-manager/management/lock-resources",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-security-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-diagnostic-logs",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-get-started-portal",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-secure-data",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/create-portal-availability-zone",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/linux-vm-connect",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/auto-shutdown-vm",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/cloud-shell/persisting-shell-storage",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/plan-to-manage-costs",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/public-dns-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/private-dns-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-security-policy",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-delegate-domain-azure-dns",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/private-dns-privatednszone",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/private-dns-autoregistration",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/private-resolver-hybrid-dns",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/azure-dns-private-resolver",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-alerts-metrics",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-for-azure-services",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/private-link-and-dns-integration-at-scale",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-protect-zones-recordsets",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-protect-private-zones-recordsets",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/private-resolver-reliability",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/tutorial-dns-private-resolver-failover",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-how-it-works",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-traffic-manager-linked-records",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-monitoring",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-configure-performance-routing-method",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-traffic-view-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-traffic-log-how-to",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-zones-records",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/private-resolver-endpoints-rulesets",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-faq",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/azure/dns/dns-faq-private",
       "depth": 2
@@ -47083,11 +47335,155 @@
     {
       "url": "https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-data-lake-store",
       "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/rest/api/storagerp/storageaccounts/listkeys",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/active-directory/fundamentals/active-directory-whatis",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/azure-monitor/logs/log-analytics-tutorial",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-access-control",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/associate-public-ip-address-vm",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/wsl/about",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/delete",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-shell/get-started/existing-storage",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/cost-optimization-plan-to-manage-costs",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-domain-delegation",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/private-dns-virtual-network-links",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-manage-profiles",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-operations-recordsets-portal",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/tutorial-public-dns-zones-child",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/private-resolver-architecture",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/private-dns-getstarted-powershell",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/hdinsight/connect-on-premises-network",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/reviewing-dns-concepts",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/monitor-dns",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/tutorial-alias-pip",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/firewall/dns-details",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/azure/migrate-from-azurerm-to-az",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-powershell",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-dns-private-resolver",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-get-started-portal",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/tutorial-alias-tm",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-alias",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-nested-profiles",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-configure-weighted-routing-method",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/traffic-manager/quickstart-create-traffic-manager-profile",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/private-dns-scenarios",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dnssec",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-get-started-powershell",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dns/dns-import-export",
+      "depth": 3
     }
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 3681,
+    "documents_total": 3717,
     "new_documents": 36,
     "quarantined": 0,
     "queued": 2500,
