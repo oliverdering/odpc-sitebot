@@ -1,0 +1,15 @@
+name: one.control checks
+on:
+  pull_request:
+    paths:
+      - 'one-control/**'
+      - '.github/workflows/one-control-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  php-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: php -l one-control/odpc-one-control.php
