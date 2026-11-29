@@ -13,3 +13,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: php -l one-control/odpc-one-control.php
+      - run: python3 -m unittest discover -s one-control/collectors -p 'test_*.py'
