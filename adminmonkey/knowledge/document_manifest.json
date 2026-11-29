@@ -34814,6 +34814,362 @@
       "mapped_tracks": [
         "AZ-104"
       ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/nodes-and-pools",
+      "sha256": "70e88ae2489ce2be4dfe9890b5c70dd89640e3541dc488016ebeca9980f72974",
+      "captured_at": "2026-11-29T21:53:38.536745+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/baremetal-infrastructure/concepts-baremetal-infrastructure-overview",
+      "sha256": "a327cb868b4b5d52fb10e8a88d20e845e240ef5300f8921f3e50d9ac2d19dd55",
+      "captured_at": "2026-11-29T21:53:39.006819+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-ilb-arm",
+      "sha256": "0c9ca9cb2eb95ac3d7e1794e1cc5c7ada4d757a081cc94ed869b2ef8af4ca7c6",
+      "captured_at": "2026-11-29T21:53:39.288113+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview",
+      "sha256": "764117233ff94f833f62e64ec13b19b006ba0257749e2148e82f655b3235d6d8",
+      "captured_at": "2026-11-29T21:53:39.689457+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/firewall/overview",
+      "sha256": "f07d5e0b2b60b09b4d006270caefe59405af2790d023491d13a4630a5da07683",
+      "captured_at": "2026-11-29T21:53:39.931272+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/route-server/overview",
+      "sha256": "a2fd88561835723a1209ad15d6e87501506cbe6318d23d97c6af713e0c8d7324",
+      "captured_at": "2026-11-29T21:53:40.149693+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-about-virtual-network-gateways",
+      "sha256": "cebf2c2125cfc10585203cf3c08964792e06581a22a845419f5cf156f86cbca0",
+      "captured_at": "2026-11-29T21:53:40.443874+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/networking/sdn/manage/use-network-virtual-appliances-on-a-vn",
+      "sha256": "b5a1b6b2322cace38b1de4daf65b62d3709aff104f57e740bffa8af99178c927",
+      "captured_at": "2026-11-29T21:53:40.724409+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways",
+      "sha256": "5b396b2fd2493a2a6ec8669f307f3560655b37dde885367b3f4d83855e32b0f2",
+      "captured_at": "2026-11-29T21:53:41.059536+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/data-integration/vnet/overview",
+      "sha256": "8f54e51dca26652e5eb682b317dfbe71385aef9a0c4a52ff29461a2f777a5eba",
+      "captured_at": "2026-11-29T21:53:41.284858+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-premium-vnet",
+      "sha256": "a899824a896c5dbb74a4a38bccea5d414cf88245c0fbaad1dd156555cac52ce8",
+      "captured_at": "2026-11-29T21:53:41.559955+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-networking-vnet",
+      "sha256": "a930fec5f104550602d019fd91d0d13142f2d5142fe098bb50190f83bd5a6b32",
+      "captured_at": "2026-11-29T21:53:41.769819+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-networking",
+      "sha256": "f171d50bbee0e80ad93e07de442aa23cabff9f0b58b5c13d5637007dfa47d4f3",
+      "captured_at": "2026-11-29T21:53:42.394769+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-plan-virtual-network-deployment",
+      "sha256": "94cc9b7d1d4c2e293615f7578c6c1f750b6f1b3d06ee897f09424441f2507ec1",
+      "captured_at": "2026-11-29T21:53:42.645662+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/databricks/scenarios/what-is-azure-databricks",
+      "sha256": "ac001c23925e9fe4e95f9b73fcd4df58802cac60f83df9737f720ff813b2f868",
+      "captured_at": "2026-11-29T21:53:43.807079+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/active-directory-domain-services/tutorial-create-instance",
+      "sha256": "d36d2c3f540ad27bbc64e75870c86d8dc026b7b10ca088895375fe65e3167163",
+      "captured_at": "2026-11-29T21:53:44.253447+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/aks/concepts-network",
+      "sha256": "d20234586c37ca4d54e23146215876b4f4f8942ea38f74e53dbe814ce9bebe90",
+      "captured_at": "2026-11-29T21:53:44.457263+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-networking-options",
+      "sha256": "4ea66990d68aa63cbf76adc93c2a2ac84bc06985d8c4b2b4aed4c3694dfeb80b",
+      "captured_at": "2026-11-29T21:53:44.672315+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/api-management/api-management-using-with-vnet",
+      "sha256": "ac89f7cf6f50df7d2b6c70ac53fbaf82b072e9e80a4fc7dec99c26f6d6b5fc9d",
+      "captured_at": "2026-11-29T21:53:44.867595+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/logic-apps/connect-virtual-network-vnet-isolated-environment-overview",
+      "sha256": "37e1b9eaffbc13c716e1f26a51a350bbcf89c1a7b2597b7082f19b03ff4c6102",
+      "captured_at": "2026-11-29T21:53:45.262422+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/container-apps/networking",
+      "sha256": "593fa5f731a334526a754a4b2e797070898c03d4dca9fb5d840883d02f5a1920",
+      "captured_at": "2026-11-29T21:53:45.575803+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dedicated-hsm/",
+      "sha256": "618d1661723005fa0259c8fcf7e15c21fcd3d36035e06a0710b86e769948a136",
+      "captured_at": "2026-11-29T21:53:45.764003+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/how-to-deploy-in-azure-virtual-network",
+      "sha256": "6df180d2b86afc3085d639b3ea3c14b94ad4f76fa3b89c9a82661cb4fdf54e4f",
+      "captured_at": "2026-11-29T21:53:46.029919+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/lab-services/how-to-connect-vnet-injection",
+      "sha256": "3d6eca4d37a40712b93990f029c5cd99751e162dba292109d41c19fef5be2b87",
+      "captured_at": "2026-11-29T21:53:46.279768+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-testing/concept-azure-load-testing-vnet-injection",
+      "sha256": "58c9c3a2416456820d9d0921b1c09a4eb9517ec32eb2b02730a8321891553d99",
+      "captured_at": "2026-11-29T21:53:46.866782+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/firewall/service-tags",
+      "sha256": "3256d0227e50656e8164536432ffe7ee3360cc82fbcde36595f8fb7c6abf1dd9",
+      "captured_at": "2026-11-29T21:53:47.229491+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/business-metrics",
+      "sha256": "66a898ace0fd501d8d44403d1737dddf4e45eaadbba4162b0f04d2558a74cba4",
+      "captured_at": "2026-11-29T21:53:47.875667+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq",
+      "sha256": "651bebe8327da63bafe4d8c2b3676f8c9a75fb49c1c5c751ed208c003aba3818",
+      "captured_at": "2026-11-29T21:53:48.508891+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-restrict-network-access-to-resources",
+      "sha256": "478910ac5cef941ec233ffd65b88d762da361e857139e26d604075303ed96cf0",
+      "captured_at": "2026-11-29T21:53:48.716567+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/private-link/tutorial-private-endpoint-cosmosdb-portal",
+      "sha256": "295a6087b0e7e1982e19add5cb6c90f2aa2174c14bce17fd5c09e2040058c62c",
+      "captured_at": "2026-11-29T21:53:49.567986+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security",
+      "sha256": "a7af1401eb43c56304b668767642d8242c3d5324a3af6d433d9c1004f63477fc",
+      "captured_at": "2026-11-29T21:53:50.101881+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/vnet-service-endpoint-rule-overview",
+      "sha256": "62f48e23a45bdd72c8d7ec2ad39b3082c5734a95a33f2525da845796ff45d162",
+      "captured_at": "2026-11-29T21:53:50.599344+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/vnet-service-endpoint-rule-overview",
+      "sha256": "bdbe68510d4af291c59fa39d08e97407f1fc278916dbfc82978c086c56e85f2a",
+      "captured_at": "2026-11-29T21:53:50.770202+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/mariadb/concepts-data-access-security-vnet",
+      "sha256": "dcb4435e17bec4147cf52bc89ed4f340e0cfbdf4703476c07a31dc9a2dac9024",
+      "captured_at": "2026-11-29T21:53:51.528558+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-configure-vnet-service-endpoint",
+      "sha256": "c8fdb8e2ff5791ee0d8fd030b6655990eaf5ec397775cea7454d710f8df3f356",
+      "captured_at": "2026-11-29T21:53:52.208781+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/overview-vnet-service-endpoints",
+      "sha256": "2beac6503eec03aff5c8eeb8d0e7265f53718ad11aad48f3d9eedba78c1c3f2e",
+      "captured_at": "2026-11-29T21:53:52.497619+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
     }
   ],
   "seen": [
@@ -34881,6 +35237,7 @@
     "https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview",
     "https://learn.microsoft.com/en-us/azure/active-directory-b2c/supported-azure-ad-features",
     "https://learn.microsoft.com/en-us/azure/active-directory-b2c/tutorial-create-tenant",
+    "https://learn.microsoft.com/en-us/azure/active-directory-domain-services/tutorial-create-instance",
     "https://learn.microsoft.com/en-us/azure/active-directory/authentication/concept-authentication-passwordless",
     "https://learn.microsoft.com/en-us/azure/active-directory/authentication/concept-sspr-policy",
     "https://learn.microsoft.com/en-us/azure/active-directory/cloud-sync/what-is-cloud-sync",
@@ -34923,6 +35280,7 @@
     "https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry",
     "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/harm-categories",
     "https://learn.microsoft.com/en-us/azure/aks/cluster-autoscaler",
+    "https://learn.microsoft.com/en-us/azure/aks/concepts-network",
     "https://learn.microsoft.com/en-us/azure/aks/concepts-network-ingress",
     "https://learn.microsoft.com/en-us/azure/aks/configure-azure-cni",
     "https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers",
@@ -34933,6 +35291,7 @@
     "https://learn.microsoft.com/en-us/azure/aks/what-is-aks",
     "https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview",
     "https://learn.microsoft.com/en-us/azure/api-management/api-management-howto-use-managed-service-identity",
+    "https://learn.microsoft.com/en-us/azure/api-management/api-management-using-with-vnet",
     "https://learn.microsoft.com/en-us/azure/app-service/app-service-hybrid-connections",
     "https://learn.microsoft.com/en-us/azure/app-service/environment/overview",
     "https://learn.microsoft.com/en-us/azure/app-service/manage-backup",
@@ -34942,6 +35301,7 @@
     "https://learn.microsoft.com/en-us/azure/app-service/overview-security",
     "https://learn.microsoft.com/en-us/azure/app-service/overview-vnet-integration",
     "https://learn.microsoft.com/en-us/azure/app-service/troubleshoot-intermittent-outbound-connection-errors",
+    "https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-ilb-arm",
     "https://learn.microsoft.com/en-us/azure/application-gateway/overview",
     "https://learn.microsoft.com/en-us/azure/architecture/best-practices/index-best-practices",
     "https://learn.microsoft.com/en-us/azure/architecture/best-practices/monitoring",
@@ -34955,6 +35315,7 @@
     "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/general-mainframe-refactor",
     "https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/app-design",
     "https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/backup-and-recovery",
+    "https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/business-metrics",
     "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/big-compute",
     "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
     "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices",
@@ -34984,11 +35345,13 @@
     "https://learn.microsoft.com/en-us/azure/automation/overview",
     "https://learn.microsoft.com/en-us/azure/azure-arc/servers/learn/quick-enable-hybrid-vm",
     "https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview",
+    "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-premium-vnet",
     "https://learn.microsoft.com/en-us/azure/azure-compute-fleet/overview",
     "https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview",
     "https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan",
     "https://learn.microsoft.com/en-us/azure/azure-functions/functions-compare-logic-apps-ms-flow-webjobs",
     "https://learn.microsoft.com/en-us/azure/azure-functions/functions-develop-local",
+    "https://learn.microsoft.com/en-us/azure/azure-functions/functions-networking-options",
     "https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview",
     "https://learn.microsoft.com/en-us/azure/azure-functions/functions-premium-plan",
     "https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale",
@@ -35050,6 +35413,7 @@
     "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/template-tutorial-create-first-template",
     "https://learn.microsoft.com/en-us/azure/azure-sql/database/disaster-recovery-guidance",
     "https://learn.microsoft.com/en-us/azure/azure-sql/database/recovery-using-backups",
+    "https://learn.microsoft.com/en-us/azure/azure-sql/database/vnet-service-endpoint-rule-overview",
     "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/connectivity-architecture-overview",
     "https://learn.microsoft.com/en-us/azure/azure-vmware/architecture-private-clouds",
     "https://learn.microsoft.com/en-us/azure/azure-vmware/configure-nsx-network-components-azure-portal",
@@ -35063,9 +35427,12 @@
     "https://learn.microsoft.com/en-us/azure/backup/backup-azure-files",
     "https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-agentless-multi-disk-crash-consistent-overview",
     "https://learn.microsoft.com/en-us/azure/backup/backup-overview",
+    "https://learn.microsoft.com/en-us/azure/baremetal-infrastructure/concepts-baremetal-infrastructure-overview",
     "https://learn.microsoft.com/en-us/azure/bastion/",
+    "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview",
     "https://learn.microsoft.com/en-us/azure/batch/batch-pool-compute-intensive-sizes",
     "https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview",
+    "https://learn.microsoft.com/en-us/azure/batch/nodes-and-pools",
     "https://learn.microsoft.com/en-us/azure/bot-service/",
     "https://learn.microsoft.com/en-us/azure/bot-service/bot-builder-webchat-customization",
     "https://learn.microsoft.com/en-us/azure/bot-service/rest-api/bot-framework-rest-direct-line-3-0-authentication",
@@ -35089,12 +35456,14 @@
     "https://learn.microsoft.com/en-us/azure/container-apps/disaster-recovery",
     "https://learn.microsoft.com/en-us/azure/container-apps/gpu-serverless-overview",
     "https://learn.microsoft.com/en-us/azure/container-apps/ingress-overview",
+    "https://learn.microsoft.com/en-us/azure/container-apps/networking",
     "https://learn.microsoft.com/en-us/azure/container-apps/overview",
     "https://learn.microsoft.com/en-us/azure/container-apps/scale-app",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-gpu",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-virtual-network-concepts",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-vnet",
+    "https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-configure-vnet-service-endpoint",
     "https://learn.microsoft.com/en-us/azure/cosmos-db/table-introduction",
     "https://learn.microsoft.com/en-us/azure/cosmos-db/table-support",
     "https://learn.microsoft.com/en-us/azure/cost-management-billing/",
@@ -35108,7 +35477,9 @@
     "https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/analyze-unexpected-charges",
     "https://learn.microsoft.com/en-us/azure/cyclecloud/overview",
     "https://learn.microsoft.com/en-us/azure/data-lake-store/data-lake-store-disaster-recovery-guidance",
+    "https://learn.microsoft.com/en-us/azure/databricks/scenarios/what-is-azure-databricks",
     "https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-nat-gateway-standardv2",
+    "https://learn.microsoft.com/en-us/azure/dedicated-hsm/",
     "https://learn.microsoft.com/en-us/azure/defender-for-cloud/connect-azure-subscription",
     "https://learn.microsoft.com/en-us/azure/defender-for-cloud/cost-calculator",
     "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction",
@@ -35147,10 +35518,13 @@
     "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-create",
     "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-geo-dr",
     "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-quotas",
+    "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-about-virtual-network-gateways",
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction",
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-routing",
     "https://learn.microsoft.com/en-us/azure/firewall/firewall-faq",
     "https://learn.microsoft.com/en-us/azure/firewall/integrate-with-nat-gateway",
+    "https://learn.microsoft.com/en-us/azure/firewall/overview",
+    "https://learn.microsoft.com/en-us/azure/firewall/service-tags",
     "https://learn.microsoft.com/en-us/azure/foundry-classic/what-is-foundry",
     "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-identity",
     "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview",
@@ -35196,11 +35570,14 @@
     "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
     "https://learn.microsoft.com/en-us/azure/governance/resource-graph/reference/supported-tables-resources",
     "https://learn.microsoft.com/en-us/azure/governance/resource-graph/samples/samples-by-table",
+    "https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-plan-virtual-network-deployment",
     "https://learn.microsoft.com/en-us/azure/information-protection/byok-price-restrictions",
     "https://learn.microsoft.com/en-us/azure/key-vault/general/howto-logging",
     "https://learn.microsoft.com/en-us/azure/key-vault/general/logging",
+    "https://learn.microsoft.com/en-us/azure/key-vault/general/overview-vnet-service-endpoints",
     "https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide",
     "https://learn.microsoft.com/en-us/azure/key-vault/keys/how-to-configure-key-rotation",
+    "https://learn.microsoft.com/en-us/azure/lab-services/how-to-connect-vnet-injection",
     "https://learn.microsoft.com/en-us/azure/lighthouse/concepts/cloud-solution-provider",
     "https://learn.microsoft.com/en-us/azure/lighthouse/overview",
     "https://learn.microsoft.com/en-us/azure/load-balancer/components",
@@ -35230,10 +35607,14 @@
     "https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-load-balancer-port-forwarding-portal",
     "https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-load-balancer-standard-public-zonal-portal",
     "https://learn.microsoft.com/en-us/azure/load-balancer/upgrade-basic-standard-with-powershell",
+    "https://learn.microsoft.com/en-us/azure/load-testing/concept-azure-load-testing-vnet-injection",
+    "https://learn.microsoft.com/en-us/azure/logic-apps/connect-virtual-network-vnet-isolated-environment-overview",
     "https://learn.microsoft.com/en-us/azure/logic-apps/create-managed-service-identity",
     "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview",
     "https://learn.microsoft.com/en-us/azure/logic-apps/workflow-definition-language-functions-reference",
+    "https://learn.microsoft.com/en-us/azure/mariadb/concepts-data-access-security-vnet",
     "https://learn.microsoft.com/en-us/azure/migration/migrate-to-azure",
+    "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-networking-vnet",
     "https://learn.microsoft.com/en-us/azure/nat-gateway",
     "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-gateway-resource",
     "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-gateway-snat",
@@ -35260,6 +35641,7 @@
     "https://learn.microsoft.com/en-us/azure/openshift/howto-gpu-workloads",
     "https://learn.microsoft.com/en-us/azure/openshift/intro-openshift",
     "https://learn.microsoft.com/en-us/azure/openshift/openshift-faq",
+    "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-networking",
     "https://learn.microsoft.com/en-us/azure/private-link",
     "https://learn.microsoft.com/en-us/azure/private-link/availability",
     "https://learn.microsoft.com/en-us/azure/private-link/configure-private-link-service-direct-connect",
@@ -35274,6 +35656,7 @@
     "https://learn.microsoft.com/en-us/azure/private-link/private-link-overview",
     "https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview",
     "https://learn.microsoft.com/en-us/azure/private-link/service-endpoint-standard-overview",
+    "https://learn.microsoft.com/en-us/azure/private-link/tutorial-private-endpoint-cosmosdb-portal",
     "https://learn.microsoft.com/en-us/azure/quantum/overview-azure-quantum",
     "https://learn.microsoft.com/en-us/azure/quotas/per-vm-quota-requests",
     "https://learn.microsoft.com/en-us/azure/quotas/quotas-overview",
@@ -35298,6 +35681,7 @@
     "https://learn.microsoft.com/en-us/azure/role-based-access-control/rbac-and-directory-admin-roles",
     "https://learn.microsoft.com/en-us/azure/role-based-access-control/resource-provider-operations",
     "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal",
+    "https://learn.microsoft.com/en-us/azure/route-server/overview",
     "https://learn.microsoft.com/en-us/azure/sap/workloads/get-started",
     "https://learn.microsoft.com/en-us/azure/security/fundamentals/customer-lockbox-overview",
     "https://learn.microsoft.com/en-us/azure/security/fundamentals/identity-management-overview",
@@ -35339,6 +35723,7 @@
     "https://learn.microsoft.com/en-us/azure/site-recovery/tutorial-dr-drill-azure",
     "https://learn.microsoft.com/en-us/azure/site-recovery/vmware-azure-reprotect",
     "https://learn.microsoft.com/en-us/azure/site-recovery/vmware-azure-tutorial-failover-failback-modernized",
+    "https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/how-to-deploy-in-azure-virtual-network",
     "https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction",
     "https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-version-level-worm-policies",
     "https://learn.microsoft.com/en-us/azure/storage/blobs/security-recommendations",
@@ -35351,6 +35736,7 @@
     "https://learn.microsoft.com/en-us/azure/storage/common/storage-choose-data-transfer-solution",
     "https://learn.microsoft.com/en-us/azure/storage/common/storage-client-side-encryption",
     "https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction",
+    "https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security",
     "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy",
     "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview",
     "https://learn.microsoft.com/en-us/azure/storage/common/storage-service-encryption",
@@ -35369,6 +35755,7 @@
     "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning",
     "https://learn.microsoft.com/en-us/azure/storage/queues/storage-queues-introduction",
     "https://learn.microsoft.com/en-us/azure/storage/tables/table-storage-overview",
+    "https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/vnet-service-endpoint-rule-overview",
     "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-configure-performance-routing-method",
     "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-faqs",
     "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-how-it-works",
@@ -35601,10 +35988,12 @@
     "https://learn.microsoft.com/en-us/azure/virtual-network/template-samples",
     "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-create-route-table-portal",
     "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-filter-network-traffic",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-restrict-network-access-to-resources",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-for-azure-services",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-vnet-plan-design-arm",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-reserved-public-ip",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview",
@@ -35613,6 +36002,7 @@
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/design",
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about",
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways",
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-bgp-overview",
     "https://learn.microsoft.com/en-us/azure/well-architected/",
     "https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/checklist",
@@ -35730,6 +36120,7 @@
     "https://learn.microsoft.com/en-us/copilot/security/security-copilot-application-card",
     "https://learn.microsoft.com/en-us/credentials/certifications/mct-certification",
     "https://learn.microsoft.com/en-us/credentials/certifications/mct-enrollment",
+    "https://learn.microsoft.com/en-us/data-integration/vnet/overview",
     "https://learn.microsoft.com/en-us/defender-cloud-apps/anomaly-detection-policy",
     "https://learn.microsoft.com/en-us/defender-cloud-apps/app-governance-get-started",
     "https://learn.microsoft.com/en-us/defender-cloud-apps/app-governance-manage-app-governance",
@@ -38622,6 +39013,7 @@
     "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/deploy/install",
     "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/understand/what-is",
     "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/use/get-started",
+    "https://learn.microsoft.com/en-us/windows-server/networking/sdn/manage/use-network-virtual-appliances-on-a-vn",
     "https://learn.microsoft.com/en-us/windows-server/remote/remote-server-administration-tools",
     "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/change-an-mbr-disk-into-a-gpt-disk",
     "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/should-i-create-a-generation-1-or-2-virtual-machine-in-hyper-v",
@@ -38643,150 +39035,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/nodes-and-pools",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/baremetal-infrastructure/concepts-baremetal-infrastructure-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-ilb-arm",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/firewall/overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/route-server/overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-about-virtual-network-gateways",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/networking/sdn/manage/use-network-virtual-appliances-on-a-vn",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/data-integration/vnet/overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-premium-vnet",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-networking-vnet",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-networking",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-plan-virtual-network-deployment",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/databricks/scenarios/what-is-azure-databricks",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/active-directory-domain-services/tutorial-create-instance",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/aks/concepts-network",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-networking-options",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/api-management/api-management-using-with-vnet",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/logic-apps/connect-virtual-network-vnet-isolated-environment-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/container-apps/networking",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/dedicated-hsm/",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/how-to-deploy-in-azure-virtual-network",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/lab-services/how-to-connect-vnet-injection",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-testing/concept-azure-load-testing-vnet-injection",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/firewall/service-tags",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/business-metrics",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-restrict-network-access-to-resources",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/private-link/tutorial-private-endpoint-cosmosdb-portal",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/vnet-service-endpoint-rule-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/vnet-service-endpoint-rule-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/mariadb/concepts-data-access-security-vnet",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-configure-vnet-service-endpoint",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/overview-vnet-service-endpoints",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-service-endpoints",
       "depth": 2
@@ -48642,11 +48890,155 @@
     {
       "url": "https://learn.microsoft.com/en-us/previous-versions/azure/reference/ee758710(v=azure.100)",
       "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/files-and-directories",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/azure",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resources-powershell",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/bastion/vm-about",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/security/networking",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/route-server/route-maps-about",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/scalable-gateway",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/networking/sdn/manage/create-a-tenant-vm",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/data-integration/vnet/what-is",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/redis/migrate/migrate-basic-standard-premium-overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/subnet-delegation-overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/postgresql/network/concepts-networking-private",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-create-virtual-network",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/databricks/introduction/",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/aks/egress-outboundtype",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-container-apps-hosting",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/api-management/virtual-network-concepts",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/logic-apps/single-tenant-overview-compare",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/container-apps/environment",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/dedicated-hsm/overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/retirement-announcement",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/lab-services/concept-lab-services-supported-networking-scenarios",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/app-testing/load-testing/concept-azure-load-testing-vnet-injection",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/firewall/protect-office-365",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/virtual-network/virtual-networks-using-network-configuration-file",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/set-aznetworksecurityruleconfig",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-configure-private-endpoints",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-networking-overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/logical-servers",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/mariadb/concepts-data-access-security-vnet",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-configure-firewall",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/network-security",
+      "depth": 3
     }
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 3824,
+    "documents_total": 3860,
     "new_documents": 36,
     "quarantined": 0,
     "queued": 2500,
