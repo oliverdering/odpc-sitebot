@@ -34454,6 +34454,366 @@
       "mapped_tracks": [
         "AZ-104"
       ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings",
+      "sha256": "2a646b0a361e2d0f13bdc439d6273487085651c7a36cc8f3123f0062957d6ac7",
+      "captured_at": "2026-11-29T14:28:29.172622+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/connectivity-architecture-overview",
+      "sha256": "13385fe9586dba5d7371e192e9c0a49628b038f04f5b15b8166bd2dde73d885c",
+      "captured_at": "2026-11-29T14:28:29.584815+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/firewall/integrate-with-nat-gateway",
+      "sha256": "d11b388ee25a7ec5e2d3296bbb7060deb6b5341446ab4de63d6f97a70c7302a5",
+      "captured_at": "2026-11-29T14:28:29.802575+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-nat-gateway",
+      "sha256": "a1463b942aaa28698f6a52b18706d2d952fa1e8f1dd78b246d42f5b132166f95",
+      "captured_at": "2026-11-29T14:28:30.446971+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/upgrade-basic-standard-with-powershell",
+      "sha256": "a68bb871303bd048c5ce483a0a830cd0cbfd355b5614dc32b8894395ee280d4c",
+      "captured_at": "2026-11-29T14:28:30.682765+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-upgrade-vm",
+      "sha256": "fd0604196023b462cd0bde87b90e08ee29879313ebefdb2f735cb98d2b652331",
+      "captured_at": "2026-11-29T14:28:30.941629+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/nat-gateway/quickstart-create-nat-gateway-portal",
+      "sha256": "c7a0a4e7809c32b6a7029789ffec7985df4bd12d8d280996878a11edc062cf35",
+      "captured_at": "2026-11-29T14:28:31.628607+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-basic-upgrade-guidance",
+      "sha256": "5d4a1c0ee8f8f8a7bd6b13bc03dff39876c4b412cd6ad651d8baca1407a2c6f1",
+      "captured_at": "2026-11-29T14:28:31.849822+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-public-portal",
+      "sha256": "a8cd2cc59b595fad811fd6b08f10c9c225d30579564b5a6be7c43b206637ad4b",
+      "captured_at": "2026-11-29T14:28:32.045272+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-internal-portal",
+      "sha256": "7366fd5d968aef4a32347333fa0e11f851fa1a8e8fb6ccb3dcb023c924e21257",
+      "captured_at": "2026-11-29T14:28:32.234484+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview",
+      "sha256": "ce06d0bf13fc64939a66a77aa176372531de0d50a2e51554c635a6edb661645f",
+      "captured_at": "2026-11-29T14:28:32.459798+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/components",
+      "sha256": "f78c629d71cf0858997db17ebd770b9d68c5d279ab5bee3437114f2c2b9b5a44",
+      "captured_at": "2026-11-29T14:28:32.689485+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/skus",
+      "sha256": "d1311ccbee50f1ce8bd9a58394e86cdfb4cd5f346ee01be69472a51f2a4207fa",
+      "captured_at": "2026-11-29T14:28:32.970847+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-load-balancer-standard-public-zonal-portal",
+      "sha256": "4524d3693e84771629dbcf2a4dbb9cb59d1f5ae0a6bcf253104a15d34375200c",
+      "captured_at": "2026-11-29T14:28:33.171433+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-multivip-overview",
+      "sha256": "6e29212b811a631af3bda792a55f9579634b27ab72cc842efd2e4eca2d937a3f",
+      "captured_at": "2026-11-29T14:28:33.625416+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-custom-probe-overview",
+      "sha256": "543114126c8b37036883e7a91aefe6d2f292b060575b9cbe390453a445bc7672",
+      "captured_at": "2026-11-29T14:28:33.838741+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-ha-ports-overview",
+      "sha256": "deb419ca12eb795f9bdf849bd544a5113fb7711eb6383c2daa24767d79c8de94",
+      "captured_at": "2026-11-29T14:28:34.304370+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-load-balancer-port-forwarding-portal",
+      "sha256": "be9216c38b2ec9456226c6ed96b20f3c2c44045f4309f0f672c977533c00b88b",
+      "captured_at": "2026-11-29T14:28:34.480253+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/deploy-ipv4-ipv6-dual-stack-standard-load-balancer",
+      "sha256": "5d3ab0520820730db3ca4ecae412b225077d451c4c5fb5acd6894c55e495a85d",
+      "captured_at": "2026-11-29T14:28:34.724376+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/move-across-regions-azure-load-balancer",
+      "sha256": "8a2a9c87973382a3b10ec2c2e59a8f04af3bdd0b6ff98199edd528c30bb8c73f",
+      "captured_at": "2026-11-29T14:28:35.047082+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-create-gateway-load-balancer",
+      "sha256": "f5d0a47a52b6c7bfd538b0db0f844127820acba397894dd840601a8c35e393c4",
+      "captured_at": "2026-11-29T14:28:35.347586+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/manage-admin-state-how-to",
+      "sha256": "cd0aa567046cfd53b26486517091acf2d3abadccb252acedfd3d81c752bf9f4e",
+      "captured_at": "2026-11-29T14:28:35.645816+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-insights",
+      "sha256": "8f21c3f528d85343cd29ba97a7291b83806d6cd2ccabeefc8d873bdf8a033cb0",
+      "captured_at": "2026-11-29T14:28:35.847708+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-standard-diagnostics",
+      "sha256": "7c484f16207d6de370ef75a10bc99d8a61dd6099f172cf38aee7779f4b52e4b7",
+      "captured_at": "2026-11-29T14:28:36.040771+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-health-event-logs",
+      "sha256": "2661e816f98418a6c8818fb07ff68cb7aed1d64a27e9e8f9805233429fb158cd",
+      "captured_at": "2026-11-29T14:28:36.306059+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-manage-health-status",
+      "sha256": "fb67d1a883024254c31a804ca06cd43150a242c63af6243b27333783958dc7a8",
+      "captured_at": "2026-11-29T14:28:36.545346+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-gateway-snat",
+      "sha256": "530b85644e33fca1e6b8484cedca28f05247405821a1f87ada34726252a1a917",
+      "captured_at": "2026-11-29T14:28:36.776948+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/vnet-integration-for-azure-services",
+      "sha256": "bd5a2bc727811465c512e61cb57b6064fd17c2e58eb60504ece3ca30bf08b132",
+      "captured_at": "2026-11-29T14:28:37.045446+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/app-service/troubleshoot-intermittent-outbound-connection-errors",
+      "sha256": "69fd593f0d3a793491c721fa191b94c432ba2ce0b4240ee62b92dffad2f3e5cf",
+      "captured_at": "2026-11-29T14:28:37.312372+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-support-help",
+      "sha256": "cb645ad286d4d6f3ce975eec1a7bfbfcc2bc0e5dd172e8e59a6d87f0249bd0bb",
+      "captured_at": "2026-11-29T14:28:37.564660+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/nat-gateway/tutorial-migrate-outbound-nat",
+      "sha256": "804397fbc7124f68259fdc692b3ffe9afb45725da893a4b19e7eda73ff059c31",
+      "captured_at": "2026-11-29T14:28:37.953827+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview",
+      "sha256": "258528b6f00514948034b3315030539b1e3a28c9b18f5ddb98d41bf6bbb61396",
+      "captured_at": "2026-11-29T14:28:38.180764+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/virtual-machines/linux/infrastructure-example",
+      "sha256": "6283768f1c1047e518457a3b2c97b369dd2bb0ae11b85d874410f578871cd608",
+      "captured_at": "2026-11-29T14:28:38.433756+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/virtual-machines/windows/infrastructure-example",
+      "sha256": "95b058186edb16d6079ca7f5702433d5f782e7246c2cad346f789505b4ccc170",
+      "captured_at": "2026-11-29T14:28:38.765772+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-mvss-existing-vnet",
+      "sha256": "9b6a7a4e797404b8a13aa21482accd3cab374655ca3e304f32dd3c8f2f3e810b",
+      "captured_at": "2026-11-29T14:28:39.034438+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/reference/jj156091(v=azure.100)",
+      "sha256": "1902dbdd6bd00c8c334347282df5b6e0f42b74eb82314f7be52e5aa44ae171f9",
+      "captured_at": "2026-11-29T14:28:39.293317+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
     }
   ],
   "seen": [
@@ -34581,6 +34941,7 @@
     "https://learn.microsoft.com/en-us/azure/app-service/overview-disaster-recovery",
     "https://learn.microsoft.com/en-us/azure/app-service/overview-security",
     "https://learn.microsoft.com/en-us/azure/app-service/overview-vnet-integration",
+    "https://learn.microsoft.com/en-us/azure/app-service/troubleshoot-intermittent-outbound-connection-errors",
     "https://learn.microsoft.com/en-us/azure/application-gateway/overview",
     "https://learn.microsoft.com/en-us/azure/architecture/best-practices/index-best-practices",
     "https://learn.microsoft.com/en-us/azure/architecture/best-practices/monitoring",
@@ -34689,6 +35050,7 @@
     "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/template-tutorial-create-first-template",
     "https://learn.microsoft.com/en-us/azure/azure-sql/database/disaster-recovery-guidance",
     "https://learn.microsoft.com/en-us/azure/azure-sql/database/recovery-using-backups",
+    "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/connectivity-architecture-overview",
     "https://learn.microsoft.com/en-us/azure/azure-vmware/architecture-private-clouds",
     "https://learn.microsoft.com/en-us/azure/azure-vmware/configure-nsx-network-components-azure-portal",
     "https://learn.microsoft.com/en-us/azure/azure-vmware/configure-site-to-site-vpn-gateway",
@@ -34788,6 +35150,7 @@
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction",
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-routing",
     "https://learn.microsoft.com/en-us/azure/firewall/firewall-faq",
+    "https://learn.microsoft.com/en-us/azure/firewall/integrate-with-nat-gateway",
     "https://learn.microsoft.com/en-us/azure/foundry-classic/what-is-foundry",
     "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-identity",
     "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview",
@@ -34826,6 +35189,7 @@
     "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard",
     "https://learn.microsoft.com/en-us/azure/foundry/responsible-use-of-ai-overview",
     "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry",
+    "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview",
     "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
     "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deploy-if-not-exists",
     "https://learn.microsoft.com/en-us/azure/governance/policy/how-to/remediate-resources",
@@ -34839,21 +35203,43 @@
     "https://learn.microsoft.com/en-us/azure/key-vault/keys/how-to-configure-key-rotation",
     "https://learn.microsoft.com/en-us/azure/lighthouse/concepts/cloud-solution-provider",
     "https://learn.microsoft.com/en-us/azure/lighthouse/overview",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/components",
     "https://learn.microsoft.com/en-us/azure/load-balancer/cross-region-overview",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/deploy-ipv4-ipv6-dual-stack-standard-load-balancer",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-basic-upgrade-guidance",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-custom-probe-overview",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-ha-ports-overview",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-health-event-logs",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-insights",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-manage-health-status",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-multivip-overview",
     "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-outbound-connections",
     "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-standard-diagnostics",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-support-help",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/manage-admin-state-how-to",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/move-across-regions-azure-load-balancer",
     "https://learn.microsoft.com/en-us/azure/load-balancer/outbound-rules",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-internal-portal",
     "https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-public-cli",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-public-portal",
     "https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-public-powershell",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/skus",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-create-gateway-load-balancer",
     "https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-cross-region-portal",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-load-balancer-port-forwarding-portal",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-load-balancer-standard-public-zonal-portal",
+    "https://learn.microsoft.com/en-us/azure/load-balancer/upgrade-basic-standard-with-powershell",
     "https://learn.microsoft.com/en-us/azure/logic-apps/create-managed-service-identity",
     "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview",
     "https://learn.microsoft.com/en-us/azure/logic-apps/workflow-definition-language-functions-reference",
     "https://learn.microsoft.com/en-us/azure/migration/migrate-to-azure",
     "https://learn.microsoft.com/en-us/azure/nat-gateway",
     "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-gateway-resource",
+    "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-gateway-snat",
     "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview",
     "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-sku",
+    "https://learn.microsoft.com/en-us/azure/nat-gateway/quickstart-create-nat-gateway-portal",
     "https://learn.microsoft.com/en-us/azure/nat-gateway/quickstart-create-nat-gateway-v2",
     "https://learn.microsoft.com/en-us/azure/nat-gateway/troubleshoot-nat",
     "https://learn.microsoft.com/en-us/azure/nat-gateway/tutorial-hub-spoke-route-nat",
@@ -34900,6 +35286,7 @@
     "https://learn.microsoft.com/en-us/azure/reliability/regions-paired",
     "https://learn.microsoft.com/en-us/azure/reliability/reliability-ai-search",
     "https://learn.microsoft.com/en-us/azure/reliability/reliability-managed-redis",
+    "https://learn.microsoft.com/en-us/azure/reliability/reliability-nat-gateway",
     "https://learn.microsoft.com/en-us/azure/reliability/reliability-storage-disk",
     "https://learn.microsoft.com/en-us/azure/reliability/reliability-virtual-machines",
     "https://learn.microsoft.com/en-us/azure/resource-mover/move-region-availability-zone",
@@ -34991,6 +35378,7 @@
     "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/flexible-virtual-machine-scale-sets-portal",
     "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview",
     "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/quick-create-portal",
+    "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-mvss-existing-vnet",
     "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-networking",
     "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/",
@@ -35194,6 +35582,7 @@
     "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-addresses",
     "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-basic-upgrade-guidance",
     "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-upgrade-portal",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-upgrade-vm",
     "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/remove-public-ip-address-vm",
     "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/routing-preference-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/virtual-network-deploy-static-pip-arm-portal",
@@ -35202,11 +35591,13 @@
     "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/virtual-networks-static-private-ip",
     "https://learn.microsoft.com/en-us/azure/virtual-network/manage-network-security-group",
     "https://learn.microsoft.com/en-us/azure/virtual-network/nat-gateway/nat-overview",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/nat-gateway/tutorial-migrate-outbound-nat",
     "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-network/policy-reference",
     "https://learn.microsoft.com/en-us/azure/virtual-network/powershell-samples",
     "https://learn.microsoft.com/en-us/azure/virtual-network/quick-create-portal",
     "https://learn.microsoft.com/en-us/azure/virtual-network/quickstart-create-virtual-network",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-network/template-samples",
     "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-create-route-table-portal",
     "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-filter-network-traffic",
@@ -35217,9 +35608,11 @@
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-reserved-public-ip",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/vnet-integration-for-azure-services",
     "https://learn.microsoft.com/en-us/azure/virtual-network/what-is-ip-address-168-63-129-16",
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/design",
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings",
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-bgp-overview",
     "https://learn.microsoft.com/en-us/azure/well-architected/",
     "https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/checklist",
@@ -37844,6 +38237,9 @@
     "https://learn.microsoft.com/en-us/previous-versions/azure/devops/user-guide/what-is-azure-devops",
     "https://learn.microsoft.com/en-us/previous-versions/azure/governance/resource-graph/samples/samples-by-table",
     "https://learn.microsoft.com/en-us/previous-versions/azure/reference/ee460790(v=azure.100)",
+    "https://learn.microsoft.com/en-us/previous-versions/azure/reference/jj156091(v=azure.100)",
+    "https://learn.microsoft.com/en-us/previous-versions/azure/virtual-machines/linux/infrastructure-example",
+    "https://learn.microsoft.com/en-us/previous-versions/azure/virtual-machines/windows/infrastructure-example",
     "https://learn.microsoft.com/en-us/previous-versions/bing/",
     "https://learn.microsoft.com/en-us/previous-versions/bing/speech/",
     "https://learn.microsoft.com/en-us/previous-versions/cc722488(v=technet.10)",
@@ -38247,150 +38643,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/connectivity-architecture-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/firewall/integrate-with-nat-gateway",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/reliability/reliability-nat-gateway",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/upgrade-basic-standard-with-powershell",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-upgrade-vm",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/nat-gateway/quickstart-create-nat-gateway-portal",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-basic-upgrade-guidance",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-public-portal",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/quickstart-load-balancer-standard-internal-portal",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/components",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/skus",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-load-balancer-standard-public-zonal-portal",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-multivip-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-custom-probe-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-ha-ports-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-load-balancer-port-forwarding-portal",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/deploy-ipv4-ipv6-dual-stack-standard-load-balancer",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/move-across-regions-azure-load-balancer",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-create-gateway-load-balancer",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/manage-admin-state-how-to",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-insights",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-standard-diagnostics",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-health-event-logs",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-manage-health-status",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-gateway-snat",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/vnet-integration-for-azure-services",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/app-service/troubleshoot-intermittent-outbound-connection-errors",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-support-help",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/nat-gateway/tutorial-migrate-outbound-nat",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/virtual-machines/linux/infrastructure-example",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/virtual-machines/windows/infrastructure-example",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-mvss-existing-vnet",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/reference/jj156091(v=azure.100)",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/azure/batch/nodes-and-pools",
       "depth": 2
@@ -48246,11 +48498,155 @@
     {
       "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/new-aznatgateway",
       "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/about-zone-redundant-vnet-gateways",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/virtual-cluster-architecture",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/firewall/deploy-multi-public-ip-powershell",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/design-guides/handle-transient-faults",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-nat-pool-migration",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/nat-gateway/quickstart-create-nat-gateway",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/bastion/quickstart-developer-sku",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-perform-manual-upgrades",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/frontdoor/edge-locations-by-region",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/web-application-firewall/overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/frontdoor/web-application-firewall",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/backend-pool-management",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-tcp-reset",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-floating-ip",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/manage-rules-how-to",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/azure/load-balancer/troubleshoot-load-balancer-health-probe-failures",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/gateway-overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/tutorial-nat-rule-multi-instance-portal",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/new-azloadbalancerbackendaddresspoolconfig",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/site-recovery/azure-to-azure-tutorial-migrate",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/cli/azure/network/lb/address-pool/tunnel-interface",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/windows/quick-create-powershell",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/load-balancer/upgrade-basic-standard",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/rest-api-walkthrough",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/albhealthevent",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/az.accounts/get-azaccesstoken",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-metrics",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/performance/performance-best-practices",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/sql-server-connection-pooling",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/azure/load-balancer/welcome-azure-load-balancer",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-based-access-control-list-overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/ip-addresses",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-mvss-start",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deploy-powershell",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-mvss-custom-image",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/reference/ee758710(v=azure.100)",
+      "depth": 3
     }
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 3788,
+    "documents_total": 3824,
     "new_documents": 36,
     "quarantined": 0,
     "queued": 2500,
