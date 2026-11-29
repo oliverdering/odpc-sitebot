@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T18:36:59.710871+00:00",
+  "generated_at": "2026-11-28T23:58:09.802651+00:00",
   "product": "AdminMonkey Academy",
   "certification_expansion": {
     "candidate_exam_codes": 42,
@@ -45,25 +45,30 @@
   "certification_issuer": "ODPC",
   "official_microsoft_certification": false,
   "knowledge": {
-    "documents_collected": 3717,
-    "manufacturer_verified": 3717,
+    "documents_collected": 3752,
+    "manufacturer_verified": 3752,
     "review": {
       "unreviewed": 0,
-      "approved": 3717,
+      "approved": 3752,
       "rejected": 0
     },
     "last_batch": {
       "attempted": 36,
-      "documents_total": 3717,
-      "new_documents": 36,
+      "documents_total": 3752,
+      "new_documents": 35,
       "quarantined": 0,
-      "queued": 2500,
-      "failures": []
+      "queued": 2501,
+      "failures": [
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/networking/foundations/media/animated-diagram.gif",
+          "error": "ValueError"
+        }
+      ]
     }
   },
   "retrieval_staging": {
-    "chunked_documents": 3717,
-    "chunks_prepared": 20412,
+    "chunked_documents": 3752,
+    "chunks_prepared": 20620,
     "retrieval_quality_verified": false,
     "agent_answers_verified": 0,
     "note": "Ephemeral, provenance-checked chunk preparation; no searchable production index yet."
@@ -87,7 +92,7 @@
     },
     {
       "track": "AZ-104",
-      "manufacturer_verified_sources": 746,
+      "manufacturer_verified_sources": 779,
       "knowledge_coverage": "source_count_only_not_learning_objective_coverage",
       "practice_scenarios_available": 4,
       "agent_answers_evaluated": 0,
