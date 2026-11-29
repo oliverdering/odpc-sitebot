@@ -12,17 +12,29 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Validate PHP and Python
+      - name: Validate homepage-only Grinch module
         run: |
+          set -euo pipefail
           php -l site-deploy/odpc.de/odpc-grinch-home.php
           python3 -m py_compile scripts/deploy_odpc_grinch_home.py
+          python3 - <<'PY'
+          from pathlib import Path
+          src = Path('site-deploy/odpc.de/odpc-grinch-home.php').read_text()
+          deploy = Path('scripts/deploy_odpc_grinch_home.py').read_text()
+          required = ('is_front_page()', 'odpc-grinch-toggle', 'odpc-grinch-home-script', 'aria-pressed')
+          for marker in required:
+              assert marker in src, f'Missing homepage module marker: {marker}'
+          assert 'ROLLBACK completed' in deploy
+          assert 'ODPC_SFTP_PASSWORD' in deploy
+          print('PASS: homepage scope, toggle, accessibility and rollback checks')
+          PY
       - name: Install SFTP library
         run: python3 -m pip install 'paramiko>=3.4,<5'
-      - name: Deploy only homepage Grinch module
+      - name: Deploy homepage Grinch module with automatic rollback and public QA
         env:
           ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
         run: python3 scripts/deploy_odpc_grinch_home.py
-      - name: Retain previous version
+      - name: Retain previous version for recovery
         if: always()
         uses: actions/upload-artifact@v4
         with:
