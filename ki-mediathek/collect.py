@@ -15,6 +15,7 @@ from metadata import fetch_dates
 
 ROOT = Path(__file__).resolve().parent
 BERLIN = ZoneInfo("Europe/Berlin")
+CATALOGUE_LIMIT = 250
 TERMS = ("Künstliche Intelligenz", "KI", "ChatGPT", "Sprachmodell", "Machine Learning", "Deep Learning",
          "maschinelles Lernen", "Deepfake", "Robotik", "KI-Agenten", "autonome Systeme", "Automatisierung",
          "Artificial Intelligence", "generative KI", "OpenAI")
@@ -98,7 +99,7 @@ def german_tv(title,show):
  return not (any(re.match(r'^(?:Ö[13]\b|Radio |FM4\b)',v,re.I) for v in (title,show)) or re.search(r'\((?:englisch|französisch|italienisch)\)',title,re.I))
 
 def mv(term,now):
- query={'queries':[{'fields':['title','topic','description'],'query':term}],'sortBy':'timestamp','sortOrder':'desc','future':False,'offset':0,'size':30}
+ query={'queries':[{'fields':['title','topic','description'],'query':term}],'sortBy':'timestamp','sortOrder':'desc','future':False,'offset':0,'size':75}
  result=read('https://mediathekviewweb.de/api/query',query)['result']['results']
  if not isinstance(result,list):raise ValueError('unexpected MediathekViewWeb response')
  rows=[]
@@ -152,6 +153,7 @@ def link_check(item):
 
 def collect(old, now):
  config=json.loads((ROOT/'editorial.json').read_text())
+ # Read overflow from older catalogues once, so eligible entries can rejoin the live list.
  rows={i['url']:dict(i) for i in old.get('archived',[])+old.get('items',[])}
  errors=[]; successes=0; debug={}
  for term in TERMS:
@@ -198,7 +200,7 @@ def collect(old, now):
   for item,status in zip(sample,pool.map(link_check,sample)):
    item['checked']=int(now.timestamp())
    if status!='unknown':item['gone']=(status=='gone')
- active=[i for i in unique if not i.get('gone')][:160]
+ active=[i for i in unique if not i.get('gone')][:CATALOGUE_LIMIT]
  if not active:raise RuntimeError('No usable media after link checks.')
  end=(now+timedelta(days=14)).replace(hour=0,minute=0,second=0,microsecond=0)
  upcoming={i['url']+'@'+str(i['date']):i for i in old.get('upcoming',[]) if now.timestamp()<i['date']<end.timestamp()}
@@ -227,8 +229,7 @@ def collect(old, now):
   print('Editorially checked programme links included.')
  result={'version':2,'updated':int(now.timestamp()),'complete':successes==len(TERMS) and days_ok==14,
          'items':active,'upcoming':sorted(upcoming.values(),key=lambda i:i['date']),'days_ok':days_ok,
-         'queries_ok':successes,'errors':errors,'sources':['MediathekViewWeb']+(['TVmaze'] if days_ok else [])+(['ARTE'] if arte_ok else []),
-         'archived':[i for i in unique if i.get('gone') or i not in active][:200]}
+         'queries_ok':successes,'errors':errors,'sources':['MediathekViewWeb']+(['TVmaze'] if days_ok else [])+(['ARTE'] if arte_ok else [])}
  print(f"Queries {successes}/{len(TERMS)}, programme days {days_ok}/14, media {len(active)}, broadcasts {len(upcoming)}",flush=True)
  for e in errors:print(e)
  return result,debug

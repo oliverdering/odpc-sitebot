@@ -77,7 +77,8 @@ def publish(s,mode):
     now=datetime.now(BERLIN)
     # Code-only releases reuse today's verified catalogue. Explicit reruns refresh.
     reuse=(os.getenv('GITHUB_EVENT_NAME')=='push' and os.getenv('GITHUB_RUN_ATTEMPT')=='1'
-           and state.get('complete') and datetime.fromtimestamp(state['updated'],BERLIN).date()==now.date())
+           and 'archived' not in state and state.get('complete')
+           and datetime.fromtimestamp(state['updated'],BERLIN).date()==now.date())
     if reuse:
         data=state
         print('Reusing today’s complete catalogue for the software release.')
