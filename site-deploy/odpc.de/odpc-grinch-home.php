@@ -35,7 +35,7 @@ function odpc_grinch_render() {
 #og-copy em{display:block;color:#bef046;font:inherit;transform:rotate(-2deg);transform-origin:left}
 #og-copy p{margin:0;color:#f8f5df;font:550 clamp(13px,1.15vw,18px)/1.4 system-ui,sans-serif}
 #og-beast{position:absolute;right:max(3%,calc((100% - 1170px)/2));bottom:-1px;width:min(50%,590px);height:101%;overflow:visible;pointer-events:none}
-@media(min-width:761px){html.odpc-grinch-on #masthead .site-branding{display:grid!important;grid-template-columns:minmax(90px,160px) 1fr;align-items:center}html.odpc-grinch-on #masthead img.custom-logo{max-height:65px;object-fit:contain}}
+@media(min-width:761px){html.odpc-grinch-on #masthead .site-branding{align-items:center!important}html.odpc-grinch-on #masthead img.custom-logo{max-height:65px;object-fit:contain}}
 html.odpc-grinch-on body,html.odpc-grinch-on #page{background-color:#eff4dc!important;background-image:radial-gradient(ellipse 95px 28px at 1% 12%,#a6db48a8 98%,transparent),radial-gradient(ellipse 19px 10px at 5% 13%,#91bc40 97%,transparent),radial-gradient(ellipse 85px 24px at 98% 85%,#95bf4280 97%,transparent),repeating-linear-gradient(122deg,transparent 0 7px,#6387320f 7px 8px)!important;background-size:100% 580px!important}
 html.odpc-grinch-on :is(#masthead,#odpc-navigation,.site-footer){background:#193626!important}
 html.odpc-grinch-on #odpc-navigation .odpc-menu-bar{background:#203a26!important;border-color:#74924e!important}
@@ -44,7 +44,7 @@ html.odpc-grinch-on :is(.ob-service,.ob-product,.ob-reference,.kg-card,.kg-stati
 html.odpc-grinch-on :is(.ob-btn,.kg-btn,.wp-block-button__link,.om-button,.search-submit){background:#315424!important;color:#fffce7!important;border:1px solid #9bb959!important;box-shadow:inset 0 -3px #be3542!important}
 html.odpc-grinch-on :is(.ob-section,.kg-hero,.entry-content){border-block-start:3px solid #89b43e}
 @media(max-width:760px){#og-stage{min-height:225px;padding-inline:5%}#og-copy strong{font-size:clamp(33px,6.7vw,52px)}#og-beast{width:49%;right:0}html.odpc-grinch-on #masthead img.custom-logo{max-height:66px;object-fit:contain}#odpc-navigation .odpc-menu-bar:has(#odpc-grinch-toggle){justify-content:flex-end;gap:5px}#odpc-navigation .odpc-menu-bar:has(#odpc-grinch-toggle) .odpc-nav-note{flex:1 1 65px}}
-@media(max-width:480px){#og-stage{min-height:218px;grid-template-columns:54% 46%;padding:21px 4%}#og-copy p{max-width:18ch}#og-beast{width:53%;height:86%;right:-3%}#og-copy small{letter-spacing:.06em}#odpc-grinch-toggle{font-size:12px;padding-inline:7px}}
+@media(max-width:480px){#og-stage{min-height:218px;grid-template-columns:54% 46%;padding:21px 4%}#og-stage::before{left:58%}#og-copy strong{font-size:clamp(23px,6.8vw,32px)}#og-copy p{width:100%;max-width:23ch}#og-beast{width:53%;height:86%;right:-3%}#og-copy small{letter-spacing:.06em}#odpc-grinch-toggle{font-size:12px;padding-inline:7px}}
 @media(prefers-reduced-motion:no-preference){html.odpc-grinch-on #og-beast{animation:og-peek .65s cubic-bezier(.2,.8,.2,1) both;transform-origin:65% 100%}html.odpc-grinch-on #og-bow{transform-origin:70% 80%;animation:og-bow 1.2s ease-in-out 2 alternate}@keyframes og-peek{from{transform:translateY(12%) rotate(3deg)}to{transform:none}}@keyframes og-bow{to{transform:rotate(-4deg)}}}
 </style>
 <template id="og-template">
