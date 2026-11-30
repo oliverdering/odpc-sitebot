@@ -34,7 +34,7 @@ class Inbox:
                 "INSERT OR IGNORE INTO messages VALUES (?,?,?,?,?,?,?)",
                 (message["id"], message["sender"], message["recipient"],
                  message["kind"], message["correlationId"],
-                 message["createdAt"], json.dumps(message["payload"], separators=(",", ":")))
+                 message["createdAt"], json.dumps(message["payload"], separators=(",", ":"))))
         return message["id"]
 
     def receive(self, recipient, limit=100):
