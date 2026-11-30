@@ -55,7 +55,10 @@ def deploy(sftp):
             sftp.remove(TARGET)
         else:
             install(sftp, previous)
-        print("ROLLBACK completed")
+        print("ROLLBACK completed", flush=True)
+        page("")
+        page("one-control")
+        print("PASS rollback public health", flush=True)
         raise
 
 def main():
