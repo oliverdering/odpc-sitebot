@@ -35170,6 +35170,366 @@
       "mapped_tracks": [
         "AZ-104"
       ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-service-endpoints",
+      "sha256": "47c5da7d81d46eb5ac23d6b992b55de27d3e6b7d9f1dcdf4393b28a143cdfcd2",
+      "captured_at": "2026-11-30T02:59:26.464918+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-service-endpoints",
+      "sha256": "5f3542c48abba096fbff1922514f682a265630980614353f6b53cef7eec0c158",
+      "captured_at": "2026-11-30T02:59:26.661844+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/app-service/app-service-ip-restrictions",
+      "sha256": "47cb91fc3bc7ccf189724d9d91cc2060d39648b448ce837f1c27009eaeedab82",
+      "captured_at": "2026-11-30T02:59:26.852305+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/cognitive-services-virtual-networks",
+      "sha256": "fe2e586f209fa95263f04806ff856c7895dbb8295a70f9be38b34d12ac0cf2aa",
+      "captured_at": "2026-11-30T02:59:27.211148+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-vnet",
+      "sha256": "f1397f2bd42a6dc0145cc34d3045580a1d34e669ad379a7eec42a77baada77ca",
+      "captured_at": "2026-11-30T02:59:27.433019+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/data-lake-store/data-lake-store-network-security",
+      "sha256": "ab3f2e9e486f354b10823976839de22a89f34823636f766cd62a3554f46dd759",
+      "captured_at": "2026-11-30T02:59:28.130409+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-nat",
+      "sha256": "b69631deec23b8a0d39b45ae124fada6c799413a4f29e79132db2485c19ef4af",
+      "captured_at": "2026-11-30T02:59:28.323607+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/nva-ha",
+      "sha256": "8c9c59b183f347ecafab6f4e4de69deb941d8db1617823fe47bd68c9681a2dbf",
+      "captured_at": "2026-11-30T02:59:28.860195+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/diagnose-network-routing-problem",
+      "sha256": "cfcb6de0e4f9bd38a7616d87bebe673c9c8491c544eb26f983383cec3f79c94f",
+      "captured_at": "2026-11-30T02:59:29.145754+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview",
+      "sha256": "1e9b56f2cd69c749234f07b4a2a96ef37eaa1ba1681cb63bed72f8f7e5dbfb88",
+      "captured_at": "2026-11-30T02:59:29.504329+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-connectivity-configuration",
+      "sha256": "685680c29473916dcc7490282232a856c10cf0e9d75a6b7ef09d3ac4f4a7743b",
+      "captured_at": "2026-11-30T02:59:29.934241+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/deployment-models",
+      "sha256": "df723916529a2e43de001247f428db6958b3e3a6b809f78477cf3c53c2b65d49",
+      "captured_at": "2026-11-30T02:59:30.129868+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/how-to-configure-subnet-peering",
+      "sha256": "c596ebb5a3cc5d5ff9525c530cf177ede3d8967b7bc2a73053287d98a9959e17",
+      "captured_at": "2026-11-30T02:59:30.381036+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/configure-ipv6-only-vnet-peering",
+      "sha256": "d9558729a9521ded0b6c7b550967642810cf7e4a6a67b66aae399e1f1c98e5e7",
+      "captured_at": "2026-11-30T02:59:30.603352+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/update-virtual-network-peering-address-space",
+      "sha256": "a8d8bf705aeb0e1ef744eb2673e5a4979b3ac821a5000321c4eac2ccef5ea0cb",
+      "captured_at": "2026-11-30T02:59:31.014395+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke",
+      "sha256": "f8279ba0b7c5fe88cf0977a98feac1f02ba97442ce762654fa642c5daf2f5b99",
+      "captured_at": "2026-11-30T02:59:31.419355+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-vnet-vnet-rm-ps",
+      "sha256": "91488bcad4cdcadc4220e8b7280ff5f3df78a71b33c2ea679d581bdd12ade2cc",
+      "captured_at": "2026-11-30T02:59:31.688201+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-peering-gateway-transit",
+      "sha256": "aaf8beb24b09b6c1176b6d5a495ae1171f4978ab70a7ed8ffc2904a8de04aa60",
+      "captured_at": "2026-11-30T02:59:32.041364+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-different-region",
+      "sha256": "163bcd6081b6fd6230ae425a36b2b55566f322cfeff5f35421b65a3e8b34657e",
+      "captured_at": "2026-11-30T02:59:32.312224+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/advertised-gateway-prefixes-overview",
+      "sha256": "747cc29be5bb94a987f74c60c02e1a9f426449add68a5f822bd6561266b47326",
+      "captured_at": "2026-11-30T02:59:32.496895+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/configure-disable-peering-route-propagation",
+      "sha256": "60276f3107a01784473556b2858afee477613863b7431ca23927f0d5dd5890dc",
+      "captured_at": "2026-11-30T02:59:32.753422+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-connectivity-portal",
+      "sha256": "5529148ff54c44108396d677e4119d8c374b3497012e80333be4a1bd2f62f0ef",
+      "captured_at": "2026-11-30T02:59:33.563421+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-troubleshoot-peering-issues",
+      "sha256": "b91e26b0b4dbb004922e9cbfeb0a981595dad8db8677d055b5f52b1bc27ffb31",
+      "captured_at": "2026-11-30T02:59:34.082775+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-manage-peering",
+      "sha256": "8f55a8f773605bcb71df388928c23b5e10205269d0413e01d6c1a22c74784f4f",
+      "captured_at": "2026-11-30T02:59:34.329390+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-connect-virtual-networks-portal",
+      "sha256": "35589d1a7859e5b010d23b11e9c392c00aa3fb46913b673985a52be7db76f7fc",
+      "captured_at": "2026-11-30T02:59:35.095330+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/create-peering-different-subscriptions",
+      "sha256": "935aa8e69ad7869667da7cd7352db1c5fd9674fc591c384b65b5689fabeca600",
+      "captured_at": "2026-11-30T02:59:35.676553+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/how-applications-are-added",
+      "sha256": "d530fa242c5aa563a64e134e727a508d9d195ef4865acdf294924cc2400e42ce",
+      "captured_at": "2026-11-30T02:59:36.014376+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "SC-300"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-gateway-update",
+      "sha256": "b34f209620820b5739b76b06e45f1cb7f5d036200854c4a408fc4946b461e5cd",
+      "captured_at": "2026-11-30T02:59:36.459424+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-register-custom-app",
+      "sha256": "1ddbda9adf2943f6713ee3e47025c58f90ed394a1e80c58ec6ee00a6204f1781",
+      "captured_at": "2026-11-30T02:59:36.716003+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-users-access",
+      "sha256": "87e896364c2a5784e568ecf802a61fa91361a0566da4008f8cd4e09a1987968e",
+      "captured_at": "2026-11-30T02:59:37.036093+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/azure-vpn-client-linux-retirement",
+      "sha256": "7e541737b95dd2ac37e88ae88dcc94cf7fb95c1f96cff20b234a2adc96c6cec9",
+      "captured_at": "2026-11-30T02:59:37.224953+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/azure-vpn-client-linux-retirement",
+      "sha256": "17159cbb09e1d1f018dcc53cc95918a5f3e9c53a6c32d47416cdbc311344fce2",
+      "captured_at": "2026-11-30T02:59:37.460824+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-how-to-radius-ps",
+      "sha256": "953bcdd8fde408467442a7cf9e899ab5b0e761ca2b868051e30eeab004a948ac",
+      "captured_at": "2026-11-30T02:59:37.819432+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-vpn-client-certificate",
+      "sha256": "a780e66110ab3f3800567e051f14ffd01a921b755390bb53b26f512331a53df7",
+      "captured_at": "2026-11-30T02:59:38.206494+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-vpn-client",
+      "sha256": "94d94c35f01f95961dddb30fd80dee4506bddb9dba42384a7d3113e142ddce7d",
+      "captured_at": "2026-11-30T02:59:38.501020+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/azure-vpn-client-versions",
+      "sha256": "b5914498f3e442be5831431cfdfd00722fa4ba7c838b885f5dbec89ce4733b8c",
+      "captured_at": "2026-11-30T02:59:38.980041+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
     }
   ],
   "seen": [
@@ -35278,6 +35638,7 @@
     "https://learn.microsoft.com/en-us/azure/active-directory/users-groups-roles/licensing-groups-resolve-problems",
     "https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview",
     "https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry",
+    "https://learn.microsoft.com/en-us/azure/ai-services/cognitive-services-virtual-networks",
     "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/harm-categories",
     "https://learn.microsoft.com/en-us/azure/aks/cluster-autoscaler",
     "https://learn.microsoft.com/en-us/azure/aks/concepts-network",
@@ -35293,6 +35654,7 @@
     "https://learn.microsoft.com/en-us/azure/api-management/api-management-howto-use-managed-service-identity",
     "https://learn.microsoft.com/en-us/azure/api-management/api-management-using-with-vnet",
     "https://learn.microsoft.com/en-us/azure/app-service/app-service-hybrid-connections",
+    "https://learn.microsoft.com/en-us/azure/app-service/app-service-ip-restrictions",
     "https://learn.microsoft.com/en-us/azure/app-service/environment/overview",
     "https://learn.microsoft.com/en-us/azure/app-service/manage-backup",
     "https://learn.microsoft.com/en-us/azure/app-service/networking/nat-gateway-integration",
@@ -35333,6 +35695,8 @@
     "https://learn.microsoft.com/en-us/azure/architecture/patterns/ambassador",
     "https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar",
     "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-multi-region/aks-multi-cluster",
+    "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/nva-ha",
+    "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke",
     "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/identity/azure-ad",
     "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/linux-vm",
     "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/windows-vm",
@@ -35390,6 +35754,7 @@
     "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits",
     "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/control-plane-and-data-plane",
     "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/delete-resource-group",
+    "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/deployment-models",
     "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/extension-resource-types",
     "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
     "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-cli",
@@ -35463,6 +35828,7 @@
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-virtual-network-concepts",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-vnet",
+    "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-vnet",
     "https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-configure-vnet-service-endpoint",
     "https://learn.microsoft.com/en-us/azure/cosmos-db/table-introduction",
     "https://learn.microsoft.com/en-us/azure/cosmos-db/table-support",
@@ -35477,6 +35843,7 @@
     "https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/analyze-unexpected-charges",
     "https://learn.microsoft.com/en-us/azure/cyclecloud/overview",
     "https://learn.microsoft.com/en-us/azure/data-lake-store/data-lake-store-disaster-recovery-guidance",
+    "https://learn.microsoft.com/en-us/azure/data-lake-store/data-lake-store-network-security",
     "https://learn.microsoft.com/en-us/azure/databricks/scenarios/what-is-azure-databricks",
     "https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-nat-gateway-standardv2",
     "https://learn.microsoft.com/en-us/azure/dedicated-hsm/",
@@ -35518,8 +35885,10 @@
     "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-create",
     "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-geo-dr",
     "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-quotas",
+    "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-service-endpoints",
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-about-virtual-network-gateways",
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction",
+    "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-nat",
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-routing",
     "https://learn.microsoft.com/en-us/azure/firewall/firewall-faq",
     "https://learn.microsoft.com/en-us/azure/firewall/integrate-with-nat-gateway",
@@ -35626,6 +35995,7 @@
     "https://learn.microsoft.com/en-us/azure/nat-gateway/tutorial-hub-spoke-route-nat",
     "https://learn.microsoft.com/en-us/azure/nat-gateway/tutorial-migrate-outbound-nat",
     "https://learn.microsoft.com/en-us/azure/nat-gateway/tutorial-nat-gateway-load-balancer-internal-portal",
+    "https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-connectivity-portal",
     "https://learn.microsoft.com/en-us/azure/networking",
     "https://learn.microsoft.com/en-us/azure/networking/check-usage-against-limits",
     "https://learn.microsoft.com/en-us/azure/networking/foundations/network-foundations-overview",
@@ -35692,6 +36062,7 @@
     "https://learn.microsoft.com/en-us/azure/sentinel/overview",
     "https://learn.microsoft.com/en-us/azure/sentinel/quickstart-onboard",
     "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-azure-and-service-bus-queues-compared-contrasted",
+    "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-service-endpoints",
     "https://learn.microsoft.com/en-us/azure/service-fabric/service-fabric-application-scenarios",
     "https://learn.microsoft.com/en-us/azure/service-health/overview",
     "https://learn.microsoft.com/en-us/azure/service-health/resource-health-overview",
@@ -35948,10 +36319,17 @@
     "https://learn.microsoft.com/en-us/azure/virtual-machines/workloads/oracle/oracle-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/zone-resilience",
     "https://learn.microsoft.com/en-us/azure/virtual-network",
+    "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-connectivity-configuration",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/advertised-gateway-prefixes-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups",
     "https://learn.microsoft.com/en-us/azure/virtual-network/cli-samples",
     "https://learn.microsoft.com/en-us/azure/virtual-network/concepts-and-best-practices",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/configure-disable-peering-route-propagation",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/configure-ipv6-only-vnet-peering",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/create-peering-different-subscriptions",
     "https://learn.microsoft.com/en-us/azure/virtual-network/create-vm-accelerated-networking-cli",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/diagnose-network-routing-problem",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/how-to-configure-subnet-peering",
     "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/configure-public-ip-application-gateway",
     "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/configure-public-ip-bastion",
     "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/configure-public-ip-firewall",
@@ -35986,12 +36364,17 @@
     "https://learn.microsoft.com/en-us/azure/virtual-network/quickstart-create-virtual-network",
     "https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-network/template-samples",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-connect-virtual-networks-portal",
     "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-create-route-table-portal",
     "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-filter-network-traffic",
     "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-restrict-network-access-to-resources",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/update-virtual-network-peering-address-space",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-for-azure-services",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-manage-peering",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-troubleshoot-peering-issues",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-vnet-plan-design-arm",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview",
@@ -35999,11 +36382,23 @@
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-network/vnet-integration-for-azure-services",
     "https://learn.microsoft.com/en-us/azure/virtual-network/what-is-ip-address-168-63-129-16",
+    "https://learn.microsoft.com/en-us/azure/virtual-wan/azure-vpn-client-linux-retirement",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/azure-vpn-client-linux-retirement",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/azure-vpn-client-versions",
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/design",
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-gateway-update",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-register-custom-app",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-users-access",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-vpn-client",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-how-to-radius-ps",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-vpn-client-certificate",
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings",
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways",
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-bgp-overview",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-different-region",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-peering-gateway-transit",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-vnet-vnet-rm-ps",
     "https://learn.microsoft.com/en-us/azure/well-architected/",
     "https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/checklist",
     "https://learn.microsoft.com/en-us/azure/well-architected/design-guides/disaster-recovery",
@@ -36497,6 +36892,7 @@
     "https://learn.microsoft.com/en-us/entra/identity-platform/configurable-token-lifetimes",
     "https://learn.microsoft.com/en-us/entra/identity-platform/delegated-access-primer",
     "https://learn.microsoft.com/en-us/entra/identity-platform/developer-glossary",
+    "https://learn.microsoft.com/en-us/entra/identity-platform/how-applications-are-added",
     "https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials",
     "https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-app-roles-in-apps",
     "https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-branding-in-apps",
@@ -39035,150 +39431,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-service-endpoints",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-service-endpoints",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/app-service/app-service-ip-restrictions",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/ai-services/cognitive-services-virtual-networks",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-vnet",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/data-lake-store/data-lake-store-network-security",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-nat",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/nva-ha",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/diagnose-network-routing-problem",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-connectivity-configuration",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/deployment-models",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/how-to-configure-subnet-peering",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/configure-ipv6-only-vnet-peering",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/update-virtual-network-peering-address-space",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-vnet-vnet-rm-ps",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-peering-gateway-transit",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-different-region",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/advertised-gateway-prefixes-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/configure-disable-peering-route-propagation",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-connectivity-portal",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-troubleshoot-peering-issues",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-manage-peering",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-connect-virtual-networks-portal",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/create-peering-different-subscriptions",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/how-applications-are-added",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-gateway-update",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-register-custom-app",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-users-access",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/azure-vpn-client-linux-retirement",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/azure-vpn-client-linux-retirement",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-how-to-radius-ps",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-vpn-client-certificate",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-vpn-client",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/azure-vpn-client-versions",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus",
       "depth": 2
@@ -49034,14 +49286,154 @@
     {
       "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/network-security",
       "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-premium-messaging",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/event-hubs/private-link-service",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/app-service/networking/app-gateway-with-service-endpoints",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/cognitive-services-custom-subdomains",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-private-endpoints",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/data-lake-store/data-lake-store-network-security",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-asymmetric-routing",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/about-nva-hub",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/get-azeffectiveroutetable",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-portal",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-network-groups",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-services-extended-support/overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/cli/azure/network/vnet/peering",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/define-an-azure-network-topology",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/hub-spoke-network-topology",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/firewall/firewall-multi-hub-spoke",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/new-azvirtualnetworkgatewayconnection",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/create-peering-different-deployment-models",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/about-fastpath",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/cli/azure/network/route-table",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/get-azroutetable",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/network-watcher/connection-troubleshoot-manage",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-network/virtual-network-troubleshoot-peering-issues",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/active-directory/external-identities/add-users-administrator",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/tutorial-connect-virtual-networks",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/create-peering-different-deployment-models-subscriptions",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/entra/identity/app-proxy",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/users-assign-role-azure-portal",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-vpn-client-configuration-radius",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-faq",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/point-to-site-concepts",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/new-azvirtualnetworkgatewayipconfig",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/nps/nps-top",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-certificates-point-to-site",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-vpn-client-winget",
+      "depth": 3
     }
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 3860,
+    "documents_total": 3896,
     "new_documents": 36,
     "quarantined": 0,
-    "queued": 2500,
+    "queued": 2499,
     "failures": []
   }
 }
