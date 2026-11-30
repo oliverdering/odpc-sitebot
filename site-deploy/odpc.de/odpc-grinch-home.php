@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC Grinch Takeover
  * Description: Reversible seasonal artwork for public ODPC HTML pages.
- * Version: 2.0.0
+ * Version: 2.1.0
  */
 defined('ABSPATH') || exit;
 
@@ -20,64 +20,65 @@ function odpc_grinch_render() {
     }
     ?>
 <style id="odpc-grinch-home-style">
-#og-stage[hidden],#og-stage[hidden] *{display:none!important}
-#odpc-grinch-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:44px;flex:none;white-space:nowrap;border:1px solid #526349;border-radius:8px;background:#17241d;color:#f8faeb;padding:5px 10px;font:700 13px/1.1 system-ui,sans-serif;cursor:pointer}
-#odpc-grinch-toggle:focus-visible{outline:3px solid #e89713;outline-offset:2px}
-#odpc-grinch-toggle[aria-pressed=true]{background:#cff45a;color:#17241d;border-color:#8aa536}
+#og-stage[hidden]{display:none!important}
+#odpc-grinch-toggle{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:.45em;padding:5px 12px;background:#16251d;color:#fff9eb;border:1px solid #76846b;border-radius:8px;font:750 13px/1.1 system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+#odpc-grinch-toggle::before{content:"";width:.56em;height:.56em;border:1px solid currentColor;border-radius:100%}
+#odpc-grinch-toggle[aria-pressed=true]{background:#d0ef70;color:#1b3022;border-color:#9bb844}
+#odpc-grinch-toggle[aria-pressed=true]::before{background:currentColor}
+#odpc-grinch-toggle:focus-visible,#og-brand:focus-visible{outline:3px solid #ffbd54;outline-offset:3px}
 #odpc-navigation .odpc-menu-bar:has(#odpc-grinch-toggle){flex-wrap:wrap}
 .og-control-row{display:flex;justify-content:flex-end;padding:4px 12px}
-#og-stage{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;max-width:100%;box-sizing:border-box;min-height:clamp(240px,26vw,390px);padding:clamp(20px,3vw,48px) max(5%,calc((100% - 1170px)/2));border-bottom:5px solid #a6ee37;background-color:#11251b;background-image:radial-gradient(ellipse at 20% 115%,#314c22 0,transparent 60%),repeating-linear-gradient(120deg,#ffffff08 0 1px,transparent 1px 7px);color:#fcf9e6;text-align:left;font-family:system-ui,sans-serif}
-#og-stage::before{content:"";position:absolute;z-index:-1;inset:-16% -9% -19% 43%;transform:rotate(-8deg);clip-path:polygon(3% 0,100% 0,100% 100%,0 100%,11% 89%,3% 88%,13% 77%,7% 79%,16% 61%,8% 66%,16% 49%,4% 57%,14% 39%,7% 40%,16% 25%,5% 28%,12% 13%);background:radial-gradient(ellipse at 35% 55%,#e4fc71,#a4e22c 63%,#6db222)}
-#og-stage::after{content:"";position:absolute;pointer-events:none;z-index:-1;right:-5%;bottom:9%;width:59%;height:7%;transform:rotate(-15deg);background:repeating-linear-gradient(90deg,#a51931 0 8px,#c6263e 8px 12px);border-block:2px dashed #f37d75}
-#og-copy{position:relative;z-index:1}
-#og-copy small{display:block;color:#c4f64e;font:800 clamp(10px,1vw,14px)/1.4 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase}
-#og-copy strong{display:block;margin:.16em 0 .19em;color:#fffbea;font:900 clamp(42px,5.3vw,85px)/.98 system-ui,sans-serif;letter-spacing:-.065em}
-#og-copy em{display:block;color:#bef046;font:inherit;transform:rotate(-2deg);transform-origin:left}
-#og-copy p{margin:0;color:#f8f5df;font:550 clamp(13px,1.15vw,18px)/1.4 system-ui,sans-serif}
-#og-beast{position:absolute;right:max(3%,calc((100% - 1170px)/2));bottom:-1px;width:min(50%,590px);height:101%;overflow:visible;pointer-events:none}
-@media(min-width:761px){html.odpc-grinch-on #masthead .site-branding{align-items:center!important}html.odpc-grinch-on #masthead img.custom-logo{max-height:65px;object-fit:contain}}
-html.odpc-grinch-on body,html.odpc-grinch-on #page{background-color:#eff4dc!important;background-image:radial-gradient(ellipse 95px 28px at 1% 12%,#a6db48a8 98%,transparent),radial-gradient(ellipse 19px 10px at 5% 13%,#91bc40 97%,transparent),radial-gradient(ellipse 85px 24px at 98% 85%,#95bf4280 97%,transparent),repeating-linear-gradient(122deg,transparent 0 7px,#6387320f 7px 8px)!important;background-size:100% 580px!important}
-html.odpc-grinch-on :is(#masthead,#odpc-navigation,.site-footer){background:#193626!important}
-html.odpc-grinch-on #odpc-navigation .odpc-menu-bar{background:#203a26!important;border-color:#74924e!important}
-html.odpc-grinch-on :is(.site-main,main) :is(h1,h2,.entry-title){text-decoration:underline;text-decoration-color:#8fc331;text-decoration-thickness:.085em;text-underline-offset:.15em}
-html.odpc-grinch-on :is(.ob-service,.ob-product,.ob-reference,.kg-card,.kg-station,.wp-block-post,.ast-article-post,.wp-block-group.is-style-card){border-inline-start:4px solid #80af36!important;box-shadow:0 3px 0 #344d2255!important}
-html.odpc-grinch-on :is(.ob-btn,.kg-btn,.wp-block-button__link,.om-button,.search-submit){background:#315424!important;color:#fffce7!important;border:1px solid #9bb959!important;box-shadow:inset 0 -3px #be3542!important}
-html.odpc-grinch-on :is(.ob-section,.kg-hero,.entry-content){border-block-start:3px solid #89b43e}
-@media(max-width:760px){#og-stage{min-height:225px;padding-inline:5%}#og-copy strong{font-size:clamp(33px,6.7vw,52px)}#og-beast{width:49%;right:0}html.odpc-grinch-on #masthead img.custom-logo{max-height:66px;object-fit:contain}#odpc-navigation .odpc-menu-bar:has(#odpc-grinch-toggle){justify-content:flex-end;gap:5px}#odpc-navigation .odpc-menu-bar:has(#odpc-grinch-toggle) .odpc-nav-note{flex:1 1 65px}}
-@media(max-width:480px){#og-stage{min-height:218px;grid-template-columns:54% 46%;padding:21px 4%}#og-stage::before{left:58%}#og-copy strong{font-size:clamp(23px,6.8vw,32px)}#og-copy p{width:100%;max-width:23ch}#og-beast{width:53%;height:86%;right:-3%}#og-copy small{letter-spacing:.06em}#odpc-grinch-toggle{font-size:12px;padding-inline:7px}}
-@media(prefers-reduced-motion:no-preference){html.odpc-grinch-on #og-beast{animation:og-peek .65s cubic-bezier(.2,.8,.2,1) both;transform-origin:65% 100%}html.odpc-grinch-on #og-bow{transform-origin:70% 80%;animation:og-bow 1.2s ease-in-out 2 alternate}@keyframes og-peek{from{transform:translateY(12%) rotate(3deg)}to{transform:none}}@keyframes og-bow{to{transform:rotate(-4deg)}}}
+#og-stage{box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;width:100%;color:#fff7db;background:#112d22;background-image:radial-gradient(ellipse at 12% 90%,#274d31,transparent 55%),repeating-linear-gradient(112deg,#ffffff06 0 1px,transparent 1px 5px);border-block:1px solid #334632;text-align:left}
+#og-stage::before{content:"";position:absolute;z-index:-1;right:-8%;top:-65%;width:54%;height:205%;transform:rotate(17deg);background:radial-gradient(#618534 1px,transparent 1.6px) 0 0/9px 9px,#a9ce50;clip-path:polygon(8% 0,100% 0,100% 100%,2% 100%,7% 88%,3% 90%,7% 77%,1% 78%,6% 64%,2% 65%,8% 50%,0 52%,5% 41%,2% 40%,8% 27%,1% 29%,8% 14%,3% 15%)}
+#og-inner{position:relative;display:grid;align-items:center;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;max-width:1180px;margin:auto;padding:clamp(18px,2.8vw,42px) clamp(18px,4vw,58px) clamp(28px,3vw,48px);box-sizing:content-box}
+#og-brand{display:inline-block;font:800 15px/1.2 system-ui,sans-serif;letter-spacing:-.04em;color:#fff5d9!important;text-decoration:none!important}
+#og-copy strong{display:block;margin:.22em 0 .16em;color:#fff5d9;font:800 clamp(50px,6.4vw,98px)/.87 Georgia,serif;letter-spacing:-.072em;text-align:left}
+#og-copy strong em{display:block;margin-left:.03em;color:#c6ec64;font:italic 800 1.06em/.99 Georgia,serif;letter-spacing:-.085em}
+#og-copy p{margin:0;max-width:33ch;color:#f2efdb;font:550 clamp(14px,1.4vw,20px)/1.35 system-ui,sans-serif}
+#og-print{position:relative;justify-self:center;display:grid;place-items:center;grid-template: minmax(0,1fr) / minmax(0,1fr);width:min(100%,370px);height:clamp(220px,25vw,338px);transform:rotate(4deg);isolation:isolate;background:radial-gradient(#b9ae811f .9px,transparent 1.2px) 0 0/4px 4px,#faf0ca;box-shadow:7px 9px 0 #11241c,0 0 0 2px #172b20;border:6px solid #fff5d9}
+#og-print::before{content:"";position:absolute;inset:3px;pointer-events:none;border:1px solid #b4aa7c}
+#og-beast{grid-area:1/1;display:block;position:relative;width:91%;height:91%;min-height:0;object-fit:contain;mix-blend-mode:multiply;transform:rotate(-5deg)}
+#og-ribbon{position:absolute;z-index:1;right:-14px;top:6%;height:13%;width:26%;transform:rotate(17deg);pointer-events:none}
+#og-ribbon::before,#og-ribbon::after{content:"";position:absolute;top:0;width:51%;height:65%;border:6px solid #c92b3c;border-bottom-color:#93192f;background:#7b152d;box-shadow:inset 0 2px #f0796f,2px 2px #50202b}
+#og-ribbon::before{left:0;transform:skewY(14deg);border-radius:75% 65% 24% 42%}
+#og-ribbon::after{right:0;transform:skewY(-14deg);border-radius:65% 75% 42% 24%}
+#og-ribbon i{position:absolute;inset:46% 23% -55%;background:linear-gradient(90deg,#aa2037,#ec4450 35%,#8e1830 55%,#d32c47 74%);clip-path:polygon(31% 0,70% 0,100% 95%,76% 78%,65% 100%,48% 31%,20% 98%,13% 73%,0 80%)}
+#og-stage::after{content:"";position:absolute;inset:auto 0 0;height:8px;background:repeating-linear-gradient(135deg,#b32536 0 13px,#fff0c9 13px 19px,#223c2d 19px 27px,#fff0c9 27px 33px)}
+html.odpc-grinch-on body,html.odpc-grinch-on #page{background-color:#eaf0cf!important;background-image:radial-gradient(ellipse 75px 18px at 0% 9%,#a6c7559c 98%,transparent),radial-gradient(ellipse 10px 6px at 4% 10%,#83a746a8 97%,transparent),radial-gradient(ellipse 66px 19px at 100% 81%,#adcb6990 97%,transparent),repeating-linear-gradient(126deg,transparent 0 6px,#506b390d 6px 7px)!important;background-size:100% 470px!important}
+html.odpc-grinch-on #masthead .site-logo-img{display:none!important}
+html.odpc-grinch-on body.home #masthead .ast-above-header-wrap{display:none!important}
+html.odpc-grinch-on body.home #masthead{padding-block:0!important}
+html.odpc-grinch-on :is(#masthead,#odpc-navigation,.site-footer){background:#163628!important}
+html.odpc-grinch-on #odpc-navigation{box-sizing:border-box;width:100%;max-width:none!important;padding-block:6px!important}
+html.odpc-grinch-on body.home #odpc-navigation::before{display:none!important}
+html.odpc-grinch-on #odpc-navigation .odpc-menu-bar{background:#203d2d!important;border-color:#86a255!important}
+html.odpc-grinch-on :is(main,.entry-content) :is(h1,h2,.entry-title){text-decoration:underline;text-decoration-color:#9dbd43;text-decoration-thickness:.074em;text-underline-offset:.15em}
+html.odpc-grinch-on :is(.ob-service,.ob-product,.ob-reference,.kg-card,.kg-station,.wp-block-post,.ast-article-post){border-inline-start:4px solid #7da834!important;box-shadow:0 3px 0 #395a2f48!important}
+html.odpc-grinch-on :is(.ob-btn,.kg-btn,.wp-block-button__link,.om-button,.search-submit){background:#31572c!important;color:#fffce6!important;border-color:#8fad4e!important;box-shadow:inset 0 -3px #b32d42!important}
+html.odpc-grinch-on :is(.ob-section,.kg-hero,.entry-content){border-block-start:3px solid #9cbd4a}
+@media(max-width:760px){#og-inner{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:3%;padding-inline:5%}#og-copy strong{font-size:clamp(37px,7.3vw,56px)}#og-print{height:clamp(125px,30vw,222px);border-width:4px}#og-brand{font-size:13px}#og-copy p{font-size:13px}#og-ribbon{right:-8px}#og-ribbon::before,#og-ribbon::after{border-width:3px}#odpc-navigation .odpc-menu-bar:has(#odpc-grinch-toggle){justify-content:flex-end;gap:5px}#odpc-navigation .odpc-menu-bar:has(#odpc-grinch-toggle) .odpc-nav-note{flex:1 1 65px}}
+@media(max-width:480px){#og-inner{padding:25px 5% 30px;grid-template-columns:1.13fr 1fr;gap:5%}#og-stage::before{right:-21%;width:65%}#og-copy strong{font-size:clamp(28px,8.5vw,41px);margin-block:.35em .22em}#og-copy p{max-width:19ch;line-height:1.35}#og-print{height:clamp(138px,40vw,182px)}#odpc-grinch-toggle{padding-inline:7px;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){html.odpc-grinch-on #og-print{animation:og-pin .6s ease-out both;transform-origin:65% 0}@keyframes og-pin{from{transform:translateY(-6px) rotate(1deg)}70%{transform:rotate(5deg)}to{transform:rotate(4deg)}}}
+#og-choices{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+#og-choices>span{color:#e1ebbe;font:650 12px/1.2 system-ui,sans-serif}
+#og-choices button{display:grid;place-items:center;width:48px;height:48px;min-width:44px;padding:3px;overflow:hidden;border:2px solid #758b6b;border-radius:5px;background:#fff6dc;cursor:pointer}
+#og-choices img{width:100%;height:100%;max-height:38px;object-fit:contain}
+#og-choices button[aria-pressed=true]{outline:2px solid #d2ed69;outline-offset:2px}
+#og-choices button:focus-visible{outline:3px solid white;outline-offset:3px}
+html.odpc-grinch-on #odpc-home.ob :is(.ob-hero,.ob-service){background:radial-gradient(ellipse at 98% 0%,#395c31,transparent 60%),#182e25!important;border-top-color:#adc85a!important}
+@media(max-width:760px){#og-choices{grid-column:1/-1;margin:8px 0 0;gap:7px}#og-choices button{width:44px;height:44px}#og-choices>span{width:100%}}
+@media(min-width:761px){#og-copy{grid-row:1}#og-print{grid-column:2;grid-row:1/3}#og-inner{row-gap:0}#og-choices{align-self:start;margin-top:0}#og-copy{align-self:end;padding-bottom:22px}}
 </style>
 <template id="og-template">
 <div id="og-stage" hidden>
-  <div id="og-copy"><small>odpc.de / Grinch-Modus</small><strong>Weihnachten?<em>Nicht mit mir!</em></strong><p>Weihnachten geklaut. Performance gerettet.</p></div>
-  <!-- Original vector illustration for ODPC: a horned winter gremlin with a gift-ribbon scarf. -->
-  <svg id="og-beast" viewBox="0 0 500 330" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-   <defs>
-    <linearGradient id="og-fur" x2=".7" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#e4f77b"/><stop offset=".45" stop-color="#a9db38"/><stop offset="1" stop-color="#69a62d"/></linearGradient>
-    <pattern id="og-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0v8" stroke="#354f25" stroke-opacity=".19" stroke-width="2"/></pattern>
-    <path id="og-face" d="M125 143Q88 133 44 93q1 45 31 62l-16-3 25 23-10-1q12 15 50 16l-16 21 17-6-10 23 19-9q5 35 44 55l-7 4 36 8q33 20 66 12l-5 7q40-4 61-26l-1 8 23-21-2 9q27-23 33-57l13 8-6-23 14 6-13-25q46-4 68-34l-13 4q26-24 30-64-25 24-73 34-6-38-43-53l7-8-28 1 8-12-33 5 7-12-28 8q-22-18-42-18l11 11-35-3 9 9-27-1 5 8q-36 8-54 45z"/>
-   </defs>
-   <g fill="#32502c" opacity=".8"><circle cx="73" cy="70" r="5"/><circle cx="53" cy="59" r="3"/><path d="m427 43 4 12 12 4-12 4-4 12-4-12-12-4 12-4zM68 215l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g>
-   <g stroke="#192b1e" stroke-width="5" stroke-linejoin="round">
-    <path fill="#56782c" d="M105 345q7-54 79-81l45-18 74-2q67 13 103 101z"/>
-    <path fill="#f5d288" d="M162 111q-36-34-12-90 0 39 43 63zm138-31q28-28 26-69 37 39 6 88z"/>
-    <path fill="none" stroke="#91683a" stroke-width="3" d="m151 52 10 4m-10 9 16 6m155-31 10 4m-14 9 15 6"/>
-    <use href="#og-face" fill="url(#og-fur)"/><use href="#og-face" fill="url(#og-hatch)" stroke="none"/>
-    <path fill="#659533" stroke-width="2" d="M69 119q20 19 55 29l-6 24q-31-9-49-53zm320 26q33-8 57-22-16 28-48 42z"/>
-    <path fill="#ffde76" d="M151 145q32-26 78 20-4 30-37 29-30-7-41-49zm113 23q31-39 76-34-2 39-43 50-22 7-33-16z"/>
-    <g fill="#182b1e" stroke="none"><ellipse cx="208" cy="166" rx="7" ry="14"/><ellipse cx="288" cy="162" rx="7" ry="14"/></g>
-    <path fill="#385127" d="m137 129 18-1-8-11q34 4 63 28l21 17q-30-7-54-16l-30-8 8-2zm118 28q28-37 79-53l-7 12 21-2-11 10 14-1q-40 7-69 25z"/>
-    <path fill="#395335" d="M224 185q14-9 33-6 6 9-12 21-15-5-21-15z"/>
-    <path fill="#243828" d="M155 200q69 58 165 8l24-17q-22 59-83 66-58 8-106-57z"/>
-    <path fill="#fff0bf" stroke-width="2.5" d="m172 212 21 10-5 12zm134 5 15-7-9 18z"/>
-    <g fill="none" stroke="#557a31" stroke-width="3" stroke-linecap="round"><path d="m144 176 16 8m-24-1 14 8m194-28-14 10m21-4-13 11m-151 62 10 9m115-9-10 8m-75 12q20 7 37 2"/></g>
-    <path fill="#bd2837" d="M157 263q82 57 179-9l8 24q-102 64-190 6z"/>
-    <g id="og-bow"><path fill="#cd3146" d="M320 282q-38-34-54-18-12 20 4 39 21 4 49-13 16 26 43 31 21-17 16-38-17-16-51 0z"/><path fill="#9a1b34" d="m315 285-22 42 15-5 8 11 13-43 12 40 8-10 14 1-32-37z"/><path fill="#ed5e59" d="m316 275 16 4-2 19-17-3z"/></g>
-   </g>
-  </svg>
+  <div id="og-inner">
+    <div id="og-copy"><a id="og-brand" href="/" aria-label="odpc.de – Startseite">odpc.de</a><strong>Frohes<em>Grinchmas!</em></strong><p>Weihnachten geklaut. Deine IT läuft.</p></div>
+    <div id="og-print"><img id="og-beast" width="510" height="638" decoding="async" alt="Der grinsende Grinch mit roter Weihnachtsmütze"><span id="og-ribbon" aria-hidden="true"><i></i></span></div>
+    <div id="og-choices" role="group" aria-label="Grinch-Motiv wählen"><span>Motiv wählen</span></div>
+  </div>
 </div>
 </template>
-<script id="odpc-grinch-home-script" data-version="2.0.0">
+<script id="odpc-grinch-home-script" data-version="2.1.0">
 (function () {
     'use strict';
     function mount() {
@@ -101,7 +102,52 @@ html.odpc-grinch-on :is(.ob-section,.kg-hero,.entry-content){border-block-start:
             stage.after(row);
             row.append(button);
         }
+        var base = '/wp-content/uploads/2026/11/';
+        var motifs = [
+            ['il_510x638.8919362917_i12n.jpg', 'Grinch mit Weihnachtsmütze', 'Weihnachten geklaut. Deine IT läuft.'],
+            ['il_794xN.8755618508_l745.jpg', 'Grinch als Geschenkpapier', 'Alles eingepackt. Sogar das Backup.'],
+            ['p_72223.jpg', 'Grinch auf dem Filmplakat', 'Großes Kino. Selbst der Grinch braucht IT.'],
+            ['il_680x540.7487668588_21wf-1.jpg', 'Das grüne Grinsen', 'So grinst er, wenn das WLAN wieder läuft.'],
+            ['il_680x540.8794435276_s204.jpg', 'Merry Grinchmas', 'Ho ho halt! Erst das Update, dann die Plätzchen.']
+        ];
+        var choices = stage.querySelector('#og-choices');
+        var portrait = stage.querySelector('#og-beast');
+        var caption = stage.querySelector('#og-copy p');
+        caption.setAttribute('aria-live', 'polite');
+        var selected = 0;
+        try { selected = Number(localStorage.getItem('odpc-grinch-art')); } catch (error) {}
+        if (!Number.isInteger(selected) || !motifs[selected]) selected = 0;
+        function select(index) {
+            selected = index;
+            var motif = motifs[index];
+            portrait.src = base + motif[0];
+            portrait.alt = motif[1];
+            caption.textContent = motif[2];
+            choices.querySelectorAll('button').forEach(function (item, i) {
+                item.setAttribute('aria-pressed', String(i === index));
+            });
+        }
+        function showGallery() {
+            if (choices.querySelector('button')) return;
+            motifs.forEach(function (motif, i) {
+                var item = document.createElement('button');
+                item.type = 'button';
+                item.setAttribute('aria-label', motif[1]);
+                item.setAttribute('aria-controls', 'og-beast');
+                var thumb = document.createElement('img');
+                thumb.alt = '';
+                thumb.src = base + motif[0];
+                item.append(thumb);
+                choices.append(item);
+                item.addEventListener('click', function () {
+                    select(i);
+                    try { localStorage.setItem('odpc-grinch-art', String(i)); } catch (error) {}
+                });
+            });
+            select(selected);
+        }
         function apply(on) {
+            if (on) showGallery();
             stage.hidden = !on;
             document.documentElement.classList.toggle('odpc-grinch-on', on);
             button.setAttribute('aria-pressed', String(on));
