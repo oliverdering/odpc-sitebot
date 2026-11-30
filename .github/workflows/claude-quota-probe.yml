@@ -1,0 +1,37 @@
+name: Claude quota capability probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check authorization and probe
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          set -eu
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "Missing authorized CLAUDE_CODE_OAUTH_TOKEN secret"
+            exit 1
+          fi
+          npm install -g @anthropic-ai/claude-code
+          mkdir -p ~/.claude
+          cat > ~/.claude/probe.sh <<'EOF'
+          #!/usr/bin/env bash
+          jq -c '{has_rate_limits: (.rate_limits != null), five_hour: (.rate_limits.five_hour.used_percentage != null), seven_day: (.rate_limits.seven_day.used_percentage != null)}' >> /tmp/one-control-probe.log
+          echo probe
+          EOF
+          chmod 700 ~/.claude/probe.sh
+          echo '{"statusLine":{"type":"command","command":"bash ~/.claude/probe.sh"}}' > ~/.claude/settings.json
+          claude -p "Reply only OK" --max-turns 1 --tools "" >/dev/null
+          if [ -s /tmp/one-control-probe.log ]; then
+            cat /tmp/one-control-probe.log
+          else
+            echo "No StatusLine observation in headless mode"
+          fi
