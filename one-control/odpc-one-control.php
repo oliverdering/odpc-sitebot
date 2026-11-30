@@ -2,16 +2,18 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.1.0
+ * Version: 0.1.1
  */
+namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
 function odpc_oc_targets() {
  return ['odpc.de','ai.odpc.de','drol.odpc.de','ra-justen.de','tante-lenchen.odpc.de'];
 }
 add_filter('cron_schedules', function($s){$s['odpc_oc_5min']=['interval'=>300,'display'=>'one.control 5 minutes'];return $s;});
 add_action('init',function(){if(!wp_next_scheduled('odpc_oc_poll'))wp_schedule_event(time()+60,'odpc_oc_5min','odpc_oc_poll');});
-register_deactivation_hook(__FILE__,function(){wp_clear_scheduled_hook('odpc_oc_poll');});
+
 add_action('odpc_oc_poll',function(){
+ if (function_exists('\\odpc_oc_targets')) return;
  if(get_transient('odpc_oc_lock'))return;
  set_transient('odpc_oc_lock',1,120);
  $old=get_option('odpc_oc_snapshot',[]); $rows=[];
@@ -45,7 +47,7 @@ add_action('rest_api_init',function(){
   'callback'=>function($request){
    $p=$request->get_json_params();
    if(!is_array($p)||($p['publish']??false)!==true||($p['provider']??'')!=='Anthropic'||($p['product']??'')!=='Claude Code – Sitzung (5 h)'||($p['status']??'')!=='ok')
-    return new WP_Error('invalid_quota','Approved Claude session observation required',['status'=>400]);
+    return new \WP_Error('invalid_quota','Approved Claude session observation required',['status'=>400]);
    $v=$p['remaining_percent']??null;
    $stamp=$p['captured_at']??null; $reset=$p['reset_at']??null;
    $t=is_string($stamp)?strtotime($stamp):false; $r=is_string($reset)?strtotime($reset):false;
@@ -70,6 +72,10 @@ add_action('template_redirect',function(){
 });
 add_filter('the_content',function($content){
  if(!is_page(3866)||!in_the_loop()||!is_main_query())return $content;
+ if(strpos($content,'class="odpc-oc"')!==false){
+  [$value,$label,$color]=odpc_oc_claude_display();
+  return preg_replace_callback('~(margin:auto">)— %(</div><strong>Claude</strong><br><small>)Nicht verbunden(</small>)~u',function($m)use($value,$label){return $m[1].esc_html($value).$m[2].esc_html($label).$m[3];},$content,1) ?? $content;
+ }
  $rows=get_option('odpc_oc_snapshot',[]);
  $out='<section class="odpc-oc"><style>.odpc-oc{background:#101923;color:#fff;padding:20px;border-radius:14px}.odpc-oc h2,.odpc-oc h3,.odpc-oc a{color:#fff}.odpc-oc details{background:#1d2937;padding:12px;margin:10px 0;border-radius:8px}.odpc-oc summary{cursor:pointer;font-weight:bold}.odpc-oc p{margin:8px 0}.odpc-oc .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}</style><h2>one.control</h2><p>Deine digitale Welt. Unter Kontrolle.</p><p><a href="https://allestörungen.de/" rel="noopener noreferrer">Allestörungen.de</a> · Störungsticker</p>'; $signals=get_option('odpc_oc_signals',[]); $rank=['critical'=>0,'major'=>1,'minor'=>2,'maintenance'=>3,'unknown'=>4,'none'=>5]; usort($signals,function($a,$b)use($rank){return ($rank[$a['indicator']]??4)<=>($rank[$b['indicator']]??4);}); $out.='<div style="overflow-x:auto;white-space:nowrap;padding:8px" tabindex="0">'; foreach($signals as $s){$fresh=time()-$s['observed']<900;$out.='<span style="margin-right:20px">'.esc_html($s['name'].' · '.($fresh?$s['description']:'Veraltet')).'</span>';} $out.='</div><details open><summary>Webseiten – HTTP-Erreichbarkeit</summary>';
  foreach(odpc_oc_targets() as $host){
@@ -84,4 +90,4 @@ add_filter('the_content',function($content){
  $out.='</details>';
  foreach(['Google Analytics & SEO','Hardware','Hosting & Cloud','Software & Sicherheit','GitHub & Automatisierung','Kosten & Lizenzen'] as $name){$out.='<details><summary>'.esc_html($name).'</summary><p>Datenquelle noch nicht verbunden.</p></details>';}
  return $out.'<small>powered by odpc.de</small></section>';
-},99);
+},9999);
