@@ -1,13 +1,6 @@
-name: ODPC Grinch takeover (manual)
+name: ODPC / Remove retired seasonal module
 on:
   workflow_dispatch:
-    inputs:
-      mode:
-        type: choice
-        description: Deploy 2.1.0, return to 2.0.0 (previous) or 0.1.0 (rollback)
-        required: true
-        default: deploy
-        options: [deploy, previous, rollback]
 permissions:
   contents: read
 concurrency:
@@ -22,28 +15,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 0
-      - name: Validate public scope, syntax and recovery source
+      - name: Check removal script and repository state
         run: |
-          set -euo pipefail
-          module=site-deploy/odpc.de/odpc-grinch-home.php
-          git show "7bd368636d15414dfc6669e7e72b63499455cd4b:$module" > grinch-baseline.php
-          echo '09ab20fe19d798cb38204d220f294f3812cb72d6fb66aa931dda81180e4661bf  grinch-baseline.php' | sha256sum --check
-          git show "cdf1a183adf11cebd88918fd6cc5a3b76dee801d:$module" > grinch-previous.php
-          echo '7d5944310bca485b76464fd9e04a817c90890baa9dee1a1491979f0bf5180ef7  grinch-previous.php' | sha256sum --check
-          php -l "$module"
-          php scripts/test_odpc_grinch_scope.php
+          test ! -e site-deploy/odpc.de/odpc-grinch-home.php
           python3 -m py_compile scripts/deploy_odpc_grinch_home.py
-          sed -n '/^<script id="odpc-grinch-home-script"/,/^<\/script>/{ /^</!p; }' "$module" > "$RUNNER_TEMP/odpc-grinch.js"
-          test -s "$RUNNER_TEMP/odpc-grinch.js"
-          node --check "$RUNNER_TEMP/odpc-grinch.js"
       - name: Install SFTP library
         run: python3 -m pip install 'paramiko>=3.4,<5'
-      - name: Deploy selected version with backup, public QA and automatic rollback
+      - name: Remove verified seasonal module with backup and public QA
         env:
           ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
-          GRINCH_MODE: ${{ inputs.mode }}
-        run: python3 scripts/deploy_odpc_grinch_home.py --mode "$GRINCH_MODE"
+        run: python3 scripts/deploy_odpc_grinch_home.py
       - name: Retain previous version for recovery
         if: always()
         uses: actions/upload-artifact@v4
