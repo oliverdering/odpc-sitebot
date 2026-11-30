@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.1.1
+ * Version: 0.1.2
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -52,9 +52,9 @@ add_action('rest_api_init',function(){
    $stamp=$p['captured_at']??null; $reset=$p['reset_at']??null;
    $t=is_string($stamp)?strtotime($stamp):false; $r=is_string($reset)?strtotime($reset):false;
    if(!is_numeric($v)||!is_finite((float)$v)||$v<0||$v>100||!$t||$t>time()+60||time()-$t>900||!$r||$r<=time())
-    return new WP_Error('invalid_quota','Invalid or stale observation',['status'=>400]);
+    return new \WP_Error('invalid_quota','Invalid or stale observation',['status'=>400]);
    $old=get_option('odpc_oc_claude_quota',[]);
-   if(($old['observed']??0)>$t)return new WP_Error('old_quota','Older observation',['status'=>409]);
+   if(($old['observed']??0)>$t)return new \WP_Error('old_quota','Older observation',['status'=>409]);
    update_option('odpc_oc_claude_quota',['remaining'=>(float)$v,'observed'=>$t,'reset'=>$r],false);
    return rest_ensure_response(['accepted'=>true]);
   }
@@ -91,3 +91,22 @@ add_filter('the_content',function($content){
  foreach(['Google Analytics & SEO','Hardware','Hosting & Cloud','Software & Sicherheit','GitHub & Automatisierung','Kosten & Lizenzen'] as $name){$out.='<details><summary>'.esc_html($name).'</summary><p>Datenquelle noch nicht verbunden.</p></details>';}
  return $out.'<small>powered by odpc.de</small></section>';
 },9999);
+
+ // Public aggregate runtime metrics; never expose versions, paths or security findings.
+ add_filter('the_content',function($content){
+ if(!is_page(3866)||!in_the_loop()||!is_main_query()||strpos($content,'class="odpc-oc"')===false)return $content;
+ $active=(array)get_option('active_plugins',[]);
+ $signals=(array)get_option('odpc_oc_signals',[]);
+ $github='Keine aktuellen Statusdaten';
+ foreach($signals as $s){if(($s['name']??'')==='GitHub'&&time()-(int)($s['observed']??0)<900){$github=(string)($s['description']??'Unbekannt');break;}}
+ $modules=[
+ 'Hosting & Cloud'=>'WordPress-Laufzeit: erreichbar · Live-Abfrage '.wp_date('H:i:s').' Uhr',
+ 'Software & Sicherheit'=>count($active).' aktive reguläre Plugins · Sicherheitsdetails nicht öffentlich',
+ 'GitHub & Automatisierung'=>'GitHub-Dienststatus: '.$github.' · Repository-Deploymentdaten noch nicht verbunden'
+ ];
+ foreach($modules as $name=>$value){
+ $pattern='~(<summary>'.preg_quote(esc_html($name),'~').'</summary>)\s*<p>Datenquelle noch nicht verbunden\.</p>~u';
+ $content=preg_replace_callback($pattern,function($m)use($value){return $m[1].'<p>'.esc_html($value).'</p>';},$content,1)??$content;
+ }
+ return $content;
+ },10000);
