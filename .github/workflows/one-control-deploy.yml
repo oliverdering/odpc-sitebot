@@ -1,0 +1,38 @@
+name: one.control production deployment
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/one-control-deploy.yml'
+      - 'one-control/odpc-one-control.php'
+      - 'scripts/deploy_one_control.py'
+permissions:
+  contents: read
+concurrency:
+  group: one-control-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: php -l one-control/odpc-one-control.php
+      - run: python3 -m unittest discover -s one-control/collectors -p 'test_*.py'
+      - run: python3 -m py_compile scripts/deploy_one_control.py one-control/collectors/publish_claude.py one-control/collectors/claude_collector.py
+      - run: python3 -m pip install 'paramiko>=3.4,<5'
+      - name: Deploy and verify
+        env:
+          ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
+        run: python3 scripts/deploy_one_control.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: one-control-previous
+          path: one-control-backups/
+          if-no-files-found: ignore
+          retention-days: 15
