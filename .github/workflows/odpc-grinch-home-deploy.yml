@@ -4,10 +4,10 @@ on:
     inputs:
       mode:
         type: choice
-        description: Deploy version 2.0.0 or restore version 0.1.0
+        description: Deploy 2.1.0, return to 2.0.0 (previous) or 0.1.0 (rollback)
         required: true
         default: deploy
-        options: [deploy, rollback]
+        options: [deploy, previous, rollback]
 permissions:
   contents: read
 concurrency:
@@ -29,6 +29,8 @@ jobs:
           module=site-deploy/odpc.de/odpc-grinch-home.php
           git show "7bd368636d15414dfc6669e7e72b63499455cd4b:$module" > grinch-baseline.php
           echo '09ab20fe19d798cb38204d220f294f3812cb72d6fb66aa931dda81180e4661bf  grinch-baseline.php' | sha256sum --check
+          git show "cdf1a183adf11cebd88918fd6cc5a3b76dee801d:$module" > grinch-previous.php
+          echo '7d5944310bca485b76464fd9e04a817c90890baa9dee1a1491979f0bf5180ef7  grinch-previous.php' | sha256sum --check
           php -l "$module"
           php scripts/test_odpc_grinch_scope.php
           python3 -m py_compile scripts/deploy_odpc_grinch_home.py

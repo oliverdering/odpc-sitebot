@@ -33,7 +33,8 @@ check(!odpc_grinch_public_html(), 'POST must remain untouched');
 $_SERVER['REQUEST_METHOD'] = 'GET';
 foreach ([[], ['archive' => true]] as $flags) {
     ob_start(); $hooks['wp_footer'](); $html = ob_get_clean();
-    check(substr_count($html, 'id="odpc-grinch-home-script" data-version="2.0.0"') === 1, 'public HTML');
+    check(strpos($html, 'il_510x638.8919362917_i12n.jpg') !== false, 'supplied portrait');
+    check(substr_count($html, 'id="odpc-grinch-home-script" data-version="2.1.0"') === 1, 'public HTML');
 }
 $_SERVER['REQUEST_URI'] = '/remote-fernwartung/?example=1';
 http_response_code(200);
