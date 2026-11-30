@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Publish or restore the single ODPC Grinch module. Credentials stay in Actions."""
-import argparse
+"""Retire the verified ODPC seasonal module and check the public frontend."""
+import stat
 import base64
 import hashlib
 import hmac
@@ -16,17 +16,16 @@ HOST = "home119567219.1and1-data.host"
 USER = "acc1461323326"
 PIN = "SHA256:1gx2w8Rtv3wCgi7Jh8myf/KVd72cRQbow03UP8P095Q"
 ROOT = "/clickandbuilds/Dering"
-SOURCE = Path("site-deploy/odpc.de/odpc-grinch-home.php")
 TARGET = ROOT + "/wp-content/mu-plugins/odpc-grinch-home.php"
 BACKUP = Path("grinch-backups/previous.php")
-BASELINE_SHA256 = "09ab20fe19d798cb38204d220f294f3812cb72d6fb66aa931dda81180e4661bf"
+KNOWN_RELEASES = {
+    "5aae0f2083dd6b023b445a70eff4a1fbc10f528032162cd102104a94738098c9",
+    "7d5944310bca485b76464fd9e04a817c90890baa9dee1a1491979f0bf5180ef7",
+    "09ab20fe19d798cb38204d220f294f3812cb72d6fb66aa931dda81180e4661bf",
+}
 LIMIT = 15000
-MARKER = b'id="odpc-grinch-home-script"'
-VERSION = b'id="odpc-grinch-home-script" data-version="2.1.0"'
-PREVIOUS_VERSION = b'id="odpc-grinch-home-script" data-version="2.0.0"'
-PREVIOUS_SHA256 = "7d5944310bca485b76464fd9e04a817c90890baa9dee1a1491979f0bf5180ef7"
-ARTWORK = (b'il_510x638.8919362917_i12n.jpg', b'il_794xN.8755618508_l745.jpg', b'p_72223.jpg',
-           b'il_680x540.7487668588_21wf-1.jpg', b'il_680x540.8794435276_s204.jpg')
+MARKERS = (b"odpc-grinch-home-script", b"odpc-grinch-toggle", b"odpc-grinch-home-style",
+           b'id="og-stage"', b'id="og-template"')
 PAGES = ("", "ki-mediathek", "news-signals", "contact-me", "remote-fernwartung",
          "ki-mediathek-news-signals-sendeschluss")
 
@@ -45,17 +44,12 @@ def page(path):
         return html
 
 
-def verify(version):
+def verify_absence():
     for path in PAGES:
         html = page(path)
-        count = int(version is not None or path == "")
-        if html.count(MARKER) != count or (version and html.count(version) != 1):
-            raise RuntimeError("Unexpected Grinch version on /" + path)
-        if version is None and (VERSION in html or PREVIOUS_VERSION in html):
-            raise RuntimeError("Expected homepage-only baseline on /" + path)
-        if version == VERSION and not all(name in html for name in ARTWORK):
-            raise RuntimeError("Missing supplied artwork on /" + path)
-        print("PASS public HTML /" + path, flush=True)
+        if any(marker in html for marker in MARKERS):
+            raise RuntimeError("Seasonal module still present on /" + path)
+        print("PASS original public HTML /" + path, flush=True)
 
 
 def remote_read(sftp, path):
@@ -76,28 +70,28 @@ def install(sftp, data):
     sftp.posix_rename(tmp, TARGET)
 
 
-def publish(sftp, release, baseline, prior, mode):
+def retire(sftp):
     sftp.stat(ROOT + "/wp-config.php")
-    previous = remote_read(sftp, TARGET)
-    versions = {baseline: None, prior: PREVIOUS_VERSION, release: VERSION}
-    if previous not in versions:
-        raise RuntimeError("Remote module differs from the reviewed versions; no upload")
-    source = {"deploy": release, "rollback": baseline, "previous": prior}[mode]
-    verify(versions[previous])
-    if previous == source:
-        print("Requested version is already active")
+    try:
+        target = sftp.lstat(TARGET)
+    except FileNotFoundError:
+        verify_absence()
         return
+    if not stat.S_ISREG(target.st_mode):
+        raise RuntimeError("Unexpected installation target type")
+    previous = remote_read(sftp, TARGET)
+    if hashlib.sha256(previous).hexdigest() not in KNOWN_RELEASES:
+        raise RuntimeError("Unknown live file; removal stopped")
+    page("")
     BACKUP.parent.mkdir(exist_ok=True)
     BACKUP.write_bytes(previous)
     if BACKUP.read_bytes() != previous:
         raise RuntimeError("Recovery copy verification failed")
+    sftp.remove(TARGET)
     try:
-        install(sftp, source)
-        if remote_read(sftp, TARGET) != source:
-            raise RuntimeError("Active module checksum mismatch")
         for attempt in range(3):
             try:
-                verify(versions[source])
+                verify_absence()
                 return
             except (OSError, RuntimeError):
                 if attempt == 2:
@@ -107,28 +101,11 @@ def publish(sftp, release, baseline, prior, mode):
         install(sftp, previous)
         if remote_read(sftp, TARGET) != previous:
             raise RuntimeError("Restored module checksum mismatch")
-        verify(versions[previous])
         print("ROLLBACK completed", flush=True)
         raise
-    finally:
-        try:
-            sftp.remove(TARGET + ".deploying")
-        except FileNotFoundError:
-            pass
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=("deploy", "rollback", "previous"), required=True)
-    args = parser.parse_args()
-    release = SOURCE.read_bytes()
-    baseline = Path("grinch-baseline.php").read_bytes()
-    prior = Path("grinch-previous.php").read_bytes()
-    if (not release.startswith(b"<?php") or len(release) > LIMIT or VERSION not in release
-            or b"odpc_grinch_public_html()" not in release
-            or not all(name in release for name in ARTWORK) or hashlib.sha256(prior).hexdigest() != PREVIOUS_SHA256
-            or hashlib.sha256(baseline).hexdigest() != BASELINE_SHA256):
-        raise RuntimeError("Unrecognized release or recovery source")
     password = os.environ["ODPC_SFTP_PASSWORD"]
     with paramiko.Transport((HOST, 22)) as transport:
         transport.start_client(timeout=25)
@@ -140,7 +117,7 @@ def main():
         if not transport.is_authenticated():
             raise RuntimeError("SFTP authentication failed")
         with paramiko.SFTPClient.from_transport(transport) as sftp:
-            publish(sftp, release, baseline, prior, args.mode)
+            retire(sftp)
 
 
 if __name__ == "__main__":
