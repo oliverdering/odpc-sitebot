@@ -37,6 +37,32 @@ add_action('odpc_oc_poll',function(){
  update_option('odpc_oc_signals',$signals,false);
  delete_transient('odpc_oc_lock');
 });
+// Authenticated ingestion of explicitly approved public Claude quota aggregates.
+add_action('rest_api_init',function(){
+ register_rest_route('one-control/v1','/claude-quota',[
+  'methods'=>'POST',
+  'permission_callback'=>function(){return current_user_can('manage_options');},
+  'callback'=>function($request){
+   $p=$request->get_json_params();
+   if(!is_array($p)||($p['publish']??false)!==true||($p['provider']??'')!=='Anthropic'||($p['product']??'')!=='Claude Code – Sitzung (5 h)'||($p['status']??'')!=='ok')
+    return new WP_Error('invalid_quota','Approved Claude session observation required',['status'=>400]);
+   $v=$p['remaining_percent']??null;
+   $stamp=$p['captured_at']??null; $reset=$p['reset_at']??null;
+   $t=is_string($stamp)?strtotime($stamp):false; $r=is_string($reset)?strtotime($reset):false;
+   if(!is_numeric($v)||!is_finite((float)$v)||$v<0||$v>100||!$t||$t>time()+60||time()-$t>900||!$r||$r<=time())
+    return new WP_Error('invalid_quota','Invalid or stale observation',['status'=>400]);
+   $old=get_option('odpc_oc_claude_quota',[]);
+   if(($old['observed']??0)>$t)return new WP_Error('old_quota','Older observation',['status'=>409]);
+   update_option('odpc_oc_claude_quota',['remaining'=>(float)$v,'observed'=>$t,'reset'=>$r],false);
+   return rest_ensure_response(['accepted'=>true]);
+  }
+ ]);
+});
+function odpc_oc_claude_display(){
+ $q=get_option('odpc_oc_claude_quota',[]);
+ if(!isset($q['remaining'],$q['observed'],$q['reset'])||time()-$q['observed']>900||$q['reset']<=time())return ['— %','Keine aktuellen Daten','#536171'];
+ return [number_format_i18n($q['remaining'],1).' %','Claude Code · 5 h · Restkontingent','#16a34a'];
+}
 add_action('template_redirect',function(){
  if(!is_page(3866))return;
  nocache_headers();
@@ -54,7 +80,7 @@ add_filter('the_content',function($content){
   $out.='<p><span class="dot" style="background:'.esc_attr($color).'"></span>'.esc_html($host).' — '.esc_html($label).'<br><small>Updates, Backup und SSL-Ablauf: noch nicht verbunden</small></p>';
  }
  $out.='</details><details open><summary>KI-Agenten</summary>';
- $out.='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px">'; foreach(['Oxana / Codex','Oxana / Work','Claude','Claire','Lee','Monkey'] as $name){$out.='<div style="text-align:center"><div style="border:8px solid #536171;border-bottom-color:transparent;border-radius:50%;width:80px;height:80px;display:grid;place-items:center;margin:auto">— %</div><strong>'.esc_html($name).'</strong><br><small>Nicht verbunden</small></div>';} $out.='</div>';
+ $out.='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px">'; foreach(['Oxana / Codex','Oxana / Work','Claude','Claire','Lee','Monkey'] as $name){[$value,$label,$color]=$name==='Claude'?odpc_oc_claude_display():['— %','Nicht verbunden','#536171'];$out.='<div style="text-align:center"><div style="border:8px solid '.esc_attr($color).';border-bottom-color:transparent;border-radius:50%;width:80px;height:80px;display:grid;place-items:center;margin:auto">'.esc_html($value).'</div><strong>'.esc_html($name).'</strong><br><small>'.esc_html($label).'</small></div>';} $out.='</div>';
  $out.='</details>';
  foreach(['Google Analytics & SEO','Hardware','Hosting & Cloud','Software & Sicherheit','GitHub & Automatisierung','Kosten & Lizenzen'] as $name){$out.='<details><summary>'.esc_html($name).'</summary><p>Datenquelle noch nicht verbunden.</p></details>';}
  return $out.'<small>powered by odpc.de</small></section>';
