@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.1.2
+ * Version: 0.1.3
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -110,3 +110,33 @@ add_filter('the_content',function($content){
  }
  return $content;
  },10000);
+
+ // Read-only public repository workflow summary; no credentials or private logs.
+ add_action('odpc_oc_poll',function(){
+ if(get_transient('odpc_oc_gh_poll'))return;
+ set_transient('odpc_oc_gh_poll',1,300);
+ $url='https://api.github.com/repos/oliverdering/odpc-sitebot/actions/runs?per_page=20&branch=main';
+ $res=wp_safe_remote_get($url,['timeout'=>8,'redirection'=>0,'headers'=>['Accept'=>'application/vnd.github+json','User-Agent'=>'ODPC-one-control'],'limit_response_size'=>524288]);
+ if(is_wp_error($res)||wp_remote_retrieve_response_code($res)!==200)return;
+ $data=json_decode(wp_remote_retrieve_body($res),true);
+ if(!isset($data['workflow_runs'])||!is_array($data['workflow_runs']))return;
+ $counts=['success'=>0,'failure'=>0,'pending'=>0,'other'=>0];$latest=null;
+ foreach($data['workflow_runs'] as $run){
+ $key=($run['status']??'')!=='completed'?'pending':($run['conclusion']??'other');
+ if(!isset($counts[$key]))$key='other';
+ $counts[$key]++;
+ if($latest===null&&($run['name']??'')==='one.control production deployment')$latest=['status'=>$key,'id'=>(int)($run['id']??0)];
+ }
+ update_option('odpc_oc_gh_summary',['counts'=>$counts,'latest'=>$latest,'observed'=>time()],false);
+ },20);
+ add_filter('the_content',function($content){
+ if(!is_page(3866)||!in_the_loop()||!is_main_query()||strpos($content,'class="odpc-oc"')===false)return $content;
+ $g=get_option('odpc_oc_gh_summary',[]);
+ $label='Repository-Workflowdaten: keine aktuellen Daten';
+ if(isset($g['counts'],$g['observed'])&&time()-$g['observed']<900){
+ $n=$g['counts'];$label=sprintf('Letzte %d Workflow-Läufe (main): %d erfolgreich · %d fehlgeschlagen · %d laufend/wartend · %d sonstige',array_sum($n),$n['success'],$n['failure'],$n['pending'],$n['other']);
+ if(!empty($g['latest']['id']))$label.=' · one.control Deployment: '.$g['latest']['status'];
+ $label.=' · Stand '.wp_date('H:i:s',$g['observed']);
+ }
+ return str_replace('Repository-Deploymentdaten noch nicht verbunden',esc_html($label),$content);
+ },10001);
