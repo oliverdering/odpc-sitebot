@@ -227,6 +227,13 @@ add_filter('the_content',function($content){
     $t=$parse($stamp);$end=$parse($reset);
     if(!$t||$t>$now||$now-$t>900||!$end||$end<=$now)return $bad();
     $option='odpc_oc_metric_'.str_replace('-','_',$agent);
+    global $wpdb;
+    $lock='odpc_oc_'.substr(hash('sha256',$wpdb->options.':'.$agent),0,40);
+    if((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 2)',$lock))!=='1')
+     return new \WP_Error('busy','Retry later',['status'=>503]);
+    try {
+    wp_cache_delete($option,'options');
+    wp_cache_delete('notoptions','options');
     $old=get_option($option,[]);
     if((int)($old['observedAt']??0)>=$t)return new \WP_Error('replay','Duplicate or older observation',['status'=>409]);
     if($now-(int)($old['receivedAt']??0)<30)return new \WP_Error('rate_limit','Retry later',['status'=>429]);
@@ -235,6 +242,9 @@ add_filter('the_content',function($content){
     foreach(['product','plan','window','source'] as $k)$row[$k]=$p[$k];
     if(!update_option($option,$row,false))return new \WP_Error('storage_failed','Observation not stored',['status'=>503]);
     return rest_ensure_response(['accepted'=>true,'publicationApproved'=>false]);
+    } finally {
+     $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));
+    }
    }
   ]);
  });
