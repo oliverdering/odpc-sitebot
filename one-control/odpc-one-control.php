@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.1.7
+ * Version: 0.1.8
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -211,7 +211,7 @@ add_filter('the_content',function($content){
    'permission_callback'=>function($req){
     $agent=$req['agent'];$agents=odpc_oc_gateway_agents();
     if(!isset($agents[$agent]))return false;
-    $key=getenv('ODPC_OC_KEY_'.strtoupper(str_replace('-','_',$agent)));
+    $key=odpc_oc_agent_key($agent);
     $provided=$req->get_header('x-odpc-key');
     return is_ssl()&&is_string($key)&&strlen($key)>=32&&is_string($provided)&&hash_equals($key,$provided);
    },
@@ -249,3 +249,16 @@ add_filter('the_content',function($content){
    }
   ]);
  });
+
+function odpc_oc_agent_key($agent){
+    if(!isset(odpc_oc_gateway_agents()[$agent]))return false;
+    $name='ODPC_OC_KEY_'.strtoupper(str_replace('-','_',$agent));
+    $key=getenv($name);
+    if(is_string($key)&&strlen($key)>=32)return $key;
+    // Optional administrator-defined constant in protected server configuration.
+    if(defined($name)){
+        $key=constant($name);
+        if(is_string($key)&&strlen($key)>=32)return $key;
+    }
+    return false;
+}
