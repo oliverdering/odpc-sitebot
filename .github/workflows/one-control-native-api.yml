@@ -74,3 +74,32 @@ jobs:
 
 
           PY
+  storage-readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install 'paramiko>=3.4,<5'
+      - name: Read-only SFTP storage topology
+        env:
+          ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import os, stat, posixpath, json
+          from deploy_odpc_grinch_home import HOST, USER, PIN, ROOT, paramiko, hashlib, base64, hmac
+          with paramiko.Transport((HOST,22)) as transport:
+              transport.start_client(timeout=25)
+              actual = "SHA256:" + base64.b64encode(hashlib.sha256(transport.get_remote_server_key().asbytes()).digest()).decode().rstrip("=")
+              if not hmac.compare_digest(PIN,actual):
+                  raise RuntimeError("SFTP host key mismatch")
+              transport.auth_password(USER,os.environ["ODPC_SFTP_PASSWORD"])
+              with paramiko.SFTPClient.from_transport(transport) as sftp:
+                  root = sftp.normalize(ROOT)
+                  parent = posixpath.dirname(root)
+                  for label,path in (("site_root",root),("parent",parent),("account_root",sftp.normalize("."))):
+                      info = sftp.stat(path)
+                      print(json.dumps({"location":label,"directory":stat.S_ISDIR(info.st_mode),"outside_site_root":path != root and not path.startswith(root.rstrip("/")+"/"),"mode":oct(stat.S_IMODE(info.st_mode))}))
+                  print("Read-only topology; PHP access and HTTP isolation not established")
+          PY
