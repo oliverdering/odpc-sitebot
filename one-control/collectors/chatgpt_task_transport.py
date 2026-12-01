@@ -26,10 +26,10 @@ def validate(raw):
 def load_drive_snapshot(file_id, credentials_json):
     """Read an explicitly shared private file with read-only Drive OAuth."""
     import re
-    from google.oauth2 import service_account
-    from google.auth.transport.requests import AuthorizedSession
     if not re.fullmatch(r"[A-Za-z0-9_-]{10,128}", file_id):
         raise ValueError("Invalid Drive file ID")
+    from google.oauth2 import service_account
+    from google.auth.transport.requests import AuthorizedSession
     credentials = service_account.Credentials.from_service_account_info(
         json.loads(credentials_json),
         scopes=["https://www.googleapis.com/auth/drive.readonly"])
