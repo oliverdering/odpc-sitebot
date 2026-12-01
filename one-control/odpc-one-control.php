@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.3.4
+ * Version: 0.3.5
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -768,3 +768,36 @@ add_filter('the_content',function($content){
  if($t>0&&$t<=time()&&time()-$t<=3600)$label=sprintf('Offene Issues: %d · Offene Pull Requests: %d · Letzter Push: %s · Stand: %s',$r['issues'],$r['pulls'],wp_date('d.m.Y H:i',$r['pushed']),wp_date('H:i',$t));
  return str_replace('<summary>GitHub &amp; Automatisierung</summary>','<summary>GitHub &amp; Automatisierung</summary><p>'.esc_html($label).'</p>',$content);
 },10006);
+
+add_action('odpc_oc_poll',function(){
+ if(get_transient('odpc_oc_deployment_poll'))return;
+ set_transient('odpc_oc_deployment_poll',1,900);
+ $url='https://api.github.com/repos/oliverdering/odpc-sitebot/actions/workflows/one-control-deploy.yml/runs?branch=main&per_page=20';
+ $res=wp_safe_remote_get($url,['timeout'=>8,'redirection'=>0,'headers'=>['Accept'=>'application/vnd.github+json','User-Agent'=>'ODPC-one-control'],'limit_response_size'=>524288]);
+ if(is_wp_error($res)||wp_remote_retrieve_response_code($res)!==200)return;
+ $d=json_decode(wp_remote_retrieve_body($res),true);
+ if(!is_array($d['workflow_runs']??null))return;
+ $row=['observed'=>time(),'success'=>null,'failure'=>null];
+ foreach($d['workflow_runs'] as $run){
+  $k=$run['conclusion']??'';
+  if(($run['status']??'')!=='completed'||!in_array($k,['success','failure'],true)||$row[$k]!==null)continue;
+  $id=$run['id']??null;$t=strtotime($run['updated_at']??'');
+  if(!is_int($id)||$id<=0||!$t||$t>time())continue;
+  $row[$k]=['id'=>$id,'updated'=>$t];
+ }
+ update_option('odpc_oc_deployment_summary',$row,false);
+},27);
+add_filter('the_content',function($content){
+ if(!is_page(3866)||!in_the_loop()||!is_main_query()||strpos($content,'class="odpc-oc"')===false)return $content;
+ $r=get_option('odpc_oc_deployment_summary',[]);$t=(int)($r['observed']??0);
+ $html='<p>Deployment-Historie: keine aktuellen Daten</p>';
+ if($t>0&&$t<=time()&&time()-$t<=1800){
+ $html='<p>one.control – letzte 20 Deployment-Läufe: ';
+ foreach(['success'=>'Letzter Erfolg','failure'=>'Letzter Fehler'] as $k=>$label){
+ $v=$r[$k]??null;
+ $html.=esc_html($label).': '.($v?'<a href="'.esc_url('https://github.com/oliverdering/odpc-sitebot/actions/runs/'.(int)$v['id']).'">'.esc_html(wp_date('d.m.Y H:i',$v['updated'])).'</a>':'Nicht in Stichprobe').' · ';
+ }
+ $html.=esc_html('Stand '.wp_date('H:i',$t)).'</p>';
+ }
+ return str_replace('<summary>GitHub &amp; Automatisierung</summary>','<summary>GitHub &amp; Automatisierung</summary>'.$html,$content);
+},10007);
