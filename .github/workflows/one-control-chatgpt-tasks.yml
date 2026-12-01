@@ -13,18 +13,20 @@ jobs:
           persist-credentials: false
       - name: Test private snapshot validation
         run: python3 -m unittest discover -s one-control/collectors -p 'test_chatgpt_task_transport.py'
+      - name: Install Drive authentication
+        run: python3 -m pip install 'google-auth[requests]>=2.35,<3'
       - name: Validate configured secrets
         env:
-          SOURCE: ${{ secrets.ODPC_CHATGPT_SNAPSHOT_URL }}
-          TOKEN: ${{ secrets.ODPC_CHATGPT_SOURCE_TOKEN }}
+          FILE_ID: ${{ secrets.ODPC_CHATGPT_DRIVE_FILE_ID }}
+          DRIVE_CREDENTIALS: ${{ secrets.ODPC_CHATGPT_DRIVE_CREDENTIALS }}
           USER: ${{ secrets.ODPC_CHATGPT_WP_USER }}
           PASSWORD: ${{ secrets.ODPC_CHATGPT_WP_APP_PASSWORD }}
         run: |
-          test -n "$SOURCE" && test -n "$TOKEN" && test -n "$USER" && test -n "$PASSWORD" || { echo 'Missing private transport configuration'; exit 1; }
+          test -n "$FILE_ID" && test -n "$DRIVE_CREDENTIALS" && test -n "$USER" && test -n "$PASSWORD" || { echo 'Missing private transport configuration'; exit 1; }
       - name: Import verified private snapshot
         env:
-          ODPC_CHATGPT_SNAPSHOT_URL: ${{ secrets.ODPC_CHATGPT_SNAPSHOT_URL }}
-          ODPC_CHATGPT_SOURCE_TOKEN: ${{ secrets.ODPC_CHATGPT_SOURCE_TOKEN }}
+          ODPC_CHATGPT_DRIVE_FILE_ID: ${{ secrets.ODPC_CHATGPT_DRIVE_FILE_ID }}
+          ODPC_CHATGPT_DRIVE_CREDENTIALS: ${{ secrets.ODPC_CHATGPT_DRIVE_CREDENTIALS }}
           ODPC_CHATGPT_WP_USER: ${{ secrets.ODPC_CHATGPT_WP_USER }}
           ODPC_CHATGPT_WP_APP_PASSWORD: ${{ secrets.ODPC_CHATGPT_WP_APP_PASSWORD }}
         run: python3 one-control/collectors/chatgpt_task_transport.py
