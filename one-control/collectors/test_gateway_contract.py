@@ -60,6 +60,18 @@ $q->p=$balance;$q->p['observedAt']=gmdate('Y-m-d\TH:i:s\Z',time()-3600);check($c
 $q->p=$balance;$result=$cb($q);check(is_array($result)&&$result['publicationApproved']===false);
 check($cb($q)->code==='replay');
 check($GLOBALS['opts']['odpc_oc_metric_lee_balance']['balances'][0]['total_balance']==='1.25');
+$q->agent='wpvibe';check(!$auth($q));
+putenv('ODPC_OC_KEY_WPVIBE='.str_repeat('d',32));
+$q->key=str_repeat('d',32);check($auth($q));
+$q->p=['schemaVersion'=>1,'agent'=>'wpvibe','provider'=>'WPVibe','metricType'=>'quota','unit'=>'calls','window'=>'rolling24h','source'=>'WPVibe get_profile','status'=>'ok','used'=>52,'limit'=>100,'remaining'=>48,'observedAt'=>gmdate('Y-m-d\TH:i:s\Z',time()-1)];
+$usage=$q->p;
+$q->p['remaining']=49;check($cb($q)->code==='invalid_metric');
+$q->p=$usage;$q->p['observedAt']=gmdate('Y-m-d\TH:i:s\Z',time()-3600);check($cb($q)->code==='invalid_metric');
+$q->p=$usage;$result=$cb($q);check(is_array($result)&&$result['publicationApproved']===false);
+check($cb($q)->code==='replay');
+check($GLOBALS['opts']['odpc_oc_metric_wpvibe_calls']['remainingPercent']==48);
+check(!isset($GLOBALS['opts']['odpc_oc_metric_wpvibe_calls']['resetAt']));
+
 '''
         subprocess.run(["php", "/dev/stdin", str(plugin)], input=php, text=True, check=True)
 
