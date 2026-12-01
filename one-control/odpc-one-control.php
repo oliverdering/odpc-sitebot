@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.4.2
+ * Version: 0.4.3
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -981,9 +981,9 @@ add_filter('the_content',function($content){
  add_action('rest_api_init',function(){
   register_rest_route('one-control/v1','/admin-diagnostics',[
    'methods'=>'GET',
-   'permission_callback'=>function(){return is_ssl()&&current_user_can('manage_options');},
+   'permission_callback'=>function(){return is_ssl()&&(current_user_can('manage_options')||current_user_can('odpc_oc_read_diagnostics'));},
    'callback'=>function(){
-    $data=['version'=>'0.4.2','observedAt'=>gmdate('c'),'google'=>odpc_oc_sitekit_configuration(),
+    $data=['version'=>'0.4.3','observedAt'=>gmdate('c'),'google'=>odpc_oc_sitekit_configuration(),
      'cronScheduled'=>(bool)wp_next_scheduled('odpc_oc_poll'),'snapshots'=>[]];
     foreach(['sc'=>'odpc_oc_google_sc','ga4'=>'odpc_oc_google_ga4','hosting'=>'odpc_oc_fs_snapshot','deepseek'=>'odpc_oc_metric_lee_balance','wpvibe'=>'odpc_oc_metric_wpvibe_calls'] as $name=>$option){
      $value=get_option($option,[]);
@@ -1017,3 +1017,22 @@ add_filter('the_content',function($content){
    if($row!==null)odpc_oc_google_snapshot_save($key,$row,$start,$end);
   }
  });
+
+ // Dedicated role, no ordinary WordPress read or editing capabilities.
+ add_action('init',function(){
+  if(!get_role('odpc_oc_monitor'))add_role('odpc_oc_monitor','one.control Monitoring',['odpc_oc_read_diagnostics'=>true]);
+ });
+ function odpc_oc_monitor_route_allowed($method,$route,$https){
+  return $https===true&&$method==='GET'&&$route==='/one-control/v1/admin-diagnostics';
+ }
+ // Restrict dedicated monitoring users to the exact read-only REST endpoint.
+ add_filter('rest_pre_dispatch',function($result,$server,$request){
+  $user=wp_get_current_user();
+  if(!in_array('odpc_oc_monitor',(array)$user->roles,true))return $result;
+  if(odpc_oc_monitor_route_allowed($request->get_method(),$request->get_route(),is_ssl()))return $result;
+  return new \WP_Error('odpc_oc_read_only','Monitoring access only',['status'=>403]);
+ },1,3);
+ add_filter('authenticate',function($user){
+  if($user instanceof \WP_User&&in_array('odpc_oc_monitor',(array)$user->roles,true))return new \WP_Error('odpc_oc_service_only','Service account only');
+  return $user;
+ },99);
