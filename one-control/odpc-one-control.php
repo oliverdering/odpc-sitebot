@@ -1056,6 +1056,11 @@ add_filter('the_content',function($content){
     $taskTs=(int)($tasks['observed']??0);
     $data['taskSnapshotReadiness']=['present'=>$taskTs>0,'fresh'=>$taskTs>0&&$taskTs<=time()&&time()-$taskTs<=93600];
     $data['backupReadiness']=odpc_oc_backup_status(get_option('updraft_last_backup',[]),time());
+    $data['backupSchedule']=[];
+    foreach(['files'=>'updraft_backup','database'=>'updraft_backup_database'] as $kind=>$hook){
+     $next=wp_next_scheduled($hook);
+     $data['backupSchedule'][$kind]=['scheduled'=>$next!==false,'overdue'=>$next!==false&&$next<time()-3600];
+    }
     $data['backupScheduleReadiness']=[
      'filesScheduled'=>(bool)wp_next_scheduled('updraft_backup'),
      'databaseScheduled'=>(bool)wp_next_scheduled('updraft_backup_database')
