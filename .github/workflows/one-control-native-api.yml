@@ -75,6 +75,15 @@ jobs:
               if not isinstance(schedule, dict) or any(not isinstance(schedule.get(k), dict) or any(type(schedule[k].get(f)) is not bool for f in ("scheduled","overdue")) for k in ("files","database")):
                   raise SystemExit("Invalid backup schedule diagnostics")
               print(json.dumps({"backupSchedule": {k: {f: schedule[k][f] for f in ("scheduled","overdue")} for k in ("files","database")}}))
+          config = data.get("backupConfiguration")
+          if config is None:
+              print("Backup configuration diagnostics pending deployment")
+          else:
+              allowed = {"manual","hourly","every2hours","every4hours","every8hours","every12hours","daily","weekly","fortnightly","monthly","unknown"}
+              if not isinstance(config, dict) or any(type(config.get(k)) is not bool for k in ("pluginLoaded","remoteDestinationConfigured")) or any(config.get(k) not in allowed for k in ("files","database")) or any(config.get(k) is not None and (type(config[k]) is not int or not 0 <= config[k] <= 10000) for k in ("filesRetention","databaseRetention")):
+                  raise SystemExit("Invalid backup configuration diagnostics")
+              print(json.dumps({"backupConfigurationValidated": True}))
+
 
 
           from datetime import datetime, timezone
