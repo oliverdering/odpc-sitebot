@@ -11,7 +11,7 @@ Status: **configuration instructions, not proof of configured access**. The priv
    - `attribute.repository=assertion.repository`
    - `attribute.ref=assertion.ref`
    - `attribute.workflow_ref=assertion.job_workflow_ref` (optional)
-5. **Provider attribute condition:** `assertion.repository == 'oliverdering/odpc-sitebot' && assertion.ref == 'refs/heads/main'`. Add the repository's numeric `repository_id` and `repository_owner_id` checks if available to resist name reuse. Keep the workflow manual-only.
+5. **Provider attribute condition:** `assertion.repository == 'oliverdering/odpc-sitebot' && assertion.repository_id == '1172668552' && assertion.repository_owner_id == '212237757' && assertion.ref == 'refs/heads/main'`. Verified GitHub numeric IDs: repository_id `1172668552`, repository_owner_id `212237757`. Require both in the provider attribute condition. Keep the workflow manual-only.
 6. Grant `roles/iam.workloadIdentityUser` **on this service account**, to principalSet `principalSet://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/odpc-github/attribute.repository/oliverdering/odpc-sitebot`. This is not a project-wide editor grant.
 7. In Google Drive, share **only the JSON snapshot file** with the service-account email as **Viewer**. No public link, no folder-wide grant. A service-account email alone does not provide Drive access.
 8. GitHub repository **Actions Variables**:
@@ -31,3 +31,6 @@ Status: **configuration instructions, not proof of configured access**. The priv
 - Only then add a schedule.
 
 Note: OIDC auth applies to GitHub **reading** Drive; it does not create a ChatGPT-to-Drive writer.
+
+## Verified GitHub identity (2026-12-01)
+GitHub repository API: `oliverdering/odpc-sitebot` repository ID `1172668552`; owner `oliverdering` ID `212237757`; default branch `main`. The WIF provider must require these numeric IDs **and** `refs/heads/main`. These checks are documented, not yet deployed to Google Cloud IAM.
