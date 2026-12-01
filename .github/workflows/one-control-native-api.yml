@@ -1,0 +1,53 @@
+name: one.control native API verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/one-control-native-api.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify native read-only access
+        env:
+          MONITOR_PASSWORD: ${{ secrets.ODPC_OC_MONITOR_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, urllib.request, urllib.error
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect())
+          password = os.environ.get("MONITOR_PASSWORD", "")
+          if not password:
+              raise SystemExit("Missing monitoring secret")
+          auth = "Basic " + base64.b64encode(("onecontrol-monitor:" + password).encode()).decode()
+          base = "https://odpc.de/wp-json"
+          route = "/one-control/v1/admin-diagnostics"
+          def check(path, method, authenticated, expected):
+              headers = {"Accept": "application/json", "User-Agent": "ODPC-one.control-monitor"}
+              if authenticated:
+                  headers["Authorization"] = auth
+              req = urllib.request.Request(base + path, headers=headers, method=method)
+              try:
+                  with opener.open(req, timeout=20) as res:
+                      status = res.status
+                      data = json.loads(res.read(262144))
+              except urllib.error.HTTPError as exc:
+                  status = exc.code
+                  data = {}
+              if status not in expected:
+                  raise SystemExit("Unexpected HTTP status: " + str(status))
+              return data
+          check(route, "GET", False, (401, 403))
+          data = check(route, "GET", True, (200,))
+          if data.get("version") != "0.4.3" or not isinstance(data.get("snapshots"), dict):
+              raise SystemExit("Unexpected diagnostics schema or version")
+          check(route, "POST", True, (403,))
+          check("/wp/v2/users/me", "GET", True, (403,))
+          print("PASS authenticated version 0.4.3; anonymous and other route access denied")
+          PY
