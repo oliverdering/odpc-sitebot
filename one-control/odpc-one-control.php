@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.4.0
+ * Version: 0.4.1
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -824,13 +824,34 @@ add_filter('the_content',function($content){
     echo '<p>'.esc_html($label.': '.($s[$k]?'Ja':'Nicht erkannt')).'</p>';
    }
    echo '<p>Konfigurationsprüfung, kein Nachweis einer gültigen Google-Autorisierung oder aktueller Messwerte.</p>';
+   odpc_oc_google_snapshot_view();
    odpc_oc_sc_admin_report();
    odpc_oc_ga4_admin_report();
    echo '<p><a href="'.esc_url(admin_url('admin.php?page=googlesitekit-dashboard')).'">Site Kit Dashboard öffnen</a></p></div>';
   });
  });
 
- // On-demand Site Kit query: use current administrator's permissions; never persist Google reports.
+ function odpc_oc_google_snapshot_view(){
+  if(!current_user_can('manage_options'))return;
+  echo '<h2>Private Google-Messhistorie – letzter Abruf</h2>';
+  foreach(['sc'=>'Search Console','ga4'=>'Analytics 4'] as $key=>$label){
+   $r=get_option('odpc_oc_google_'.$key,[]);
+   if(!is_array($r)||empty($r['observed'])||!is_array($r['values']??null))continue;
+   $age=time()-(int)$r['observed'];
+   if($age<0)continue;
+   echo '<p>'.esc_html($label.' · '.$r['start'].' bis '.$r['end'].' · '.gmdate('Y-m-d H:i:s',(int)$r['observed']).' UTC'.($age>86400?' · veraltet':'')).'</p>';
+   foreach($r['values'] as $name=>$value)echo '<p>'.esc_html($name.': '.$value).'</p>';
+  }
+ }
+ function odpc_oc_google_snapshot_save($key,$row,$start,$end){
+  if(!current_user_can('manage_options')||!in_array($key,['sc','ga4'],true))return;
+  update_option('odpc_oc_google_'.$key,['values'=>$row,'start'=>$start,'end'=>$end,'observed'=>time()],false);
+ }
+ function odpc_oc_google_response_array($data){
+  $json=wp_json_encode($data);
+  return is_string($json)?json_decode($json,true):null;
+ }
+ // On-demand Site Kit query: use current administrator's permissions; store only validated private aggregates.
  function odpc_oc_sc_summary($rows){
   if(!is_array($rows)||count($rows)!==1)return null;
   $row=reset($rows);
@@ -862,10 +883,11 @@ add_filter('the_content',function($content){
   if($response->get_status()!==200){
    echo '<p>'.esc_html('Abruf fehlgeschlagen: HTTP '.$response->get_status().'. Site Kit und Google-Berechtigung prüfen.').'</p>';return;
   }
-  $row=odpc_oc_sc_summary($response->get_data());
+  $row=odpc_oc_sc_summary(odpc_oc_google_response_array($response->get_data()));
   if($row===null){echo '<p>Keine validierbaren Messwerte zurückgegeben.</p>';return;}
+  odpc_oc_google_snapshot_save('sc',$row,$start,$end);
   echo '<p>'.esc_html('Klicks: '.$row['clicks'].' | Impressionen: '.$row['impressions']).'</p>';
-  echo '<p>Quelle: Site Kit / Search Console. Abruf: '.esc_html(gmdate('Y-m-d H:i:s')).' UTC. Nicht öffentlich gespeichert.</p>';
+  echo '<p>Quelle: Site Kit / Search Console. Abruf: '.esc_html(gmdate('Y-m-d H:i:s')).' UTC. Privat gespeichert, nicht öffentlich.</p>';
  }
 
  function odpc_oc_ga4_summary($data){
@@ -897,10 +919,11 @@ add_filter('the_content',function($content){
   $request->set_query_params(['startDate'=>$start,'endDate'=>$end,'metrics'=>'activeUsers,sessions,screenPageViews','limit'=>1]);
   $response=rest_do_request($request);
   if($response->get_status()!==200){echo '<p>'.esc_html('GA4-Abruf fehlgeschlagen: HTTP '.$response->get_status()).'</p>';return;}
-  $row=odpc_oc_ga4_summary($response->get_data());
+  $row=odpc_oc_ga4_summary(odpc_oc_google_response_array($response->get_data()));
   if($row===null){echo '<p>Keine validierbaren GA4-Messwerte.</p>';return;}
+  odpc_oc_google_snapshot_save('ga4',$row,$start,$end);
   echo '<p>'.esc_html('Aktive Nutzer: '.$row['activeUsers'].' | Sitzungen: '.$row['sessions'].' | Seiten-/Bildschirmaufrufe: '.$row['screenPageViews']).'</p>';
-  echo '<p>Quelle: Site Kit / GA4. Abruf: '.esc_html(gmdate('Y-m-d H:i:s')).' UTC. Keine öffentliche Speicherung.</p>';
+  echo '<p>Quelle: Site Kit / GA4. Abruf: '.esc_html(gmdate('Y-m-d H:i:s')).' UTC. Privat gespeichert, nicht öffentlich.</p>';
  }
 
  function odpc_oc_psi_summary($data){
