@@ -34,6 +34,14 @@ $q=new Req;
 $auth=$route['permission_callback'];$cb=$route['callback'];
 putenv('ODPC_OC_KEY_CLAUDE='.str_repeat('a',32));
 check(!$auth($q));$q->key=str_repeat('a',32);check($auth($q));
+define('ODPC_OC_KEY_CLAUDE',str_repeat('b',32));
+$q->key=str_repeat('b',32);check(!$auth($q));
+putenv('ODPC_OC_KEY_CLAUDE');check($auth($q));
+$q->key=str_repeat('a',32);check(!$auth($q));
+check(\ODPC\OneControl\Release\odpc_oc_agent_key('claire')===false);
+check(\ODPC\OneControl\Release\odpc_oc_agent_key('unknown')===false);
+$q->key=str_repeat('b',32);
+
 $q->p=['schemaVersion'=>1,'agent'=>'claude','provider'=>'Anthropic','metricType'=>'quota','unit'=>'percent','status'=>'ok','product'=>'Claude Code','plan'=>'test','window'=>'5h','source'=>'test','remainingPercent'=>42,'observedAt'=>gmdate('Y-m-d\\TH:i:s\\Z',time()-1),'resetAt'=>gmdate('Y-m-d\\TH:i:s\\Z',time()+3600)];
 $good=$q->p;
 $q->p['remainingPercent']=101;check($cb($q)->code==='invalid_metric');
