@@ -15,3 +15,12 @@ class WPVibeUsageTests(unittest.TestCase):
             normalize({"usage":profile["usage"].replace("48 remaining","49 remaining")},now)
         with self.assertRaises(ValueError):
             normalize({},now)
+
+    def test_over_limit_with_provider_suffix(self):
+        profile={"usage":"Usage: 112 of 100 calls used in the current rolling 24-hour window (0 remaining). Details: https://mcp.wpvibe.ai/account More usage should become available in about 12 hours."}
+        now=datetime.now(timezone.utc)
+        row=normalize(profile,now)
+        self.assertEqual(row["used"],112)
+        self.assertEqual(row["remainingPercent"],0)
+        with self.assertRaises(ValueError):
+            normalize({"usage":profile["usage"].replace("0 remaining","1 remaining")},now)
