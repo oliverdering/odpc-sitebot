@@ -1022,11 +1022,14 @@ add_filter('the_content',function($content){
  add_action('init',function(){
   if(!get_role('odpc_oc_monitor'))add_role('odpc_oc_monitor','one.control Monitoring',['odpc_oc_read_diagnostics'=>true]);
  });
+ function odpc_oc_monitor_route_allowed($method,$route,$https){
+  return $https===true&&$method==='GET'&&$route==='/one-control/v1/admin-diagnostics';
+ }
  // Restrict dedicated monitoring users to the exact read-only REST endpoint.
  add_filter('rest_pre_dispatch',function($result,$server,$request){
   $user=wp_get_current_user();
   if(!in_array('odpc_oc_monitor',(array)$user->roles,true))return $result;
-  if($request->get_method()==='GET'&&$request->get_route()==='/one-control/v1/admin-diagnostics'&&is_ssl())return $result;
+  if(odpc_oc_monitor_route_allowed($request->get_method(),$request->get_route(),is_ssl()))return $result;
   return new \WP_Error('odpc_oc_read_only','Monitoring access only',['status'=>403]);
  },1,3);
  add_filter('authenticate',function($user){
