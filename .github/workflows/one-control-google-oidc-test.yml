@@ -25,4 +25,4 @@ jobs:
         env:
           ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: |
-          curl --silent --show-error --fail --output /dev/null --write-out 'Monitoring API HTTP %{http_code}\n' -H "Authorization: Bearer $ACCESS_TOKEN" 'https://monitoring.googleapis.com/v3/projects/odpc-286117/metricDescriptors?pageSize=1'
+          curl --silent --show-error --fail-with-body --write-out '\nMonitoring API HTTP %{http_code}\n' -H "Authorization: Bearer $ACCESS_TOKEN" 'https://monitoring.googleapis.com/v3/projects/odpc-286117/metricDescriptors?pageSize=1'
