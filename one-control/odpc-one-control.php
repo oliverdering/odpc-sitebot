@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.2.7
+ * Version: 0.2.8
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -367,6 +367,7 @@ add_action('admin_menu',function(){
  echo odpc_oc_wpvibe_chart(get_option('odpc_oc_wpvibe_history',[]),$now);
  echo odpc_oc_private_agents($now);
  echo odpc_oc_readiness_view($now);
+ echo odpc_oc_host_resources_view($now);
  echo '</div>';
  });
 });
@@ -520,3 +521,28 @@ add_filter('the_content',function($content){
  $html.='</ul><p>Lokale DNS-Abfrage; keine Aussage über weltweite DNS-Verfügbarkeit.</p></details>';
  return str_replace('<small>powered by odpc.de</small>',$html.'<small>powered by odpc.de</small>',$content);
 },10005);
+
+
+function odpc_oc_memory_limit_bytes($value){
+ if(!is_string($value)||!preg_match('/^(\d+)\s*([KMG]?)$/iD',trim($value),$m))return null;
+ $factor=[''=>1,'K'=>1024,'M'=>1048576,'G'=>1073741824][strtoupper($m[2])];
+ $n=(float)$m[1]*$factor;
+ return $n>0&&$n<=PHP_INT_MAX?(int)$n:null;
+}
+add_action('odpc_oc_poll',function(){
+ if(get_transient('odpc_oc_host_resources_poll'))return;
+ set_transient('odpc_oc_host_resources_poll',1,900);
+ $row=['observed'=>time(),'phpMemoryBytes'=>memory_get_usage(true),'phpPeakBytes'=>memory_get_peak_usage(true),'phpLimitBytes'=>odpc_oc_memory_limit_bytes(ini_get('memory_limit'))];
+ update_option('odpc_oc_host_resources',$row,false);
+},45);
+function odpc_oc_host_resources_view($now){
+ if(!current_user_can('manage_options'))return '';
+ $r=get_option('odpc_oc_host_resources',[]);$t=(int)($r['observed']??0);
+ $html='<h2>Hosting – PHP-Prozessressourcen</h2>';
+ if(!$t||$t>$now||$now-$t>1800)return $html.'<p>Keine aktuellen Messwerte.</p>';
+ foreach(['phpMemoryBytes'=>'Reservierter PHP-Speicher','phpPeakBytes'=>'PHP-Spitzenverbrauch','phpLimitBytes'=>'PHP-Speicherlimit'] as $k=>$label){
+  $v=$r[$k]??null;
+  $html.='<p>'.esc_html($label.': '.(is_int($v)&&$v>0?size_format($v,2):'Nicht verfügbar')).'</p>';
+ }
+ return $html.'<p>Stand '.esc_html(wp_date('d.m.Y H:i:s',$t)).'. Messung des Monitoring-PHP-Prozesses, nicht des gesamten Hosts. CPU, physischer RAM und vertragliches Speicherkontingent nicht erfasst.</p>';
+}
