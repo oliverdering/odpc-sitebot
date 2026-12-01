@@ -1,0 +1,48 @@
+import pathlib
+import subprocess
+import unittest
+
+class GatewayContract(unittest.TestCase):
+    def test_gateway(self):
+        plugin = pathlib.Path(__file__).resolve().parents[1] / "odpc-one-control.php"
+        php = r'''<?php
+define('ABSPATH', '/');
+function add_action($a,$b,$c=10){if($a==='rest_api_init')$b();}
+function add_filter(...$args){}
+function register_rest_route($ns,$path,$args){if(strpos($path,'/metrics/')===0)$GLOBALS['route']=$args;}
+function is_ssl(){return true;}
+function get_option($k,$d=[]){return $GLOBALS['opts'][$k]??$d;}
+function update_option($k,$v,$a=false){$GLOBALS['opts'][$k]=$v;return true;}
+function wp_cache_delete(...$args){}
+function rest_ensure_response($v){return $v;}
+class WP_Error {public $code; function __construct($c,$m,$d){$this->code=$c;}}
+class DB {public $options='test_options';function prepare($s,...$a){return $s;}function get_var($s){return 1;}}
+$wpdb=new DB;
+class Req implements ArrayAccess {
+ public $p; public $key='';
+ function offsetExists(mixed $o):bool{return $o==='agent';}
+ function offsetGet(mixed $o):mixed{return 'claude';}
+ function offsetSet(mixed $o,mixed $v):void{}
+ function offsetUnset(mixed $o):void{}
+ function get_header($k){return $this->key;}
+ function get_json_params(){return $this->p;}
+ function get_body(){return json_encode($this->p);}
+}
+require $argv[1];
+function check($b){if(!$b)exit(1);}
+$q=new Req;
+$auth=$route['permission_callback'];$cb=$route['callback'];
+putenv('ODPC_OC_KEY_CLAUDE='.str_repeat('a',32));
+check(!$auth($q));$q->key=str_repeat('a',32);check($auth($q));
+$q->p=['schemaVersion'=>1,'agent'=>'claude','provider'=>'Anthropic','metricType'=>'quota','unit'=>'percent','status'=>'ok','product'=>'Claude Code','plan'=>'test','window'=>'5h','source'=>'test','remainingPercent'=>42,'observedAt'=>gmdate('Y-m-d\\TH:i:s\\Z',time()-1),'resetAt'=>gmdate('Y-m-d\\TH:i:s\\Z',time()+3600)];
+$good=$q->p;
+$q->p['remainingPercent']=101;check($cb($q)->code==='invalid_metric');
+$q->p=$good;$q->p['provider']='OpenAI';check($cb($q)->code==='invalid_metric');
+$q->p=$good;$q->p['observedAt']=gmdate('Y-m-d\\TH:i:s\\Z',time()-3600);check($cb($q)->code==='invalid_metric');
+$q->p=$good;$result=$cb($q);check(is_array($result)&&$result['publicationApproved']===false);
+check($cb($q)->code==='replay');
+'''
+        subprocess.run(["php", "/dev/stdin", str(plugin)], input=php, text=True, check=True)
+
+if __name__ == "__main__":
+    unittest.main()
