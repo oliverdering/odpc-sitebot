@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.1.8
+ * Version: 0.1.9
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -262,3 +262,32 @@ function odpc_oc_agent_key($agent){
     }
     return false;
 }
+
+// Bounded history of actual HTTP observations; no extra network requests.
+function odpc_oc_history_append($history,$snapshot,$now){
+ $out=[];
+ foreach(odpc_oc_targets() as $host){
+  $samples=[];
+  foreach(array_merge((array)($history[$host]??[]),isset($snapshot[$host])?[$snapshot[$host]]:[]) as $row){
+   if(!is_array($row))continue;
+   $t=$row['observed']??null;$ms=$row['ms']??null;$http=$row['http']??null;
+   if(!is_int($t)||$t>$now||$t<$now-86400||!is_numeric($ms)||!is_finite((float)$ms)||$ms<0||$ms>120000)continue;
+   if($http!==null&&(!is_int($http)||$http<100||$http>599))continue;
+   $samples[$t]=['observed'=>$t,'ms'=>(float)$ms,'http'=>$http];
+  }
+  ksort($samples,SORT_NUMERIC);
+  $out[$host]=array_values(array_slice($samples,-300,null,true));
+ }
+ return $out;
+}
+add_action('odpc_oc_poll',function(){
+ global $wpdb;
+ $lock='odpc_oc_history_'.substr(hash('sha256',$wpdb->options),0,32);
+ if((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 2)',$lock))!=='1')return;
+ try{
+  wp_cache_delete('odpc_oc_http_history','options');
+  wp_cache_delete('notoptions','options');
+  $history=odpc_oc_history_append((array)get_option('odpc_oc_http_history',[]),(array)get_option('odpc_oc_snapshot',[]),time());
+  update_option('odpc_oc_http_history',$history,false);
+ }finally{$wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));}
+},40);
