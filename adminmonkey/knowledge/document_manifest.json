@@ -36238,6 +36238,322 @@
       "mapped_tracks": [
         "AZ-104"
       ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/az.Resources/New-azResourceGroup",
+      "sha256": "2877ca0f1763f3ab1f8beb6b4dac7fecfe0903ed9fa22c592905d7de8cdd2da1",
+      "captured_at": "2026-12-01T21:58:05.613438+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/add-azvirtualnetworksubnetconfig",
+      "sha256": "b04a324c5a504666412ba5e342768c27abf67e6edc572e18f0c66aa96f94426c",
+      "captured_at": "2026-12-01T21:58:06.043557+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/Set-azVirtualNetwork",
+      "sha256": "9d1cfddc853326b9d91e85ef6260ef1692199cd543c538bf25bb277d98e58f05",
+      "captured_at": "2026-12-01T21:58:06.638075+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/new-azbastion",
+      "sha256": "bf7017a186b37a61d4dd15964058d395d4d2356c26328cc23a8deeaa075c14c1",
+      "captured_at": "2026-12-01T21:58:07.231113+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/cli/azure/network/bastion",
+      "sha256": "390d67faceea08a962f834fde70897960d9357c816fd60ae045cf6e71b0c0fd4",
+      "captured_at": "2026-12-01T21:58:07.584216+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualnetworks",
+      "sha256": "af2061ea0556cc9e2a8d40a5b4d47c9f3d59d1484773e8cbad374683e31ca7fa",
+      "captured_at": "2026-12-01T21:58:07.958898+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualnetworks/subnets",
+      "sha256": "1b46d96500c8777746e2dda47e1cc36a21b655b1d0191330b011b94ae70b3506",
+      "captured_at": "2026-12-01T21:58:08.218769+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/virtualmachines",
+      "sha256": "092179d2a5d28b54f063495b7c66b51c5427bd93c0f74cdbf03f580cdc0147b8",
+      "captured_at": "2026-12-01T21:58:08.520128+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/availabilitysets",
+      "sha256": "de8ecf334c8e2e134665aeb5bb7de5596fac342a8e3b1f78e3832f96a8d3ad3f",
+      "captured_at": "2026-12-01T21:58:08.842748+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/networkinterfaces",
+      "sha256": "26a27579702b07517da274d2d7c8816d2179eb57c3baa886cd04443abf1a4dbd",
+      "captured_at": "2026-12-01T21:58:09.908399+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/loadbalancers",
+      "sha256": "88dbd76dc38091dc2b9790074001bf2bd18e216c396f3bcc983549a27d2ba65c",
+      "captured_at": "2026-12-01T21:58:10.184948+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/storageaccounts",
+      "sha256": "160f9478a78866051f3b2b43a948b1de7b74041121ec3bdeb0b9e0d8ea1ec56a",
+      "captured_at": "2026-12-01T21:58:10.505437+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/bastionhosts",
+      "sha256": "3ab4c72c78f14502f8015b3e2e7d25e52248a2d715694b214625309ecab97382",
+      "captured_at": "2026-12-01T21:58:10.711626+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/publicipaddresses",
+      "sha256": "ad016a8a018a3d56479e01ede193a77d6e507f01774902ae4a86d5e7e1bd65b6",
+      "captured_at": "2026-12-01T21:58:11.162635+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/networksecuritygroups",
+      "sha256": "ea08b24d2c6d176afb5c17968f072e4748339ffed03fe5ae62ed7946311d24d4",
+      "captured_at": "2026-12-01T21:58:11.520175+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/terraform",
+      "sha256": "c7d0229d61a44a36cc0604a08fd4a8ef06b4e2df0ef95fe623044c6ca7ef1e97",
+      "captured_at": "2026-12-01T21:58:11.958496+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/developer/terraform/troubleshoot",
+      "sha256": "7c3ae7a719c9300204a42dcd8f47e68eacf5d544392583123579f3fc53798221",
+      "captured_at": "2026-12-01T21:58:12.360033+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/",
+      "sha256": "8346f23882e9c37a3ba8f2b93fdcbd9fe08ecc6e868d2c832d23aad2138108bd",
+      "captured_at": "2026-12-01T21:58:12.767257+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/1-introduction",
+      "sha256": "167e0b56918ab96675a7d18e4c148499999ea96e481cf86c73f73cb4990296dd",
+      "captured_at": "2026-12-01T21:58:12.972907+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/2-explore-azure-virtual-networks",
+      "sha256": "c0b51fcc27933cc06d07023efc656192fc9b853a783f20058c7412ae819a5df9",
+      "captured_at": "2026-12-01T21:58:13.221068+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/3-configure-public-ip-services",
+      "sha256": "0967d239e722060f247d4ece34ffb3f0b11c5f83f436076fb9792315ddae67bd",
+      "captured_at": "2026-12-01T21:58:13.439093+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/4-exercise-design-implement-virtual-network-azure",
+      "sha256": "cf84b74430081263a32fa0b37d4223f15fddfe1fb358b846b987278e11f12375",
+      "captured_at": "2026-12-01T21:58:13.681474+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/5-design-name-resolution-virtual-network",
+      "sha256": "095c9d8dc7144c78c828eb67ed0b4c15145fc7f68cf6133aba4ab33e97440a7e",
+      "captured_at": "2026-12-01T21:58:14.013985+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/6-exercise-configure-domain-name-servers-configuration-azure",
+      "sha256": "ad5604bd731b5b2133134333409a7fcee5934c0b721f43e03eb22815ab4b3edf",
+      "captured_at": "2026-12-01T21:58:14.267723+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/7-enable-cross-virtual-network-connectivity-peering",
+      "sha256": "8e068677725e84a77699b720ffc8ef4691f784f160b0db2d41009132e9ca4ed7",
+      "captured_at": "2026-12-01T21:58:14.475433+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/8-exercise-connect-two-azure-virtual-networks-global",
+      "sha256": "fa999a1710ec863513adb2b44be6c5ad6020d4c9fe26414253f8cb393c064e03",
+      "captured_at": "2026-12-01T21:58:14.650245+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/9-implement-virtual-network-traffic-routing",
+      "sha256": "3c4757cbe5b8fde177945989587c6ad9310a4eba7494efdafac30caadee2b81a",
+      "captured_at": "2026-12-01T21:58:14.922796+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/10-configure-internet-access-azure-virtual-nat",
+      "sha256": "f6b8a665bf543d6cffe1006b73b45ffd7a7175d3ac607159bcbc48da0d6a6c8f",
+      "captured_at": "2026-12-01T21:58:15.092296+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/11-summary",
+      "sha256": "f309403d8f85809092341b820305d124184f8ba16b55ba81ca0d17483597845c",
+      "captured_at": "2026-12-01T21:58:15.264709+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/overview",
+      "sha256": "2ea6d490a14d0e669fc99d8ad8ef2784d8a87445bd0673e4183c659b3389372a",
+      "captured_at": "2026-12-01T21:58:15.626191+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/aspnet/aspnet/overview/owin-and-katana",
+      "sha256": "f705b8c702c1119686af0a98140c1779215e6ecab5b3056c6cef06c9404bc25b",
+      "captured_at": "2026-12-01T21:58:16.077832+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel",
+      "sha256": "7b02b53d4b1c84aa15b65ed820b057fc9534bc77bf2ce36fce32b28a45d5bb55",
+      "captured_at": "2026-12-01T21:58:16.477422+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/virtualization-mode-overview",
+      "sha256": "2564a24821a4101ce0d7ed2b4f924e6534a770e613bb3ffacffdaa49f376afa9",
+      "captured_at": "2026-12-01T21:58:16.732277+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/plan/user-access-options",
+      "sha256": "3d3bf1f026bada7439b189a0caf1b41542a9bef7c667e864011856d4308f7f40",
+      "captured_at": "2026-12-01T21:58:17.041370+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/use/logging",
+      "sha256": "b955903d031bc64124113093517da41eb40e2ce68949b6af8e3cc6879833cc45",
+      "captured_at": "2026-12-01T21:58:17.309116+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/",
+      "sha256": "66e8fc84cb54c060b154d545c7f126d91ee11e8ced838d8ec9eed25d5783caec",
+      "captured_at": "2026-12-01T21:58:17.827514+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
     }
   ],
   "seen": [
@@ -36299,6 +36615,8 @@
     "https://learn.microsoft.com/en-us/archive/blogs/srinathv/how-to-add-a-public-ip-address-to-azure-vm-for-vm-failed-over-using-asr",
     "https://learn.microsoft.com/en-us/archive/microsoft-edge/legacy/",
     "https://learn.microsoft.com/en-us/archive/microsoft-edge/legacy/developer/dev-guide/index",
+    "https://learn.microsoft.com/en-us/aspnet/aspnet/overview/owin-and-katana",
+    "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel",
     "https://learn.microsoft.com/en-us/azure",
     "https://learn.microsoft.com/en-us/azure/",
     "https://learn.microsoft.com/en-us/azure/active-directory-b2c/",
@@ -36572,6 +36890,7 @@
     "https://learn.microsoft.com/en-us/azure/developer/terraform/",
     "https://learn.microsoft.com/en-us/azure/developer/terraform/overview",
     "https://learn.microsoft.com/en-us/azure/developer/terraform/quickstart-configure",
+    "https://learn.microsoft.com/en-us/azure/developer/terraform/troubleshoot",
     "https://learn.microsoft.com/en-us/azure/devops/mcp-server/mcp-server-overview",
     "https://learn.microsoft.com/en-us/azure/dns",
     "https://learn.microsoft.com/en-us/azure/dns/dns-alerts-metrics",
@@ -36870,6 +37189,17 @@
     "https://learn.microsoft.com/en-us/azure/storage/queues/storage-queues-introduction",
     "https://learn.microsoft.com/en-us/azure/storage/tables/table-storage-overview",
     "https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/vnet-service-endpoint-rule-overview",
+    "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/availabilitysets",
+    "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/virtualmachines",
+    "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/bastionhosts",
+    "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/loadbalancers",
+    "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/networkinterfaces",
+    "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/networksecuritygroups",
+    "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/publicipaddresses",
+    "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualnetworks",
+    "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualnetworks/subnets",
+    "https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/storageaccounts",
+    "https://learn.microsoft.com/en-us/azure/terraform",
     "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-configure-performance-routing-method",
     "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-faqs",
     "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-how-it-works",
@@ -37194,6 +37524,7 @@
     "https://learn.microsoft.com/en-us/cli/azure/install-azure-cli",
     "https://learn.microsoft.com/en-us/cli/azure/network",
     "https://learn.microsoft.com/en-us/cli/azure/network/asg",
+    "https://learn.microsoft.com/en-us/cli/azure/network/bastion",
     "https://learn.microsoft.com/en-us/cli/azure/network/firewall/ip-config",
     "https://learn.microsoft.com/en-us/cli/azure/network/lb/frontend-ip",
     "https://learn.microsoft.com/en-us/cli/azure/network/nic",
@@ -39718,6 +40049,7 @@
     "https://learn.microsoft.com/en-us/powershell/microsoftgraph/get-started",
     "https://learn.microsoft.com/en-us/powershell/microsoftgraph/migration-steps",
     "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview",
+    "https://learn.microsoft.com/en-us/powershell/module/az.Resources/New-azResourceGroup",
     "https://learn.microsoft.com/en-us/powershell/module/az.accounts/get-aztenant",
     "https://learn.microsoft.com/en-us/powershell/module/az.compute/",
     "https://learn.microsoft.com/en-us/powershell/module/az.compute/get-azvm",
@@ -39732,6 +40064,8 @@
     "https://learn.microsoft.com/en-us/powershell/module/az.compute/save-azvmimage",
     "https://learn.microsoft.com/en-us/powershell/module/az.compute/set-azvmzonemovement",
     "https://learn.microsoft.com/en-us/powershell/module/az.compute/update-azvm",
+    "https://learn.microsoft.com/en-us/powershell/module/az.network/Set-azVirtualNetwork",
+    "https://learn.microsoft.com/en-us/powershell/module/az.network/add-azvirtualnetworksubnetconfig",
     "https://learn.microsoft.com/en-us/powershell/module/az.network/get-azapplicationsecuritygroup",
     "https://learn.microsoft.com/en-us/powershell/module/az.network/get-aznetworkinterface",
     "https://learn.microsoft.com/en-us/powershell/module/az.network/get-aznetworksecuritygroup",
@@ -39739,6 +40073,7 @@
     "https://learn.microsoft.com/en-us/powershell/module/az.network/get-azpublicipaddress",
     "https://learn.microsoft.com/en-us/powershell/module/az.network/get-azvirtualnetwork",
     "https://learn.microsoft.com/en-us/powershell/module/az.network/new-azapplicationsecuritygroup",
+    "https://learn.microsoft.com/en-us/powershell/module/az.network/new-azbastion",
     "https://learn.microsoft.com/en-us/powershell/module/az.network/new-aznetworkinterface",
     "https://learn.microsoft.com/en-us/powershell/module/az.network/new-aznetworksecuritygroup",
     "https://learn.microsoft.com/en-us/powershell/module/az.network/new-aznetworksecurityruleconfig",
@@ -40097,6 +40432,18 @@
     "https://learn.microsoft.com/en-us/training/modules/intro-to-azure-expressroute",
     "https://learn.microsoft.com/en-us/training/modules/introduction-azure-private-link/",
     "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks",
+    "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/",
+    "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/1-introduction",
+    "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/10-configure-internet-access-azure-virtual-nat",
+    "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/11-summary",
+    "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/2-explore-azure-virtual-networks",
+    "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/3-configure-public-ip-services",
+    "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/4-exercise-design-implement-virtual-network-azure",
+    "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/5-design-name-resolution-virtual-network",
+    "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/6-exercise-configure-domain-name-servers-configuration-azure",
+    "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/7-enable-cross-virtual-network-connectivity-peering",
+    "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/8-exercise-connect-two-azure-virtual-networks-global",
+    "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/9-implement-virtual-network-traffic-routing",
     "https://learn.microsoft.com/en-us/training/paths/azure-fundamentals-describe-azure-architecture-services/",
     "https://learn.microsoft.com/en-us/training/paths/power-pages-get-started",
     "https://learn.microsoft.com/en-us/training/paths/power-plat-fundamentals",
@@ -40186,9 +40533,14 @@
     "https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/best-practices-securing-ad-fs",
     "https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/troubleshooting/ad-fs-tshoot-logging",
     "https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/troubleshooting/ad-fs-tshoot-overview",
+    "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/",
     "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/deploy/install",
+    "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/overview",
+    "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/plan/user-access-options",
     "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/understand/what-is",
     "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/use/get-started",
+    "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/use/logging",
+    "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/virtualization-mode-overview",
     "https://learn.microsoft.com/en-us/windows-server/networking/sdn/manage/use-network-virtual-appliances-on-a-vn",
     "https://learn.microsoft.com/en-us/windows-server/remote/remote-server-administration-tools",
     "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/change-an-mbr-disk-into-a-gpt-disk",
@@ -40211,150 +40563,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/powershell/module/az.Resources/New-azResourceGroup",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/add-azvirtualnetworksubnetconfig",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/Set-azVirtualNetwork",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/new-azbastion",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/cli/azure/network/bastion",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualnetworks",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualnetworks/subnets",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/virtualmachines",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/availabilitysets",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/networkinterfaces",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/loadbalancers",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/storageaccounts",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/bastionhosts",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/publicipaddresses",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/networksecuritygroups",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/terraform",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/developer/terraform/troubleshoot",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/1-introduction",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/2-explore-azure-virtual-networks",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/3-configure-public-ip-services",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/4-exercise-design-implement-virtual-network-azure",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/5-design-name-resolution-virtual-network",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/6-exercise-configure-domain-name-servers-configuration-azure",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/7-enable-cross-virtual-network-connectivity-peering",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/8-exercise-connect-two-azure-virtual-networks-global",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/9-implement-virtual-network-traffic-routing",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/10-configure-internet-access-azure-virtual-nat",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/11-summary",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/aspnet/aspnet/overview/owin-and-katana",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/virtualization-mode-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/plan/user-access-options",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/use/logging",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/use/deploy-hyperconverged-infrastructure",
       "depth": 2
@@ -50210,11 +50418,155 @@
     {
       "url": "https://learn.microsoft.com/en-us/azure/bastion/private-only-deployment",
       "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/microsoft.azure.commands.resourcemanager.cmdlets.sdkmodels.psresourcegroup",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/microsoft.azure.commands.network.models.psipallocation",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/microsoft.azure.commands.network.models.psbastion",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/get-azbastion",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/2026-05-01/virtualnetworks",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/2026-03-01/virtualnetworks",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/2026-05-01/virtualnetworks/subnets",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/2026-04-01/virtualmachines",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/2026-04-01/availabilitysets",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/2026-05-01/networkinterfaces",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/2026-05-01/loadbalancers",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/2026-09-01/storageaccounts",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/2026-05-01/bastionhosts",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/2026-05-01/publicipaddresses",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/2026-05-01/networksecuritygroups",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/developer/terraform/provider-version-history-azurerm-4-0-0-to-current",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/troubleshoot-vpn",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/host-domain-azure-dns/",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/route-server/quickstart-configure-route-server-portal",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-virtual-networks/",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/control-network-traffic-flow-with-routes/",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/configure-vnet-peering/",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/support/",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-local/overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/understand/faq",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/understand/case-studies",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/understand/related-management",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/deploy/prepare-environment",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/deploy/high-availability",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/configure/settings",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/aspnet/aspnet/overview/owin-and-katana/",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/use-virtualization-mode-vm-templates",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/active-directory/active-directory-conditional-access-azure-portal-get-started",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/support/troubleshooting",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/azure-backup",
+      "depth": 3
     }
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 3968,
+    "documents_total": 4004,
     "new_documents": 36,
     "quarantined": 0,
     "queued": 2500,
