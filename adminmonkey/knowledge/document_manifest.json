@@ -35886,6 +35886,358 @@
       "depth": 2,
       "review_status": "manufacturer_verified",
       "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-prerequisites",
+      "sha256": "e1599c84f455f2fbd3ac76be3a9c1290659d5c17698e9327ddd9d965297d4bfe",
+      "captured_at": "2026-12-01T03:43:41.109177+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins",
+      "sha256": "1732dc512c7b1a7b8f6bfebe7ccc0855128d2bc827369a09166c5edb30dff89d",
+      "captured_at": "2026-12-01T03:43:41.841130+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/network-watcher/nsg-flow-logs-migrate",
+      "sha256": "721d622989445c7bc609270dc68bf2e6ca1ac36ca554f66249a0ad28b5e8aca3",
+      "captured_at": "2026-12-01T03:43:42.291472+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview",
+      "sha256": "cec56775173d6b98c882fd17242549afcfdb6a914d06f52b48930db4c3d159fe",
+      "captured_at": "2026-12-01T03:43:42.693423+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/network-watcher/nsg-flow-logs-overview",
+      "sha256": "9e25037437f9914788f2224c9f8a805ae90328dff374677a2570b33ff14c327f",
+      "captured_at": "2026-12-01T03:43:43.154000+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/diagnose-network-traffic-filter-problem",
+      "sha256": "e34f549907b8595929af66b64717895ca4df30436b8f4f53e82bbe82eb1b99ec",
+      "captured_at": "2026-12-01T03:43:43.483108+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-group-how-it-works",
+      "sha256": "27d8e797983fa52468e41b9ae0e8652e813b32761e866b3cad7a097bb17b4f45",
+      "captured_at": "2026-12-01T03:43:43.860046+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/manage-virtual-network",
+      "sha256": "80c85be708c0fdd92636e8f442c5a7a131b3346f9b1d330932228e8915709b87",
+      "captured_at": "2026-12-01T03:43:44.395216+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-user-defined-route",
+      "sha256": "0d1084e5e3fd80367eb5bae2bd711a0d8a9d927253c6e06ac5dbf9645904b5ad",
+      "captured_at": "2026-12-01T03:43:44.774172+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface",
+      "sha256": "4781ab74f5a1570eed6c1ff6f24128a5071f295364212759b5a3d21f1591456b",
+      "captured_at": "2026-12-01T03:43:45.530021+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/configure-bgp",
+      "sha256": "21e436351a988cb0719bd20d6a25572ce3bd4ce09d7fba7c6b73d8d13e8985ca",
+      "captured_at": "2026-12-01T03:43:46.057309+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/manage-route-table",
+      "sha256": "50be7350d7245c6c5d314daeaab7c84832c04b7509e069f8f890044b9ea4a537",
+      "captured_at": "2026-12-01T03:43:46.277600+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-hybrid",
+      "sha256": "c8659d16631ec13aeb8839063b369215ca15f2e318cc153ecb926daada51d895",
+      "captured_at": "2026-12-01T03:43:47.178146+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/network-watcher/diagnose-vm-network-routing-problem",
+      "sha256": "d240ac0b118170f10cf7d1ae8648c2d4afd952ee855940a929d226a2c5fbb31f",
+      "captured_at": "2026-12-01T03:43:47.810618+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-optimize-routing",
+      "sha256": "3377e6abca3d58616f5f1dffca1400ce83f5bfe4b97732f63976614e9a5fcbab",
+      "captured_at": "2026-12-01T03:43:48.236130+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/how-to-routefilter-portal",
+      "sha256": "ac03444995ed2eebc756200de82a0a8e0ba0f7c6aa452f8101eab9387d89fe1c",
+      "captured_at": "2026-12-01T03:43:48.705368+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-workflows",
+      "sha256": "8920403786e493fb5bb5d3a0f5d18507ec2bf60754aef6047b3492090de3c9e3",
+      "captured_at": "2026-12-01T03:43:49.391217+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/archive/blogs/mast/use-azure-custom-routes-to-enable-kms-activation-with-forced-tunneling",
+      "sha256": "9f7b7edf5ed3a428ccc6ec8ac1ef1eb746f3753a286cba3225219dad1b3d79be",
+      "captured_at": "2026-12-01T03:43:49.643565+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/how-to-configure-custom-bgp-communities",
+      "sha256": "b9093ea45151ca565a9baf9046443fea1e952244e3f306597f9aa9947011d448",
+      "captured_at": "2026-12-01T03:43:49.968258+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/using-expressroute-for-microsoft-pstn",
+      "sha256": "9341b3651f6f9d13ba809e2813e08e1f0f575ff8e45ff2ad6a53ae550998ae1d",
+      "captured_at": "2026-12-01T03:43:50.438330+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-circuit-arm",
+      "sha256": "59f890e0e9bd99afc7e7a66a0fa631fe54fffdd6557514b002c7e89185d3176f",
+      "captured_at": "2026-12-01T03:43:50.802908+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-routing-arm",
+      "sha256": "45c8f4483aef23f857743adbcc34628107b7dae62a2bac077d7750b0bd1242d8",
+      "captured_at": "2026-12-01T03:43:51.797893+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-linkvnet-arm",
+      "sha256": "9aba7d63757afcd9ad5e421d7c70bc2639a79e6e02a3f481fc153e5b71fb24eb",
+      "captured_at": "2026-12-01T03:43:52.292563+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/quotas/networking-quota-requests",
+      "sha256": "936c17c3578c28342c1e6c88a06b9cbb8766d9532c6857bb4b61855c6f5bd54c",
+      "captured_at": "2026-12-01T03:43:52.579065+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/cli/azure/network",
+      "sha256": "4383b816cb259d6a47f9cf2f26f8ae6a0f6cdd7535644e8166194ffcfe9504eb",
+      "captured_at": "2026-12-01T03:43:53.682095+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/get-aznetworkusage",
+      "sha256": "67961a053e07f388c29bb405afeae6008f115925a7a51d7d4753af3b4049397c",
+      "captured_at": "2026-12-01T03:43:54.270846+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/rest/api/virtualnetwork/virtualnetworks/listusage",
+      "sha256": "7d461683d3bfd22d3c1c2753891cff5ecc4a7d2559594c222916d8d706f278cd",
+      "captured_at": "2026-12-01T03:43:55.440947+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-principles",
+      "sha256": "9304c50e6f66efcdbee9c9acb3488e918dad93b7486912e49f8258cbef7bcadb",
+      "captured_at": "2026-12-01T03:43:55.834911+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/security/zero-trust/azure-networking-overview",
+      "sha256": "ecbf5fd9d887c869d4cd4b6a2025b02e108f0337ad7fbf76cbaf7713cf781436",
+      "captured_at": "2026-12-01T03:43:56.155841+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke",
+      "sha256": "f8279ba0b7c5fe88cf0977a98feac1f02ba97442ce762654fa642c5daf2f5b99",
+      "captured_at": "2026-12-01T03:43:56.514559+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke-virtual-wan-architecture",
+      "sha256": "76e76a47aa184358d9eb0d4883a1d3f3ea5b5d43b2847b0adbcb3aa6c2783dfc",
+      "captured_at": "2026-12-01T03:43:56.802191+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/network-overview",
+      "sha256": "63220a1f2330239ff2b8237bd8a59255ddbbe2837844d533bf71db09a6b5162a",
+      "captured_at": "2026-12-01T03:43:57.179305+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/azure/install-Az-ps",
+      "sha256": "0f30105ec897761db20e9dd746ad8171ff9c64887bb8e1ba5e1d0e92f119f56d",
+      "captured_at": "2026-12-01T03:43:57.903650+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/developer/terraform/quickstart-configure",
+      "sha256": "959870b4b291c53692764d075dcab8b804c3fb44a7172d4ae2f9f06ae6dfc5ef",
+      "captured_at": "2026-12-01T03:43:58.242820+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings",
+      "sha256": "5b649078cca9ecd6b4fbaefbb7b16a897e9ece8a586d5a70f67de87a4f61296c",
+      "captured_at": "2026-12-01T03:43:58.572114+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/bastion/bastion-sku-comparison",
+      "sha256": "d99ba0a8a63d4c2ef83028f768eb8a75a2e7f99104c46fa44f7ae4eec2dfd02f",
+      "captured_at": "2026-12-01T03:43:59.149720+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
     }
   ],
   "seen": [
@@ -35943,6 +36295,7 @@
     "https://learn.microsoft.com/en-us/answers/tags/466/microsoft-copilot-microsoft-365-copilot-development-routing/",
     "https://learn.microsoft.com/en-us/answers/tags/831/m365-office",
     "https://learn.microsoft.com/en-us/archive/blogs/linuxonazure/cannot-ssh-to-linux-vm-after-adding-data-disk-to-etcfstab-and-rebooting",
+    "https://learn.microsoft.com/en-us/archive/blogs/mast/use-azure-custom-routes-to-enable-kms-activation-with-forced-tunneling",
     "https://learn.microsoft.com/en-us/archive/blogs/srinathv/how-to-add-a-public-ip-address-to-azure-vm-for-vm-failed-over-using-asr",
     "https://learn.microsoft.com/en-us/archive/microsoft-edge/legacy/",
     "https://learn.microsoft.com/en-us/archive/microsoft-edge/legacy/developer/dev-guide/index",
@@ -36047,11 +36400,14 @@
     "https://learn.microsoft.com/en-us/azure/architecture/identity/identity-start-here",
     "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/compute-options",
     "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/azure-dns-private-resolver",
+    "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke",
+    "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke-virtual-wan-architecture",
     "https://learn.microsoft.com/en-us/azure/architecture/patterns/",
     "https://learn.microsoft.com/en-us/azure/architecture/patterns/ambassador",
     "https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar",
     "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-multi-region/aks-multi-cluster",
     "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/nva-ha",
+    "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-hybrid",
     "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke",
     "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/identity/azure-ad",
     "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/linux-vm",
@@ -36151,6 +36507,8 @@
     "https://learn.microsoft.com/en-us/azure/baremetal-infrastructure/concepts-baremetal-infrastructure-overview",
     "https://learn.microsoft.com/en-us/azure/bastion/",
     "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview",
+    "https://learn.microsoft.com/en-us/azure/bastion/bastion-sku-comparison",
+    "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings",
     "https://learn.microsoft.com/en-us/azure/batch/batch-pool-compute-intensive-sizes",
     "https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview",
     "https://learn.microsoft.com/en-us/azure/batch/nodes-and-pools",
@@ -36166,6 +36524,7 @@
     "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/considerations/fundamental-concepts",
     "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/considerations/storage-options",
     "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/",
+    "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-principles",
     "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/azure-vmware/dual-region-virtual-wan-global-reach",
     "https://learn.microsoft.com/en-us/azure/cloud-shell/overview",
     "https://learn.microsoft.com/en-us/azure/cloud-shell/persisting-shell-storage",
@@ -36212,6 +36571,7 @@
     "https://learn.microsoft.com/en-us/azure/developer/",
     "https://learn.microsoft.com/en-us/azure/developer/terraform/",
     "https://learn.microsoft.com/en-us/azure/developer/terraform/overview",
+    "https://learn.microsoft.com/en-us/azure/developer/terraform/quickstart-configure",
     "https://learn.microsoft.com/en-us/azure/devops/mcp-server/mcp-server-overview",
     "https://learn.microsoft.com/en-us/azure/dns",
     "https://learn.microsoft.com/en-us/azure/dns/dns-alerts-metrics",
@@ -36248,14 +36608,23 @@
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-erdirect-about",
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-faqs",
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-global-reach",
+    "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-circuit-arm",
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-circuit-portal-resource-manager",
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-coexist-resource-manager",
+    "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-linkvnet-arm",
+    "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-routing-arm",
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction",
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-locations",
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-locations-providers",
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-nat",
+    "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-optimize-routing",
+    "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-prerequisites",
     "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-routing",
+    "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-workflows",
     "https://learn.microsoft.com/en-us/azure/expressroute/how-to-configure-coexisting-gateway-portal",
+    "https://learn.microsoft.com/en-us/azure/expressroute/how-to-configure-custom-bgp-communities",
+    "https://learn.microsoft.com/en-us/azure/expressroute/how-to-routefilter-portal",
+    "https://learn.microsoft.com/en-us/azure/expressroute/using-expressroute-for-microsoft-pstn",
     "https://learn.microsoft.com/en-us/azure/firewall/firewall-faq",
     "https://learn.microsoft.com/en-us/azure/firewall/integrate-with-nat-gateway",
     "https://learn.microsoft.com/en-us/azure/firewall/overview",
@@ -36361,7 +36730,11 @@
     "https://learn.microsoft.com/en-us/azure/nat-gateway/tutorial-hub-spoke-route-nat",
     "https://learn.microsoft.com/en-us/azure/nat-gateway/tutorial-migrate-outbound-nat",
     "https://learn.microsoft.com/en-us/azure/nat-gateway/tutorial-nat-gateway-load-balancer-internal-portal",
+    "https://learn.microsoft.com/en-us/azure/network-watcher/diagnose-vm-network-routing-problem",
     "https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-connectivity-portal",
+    "https://learn.microsoft.com/en-us/azure/network-watcher/nsg-flow-logs-migrate",
+    "https://learn.microsoft.com/en-us/azure/network-watcher/nsg-flow-logs-overview",
+    "https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview",
     "https://learn.microsoft.com/en-us/azure/networking",
     "https://learn.microsoft.com/en-us/azure/networking/check-usage-against-limits",
     "https://learn.microsoft.com/en-us/azure/networking/foundations/network-foundations-overview",
@@ -36396,6 +36769,7 @@
     "https://learn.microsoft.com/en-us/azure/private-link/service-endpoint-standard-overview",
     "https://learn.microsoft.com/en-us/azure/private-link/tutorial-private-endpoint-cosmosdb-portal",
     "https://learn.microsoft.com/en-us/azure/quantum/overview-azure-quantum",
+    "https://learn.microsoft.com/en-us/azure/quotas/networking-quota-requests",
     "https://learn.microsoft.com/en-us/azure/quotas/per-vm-quota-requests",
     "https://learn.microsoft.com/en-us/azure/quotas/quotas-overview",
     "https://learn.microsoft.com/en-us/azure/quotas/regional-quota-requests",
@@ -36424,6 +36798,7 @@
     "https://learn.microsoft.com/en-us/azure/security/fundamentals/customer-lockbox-overview",
     "https://learn.microsoft.com/en-us/azure/security/fundamentals/identity-management-overview",
     "https://learn.microsoft.com/en-us/azure/security/fundamentals/log-audit",
+    "https://learn.microsoft.com/en-us/azure/security/fundamentals/network-overview",
     "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility",
     "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
     "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors/azure-active-directory-identity-protection",
@@ -36688,6 +37063,8 @@
     "https://learn.microsoft.com/en-us/azure/virtual-machines/zone-resilience",
     "https://learn.microsoft.com/en-us/azure/virtual-network",
     "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-connectivity-configuration",
+    "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins",
+    "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-user-defined-route",
     "https://learn.microsoft.com/en-us/azure/virtual-network/advertised-gateway-prefixes-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups",
     "https://learn.microsoft.com/en-us/azure/virtual-network/cli-samples",
@@ -36697,6 +37074,7 @@
     "https://learn.microsoft.com/en-us/azure/virtual-network/create-peering-different-subscriptions",
     "https://learn.microsoft.com/en-us/azure/virtual-network/create-vm-accelerated-networking-cli",
     "https://learn.microsoft.com/en-us/azure/virtual-network/diagnose-network-routing-problem",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/diagnose-network-traffic-filter-problem",
     "https://learn.microsoft.com/en-us/azure/virtual-network/how-to-configure-subnet-peering",
     "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/configure-public-ip-application-gateway",
     "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/configure-public-ip-bastion",
@@ -36723,8 +37101,11 @@
     "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/virtual-network-public-ip-address",
     "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/virtual-networks-static-private-ip",
     "https://learn.microsoft.com/en-us/azure/virtual-network/manage-network-security-group",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/manage-route-table",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/manage-virtual-network",
     "https://learn.microsoft.com/en-us/azure/virtual-network/nat-gateway/nat-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-network/nat-gateway/tutorial-migrate-outbound-nat",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-group-how-it-works",
     "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-network/policy-reference",
     "https://learn.microsoft.com/en-us/azure/virtual-network/powershell-samples",
@@ -36739,6 +37120,7 @@
     "https://learn.microsoft.com/en-us/azure/virtual-network/update-virtual-network-peering-address-space",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-for-azure-services",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-manage-peering",
+    "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview",
     "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview",
@@ -36756,6 +37138,7 @@
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus",
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/azure-vpn-client-linux-retirement",
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/azure-vpn-client-versions",
+    "https://learn.microsoft.com/en-us/azure/vpn-gateway/configure-bgp",
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/design",
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/ikev2-openvpn-from-sstp",
     "https://learn.microsoft.com/en-us/azure/vpn-gateway/openvpn-azure-ad-tenant",
@@ -36809,6 +37192,7 @@
     "https://learn.microsoft.com/en-us/cli/azure/azure-cli-extensions-overview",
     "https://learn.microsoft.com/en-us/cli/azure/group",
     "https://learn.microsoft.com/en-us/cli/azure/install-azure-cli",
+    "https://learn.microsoft.com/en-us/cli/azure/network",
     "https://learn.microsoft.com/en-us/cli/azure/network/asg",
     "https://learn.microsoft.com/en-us/cli/azure/network/firewall/ip-config",
     "https://learn.microsoft.com/en-us/cli/azure/network/lb/frontend-ip",
@@ -39323,6 +39707,7 @@
     "https://learn.microsoft.com/en-us/power-platform/power-fx/overview",
     "https://learn.microsoft.com/en-us/power-platform/well-architected/",
     "https://learn.microsoft.com/en-us/powerapps",
+    "https://learn.microsoft.com/en-us/powershell/azure/install-Az-ps",
     "https://learn.microsoft.com/en-us/powershell/azure/install-azps-linux",
     "https://learn.microsoft.com/en-us/powershell/azure/install-azps-macos",
     "https://learn.microsoft.com/en-us/powershell/azure/install-azps-windows",
@@ -39350,6 +39735,7 @@
     "https://learn.microsoft.com/en-us/powershell/module/az.network/get-azapplicationsecuritygroup",
     "https://learn.microsoft.com/en-us/powershell/module/az.network/get-aznetworkinterface",
     "https://learn.microsoft.com/en-us/powershell/module/az.network/get-aznetworksecuritygroup",
+    "https://learn.microsoft.com/en-us/powershell/module/az.network/get-aznetworkusage",
     "https://learn.microsoft.com/en-us/powershell/module/az.network/get-azpublicipaddress",
     "https://learn.microsoft.com/en-us/powershell/module/az.network/get-azvirtualnetwork",
     "https://learn.microsoft.com/en-us/powershell/module/az.network/new-azapplicationsecuritygroup",
@@ -39584,6 +39970,7 @@
     "https://learn.microsoft.com/en-us/rest/api/storageservices/features-not-supported-by-the-azure-file-service",
     "https://learn.microsoft.com/en-us/rest/api/storageservices/file-service-rest-api",
     "https://learn.microsoft.com/en-us/rest/api/support",
+    "https://learn.microsoft.com/en-us/rest/api/virtualnetwork/virtualnetworks/listusage",
     "https://learn.microsoft.com/en-us/security-copilot/agents-overview",
     "https://learn.microsoft.com/en-us/security-copilot/authentication",
     "https://learn.microsoft.com/en-us/security-copilot/experiences-security-copilot",
@@ -39612,6 +39999,7 @@
     "https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-deployment",
     "https://learn.microsoft.com/en-us/security/zero-trust/",
     "https://learn.microsoft.com/en-us/security/zero-trust/assessment/overview",
+    "https://learn.microsoft.com/en-us/security/zero-trust/azure-networking-overview",
     "https://learn.microsoft.com/en-us/security/zero-trust/deploy/identity",
     "https://learn.microsoft.com/en-us/security/zero-trust/deploy/overview",
     "https://learn.microsoft.com/en-us/security/zero-trust/implement-overview",
@@ -39823,150 +40211,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-prerequisites",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/network-watcher/nsg-flow-logs-migrate",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/network-watcher/nsg-flow-logs-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/diagnose-network-traffic-filter-problem",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-group-how-it-works",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/manage-virtual-network",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-user-defined-route",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/configure-bgp",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/manage-route-table",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/dmz/secure-vnet-hybrid",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/network-watcher/diagnose-vm-network-routing-problem",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-optimize-routing",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/expressroute/how-to-routefilter-portal",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-workflows",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/archive/blogs/mast/use-azure-custom-routes-to-enable-kms-activation-with-forced-tunneling",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/expressroute/how-to-configure-custom-bgp-communities",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/expressroute/using-expressroute-for-microsoft-pstn",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-circuit-arm",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-routing-arm",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-linkvnet-arm",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/quotas/networking-quota-requests",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/cli/azure/network",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/get-aznetworkusage",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/rest/api/virtualnetwork/virtualnetworks/listusage",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-principles",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/security/zero-trust/azure-networking-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke-virtual-wan-architecture",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/network-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/powershell/azure/install-Az-ps",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/developer/terraform/quickstart-configure",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/bastion/bastion-sku-comparison",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/powershell/module/az.Resources/New-azResourceGroup",
       "depth": 2
@@ -49822,11 +50066,155 @@
     {
       "url": "https://learn.microsoft.com/en-us/training/modules/intro-to-azure-expressroute/",
       "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/reference/networking-vdc",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/how-to-block-network-traffic-portal",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-policy",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/network-watcher/frequently-asked-questions",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/network-watcher/nsg-flow-logs-manage",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/get-azeffectivenetworksecuritygroup",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/network-watcher/ip-flow-verify-overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/naming-and-tagging",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-deployments",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/quick-create-cli",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-aws-bgp",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/az.network/new-azroutetable",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-network/security-overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-next-hop-overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/designing-for-high-availability-with-expressroute",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-routing-portal-resource-manager",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-monitoring-metrics-alerts",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/azure/new-azureps-module-az",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/azure/expressroute/expressroute-troubleshooting-expressroute-overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/internet-peering/walkthrough-communications-services-partner",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-move-arm",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/howto-routing-cli",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-linkvnet-portal-resource-manager",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/cli/azure/network/alb",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/cli/azure/network/alb/association",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/microsoft.azure.commands.network.models.psusage",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/rest/api/virtualnetwork/virtual-networks/list-usage",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/management-application-environments",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/security/zero-trust/azure-networking-encryption",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/virtual-network-peering",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-wan/how-to-routing-policies",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/network-best-practices",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/gallery/powershellget/install-powershellget",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/developer/terraform/get-started-cloud-shell-bash",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/bastion/configure-host-scaling",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/bastion/private-only-deployment",
+      "depth": 3
     }
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 3932,
+    "documents_total": 3968,
     "new_documents": 36,
     "quarantined": 0,
     "queued": 2500,
