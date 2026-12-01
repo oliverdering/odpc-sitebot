@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.2.3
+ * Version: 0.2.4
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -380,6 +380,12 @@ function odpc_oc_store_wpvibe($p,$size,$now){
  if($now-(int)($old['receivedAt']??0)<30)return new \WP_Error('rate_limit','Retry later',['status'=>429]);
  $row=['schemaVersion'=>1,'agent'=>'wpvibe','provider'=>'WPVibe','metricType'=>'quota','unit'=>'calls','window'=>'rolling24h','used'=>$p['used'],'limit'=>$p['limit'],'remaining'=>$p['remaining'],'remainingPercent'=>100*$p['remaining']/$p['limit'],'observedAt'=>$t,'receivedAt'=>$now,'source'=>'WPVibe get_profile','status'=>'ok','publicationApproved'=>false];
  if(!update_option($option,$row,false))return new \WP_Error('storage_failed','Observation not stored',['status'=>503]);
+ $history=get_option('odpc_oc_wpvibe_history',[]);
+ if(!is_array($history))$history=[];
+ $history=array_values(array_filter($history,function($v)use($now){return is_array($v)&&isset($v['observedAt'])&&$v['observedAt']>=$now-7*86400&&$v['observedAt']<=$now;}));
+ $history[]=['observedAt'=>$t,'used'=>$row['used'],'limit'=>$row['limit'],'remaining'=>$row['remaining']];
+ update_option('odpc_oc_wpvibe_history',array_slice($history,-168),false);
+
  return rest_ensure_response(['accepted'=>true,'publicationApproved'=>false]);
  }finally{$wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));}
 }
@@ -389,8 +395,10 @@ add_action('admin_menu',function(){
  $r=get_option('odpc_oc_metric_wpvibe_calls',[]);
  $t=(int)($r['observedAt']??0);$now=time();
  $label='Keine aktuellen Messwerte';
- if($t>0&&$t<=$now&&$now-$t<=900&&isset($r['used'],$r['limit'],$r['remaining']))$label=sprintf('%d von %d Aufrufen verbraucht; %d verbleibend. Stand %s',$r['used'],$r['limit'],$r['remaining'],wp_date('d.m.Y H:i:s',$t));
- echo '<div class="wrap"><h1>one.control Schnittstellen</h1><h2>WPVibe</h2><p>'.esc_html($label).'</p><p>Rollierende 24 Stunden; kein fester Reset-Zeitpunkt.</p></div>';
+ if($t>0&&$t<=$now&&$now-$t<=5400&&isset($r['used'],$r['limit'],$r['remaining']))$label=sprintf('%d von %d Aufrufen verbraucht; %d verbleibend. Stand %s',$r['used'],$r['limit'],$r['remaining'],wp_date('d.m.Y H:i:s',$t));
+ echo '<div class="wrap"><h1>one.control Schnittstellen</h1><h2>WPVibe</h2><p>'.esc_html($label).'</p><p>Rollierende 24 Stunden; kein fester Reset-Zeitpunkt.</p>';
+ echo odpc_oc_wpvibe_chart(get_option('odpc_oc_wpvibe_history',[]),$now);
+ echo '</div>';
  });
 });
 
@@ -401,3 +409,18 @@ add_action('rest_api_init',function(){
  'callback'=>function($req){return odpc_oc_store_wpvibe($req->get_json_params(),strlen($req->get_body()),time());}
  ]);
 });
+
+function odpc_oc_wpvibe_chart($history,$now){
+ if(!is_array($history))$history=[];
+ $dots=[];$count=0;
+ foreach(array_slice($history,-168) as $v){
+ if(!is_array($v)||!isset($v['observedAt'],$v['limit'],$v['remaining']))continue;
+ $t=$v['observedAt'];$l=$v['limit'];$r=$v['remaining'];
+ if(!is_int($t)||!is_int($l)||!is_int($r)||$t<$now-604800||$t>$now||$l<=0||$r<0||$r>$l)continue;
+ $x=40+560*($t-($now-604800))/604800;$y=120-100*$r/$l;
+ $dots[]='<circle cx="'.esc_attr(number_format($x,2,'.','')).'" cy="'.esc_attr(number_format($y,2,'.','')).'" r="3" fill="#2271b1"><title>'.esc_html(wp_date('d.m. H:i',$t).' — '.round(100*$r/$l,1).'% verbleibend').'</title></circle>';
+ $count++;
+ }
+ if(!$count)return '<h2>Kontingenthistorie</h2><p>Noch keine historischen Messwerte.</p>';
+ return '<h2>Kontingenthistorie – 7 Tage</h2><p>'.esc_html((string)$count).' tatsächliche Messpunkte</p><svg role="img" aria-label="Verbleibendes Kontingent in Prozent, letzte sieben Tage" viewBox="0 0 640 150" style="width:100%;max-width:800px;height:auto"><path d="M40 20H600 M40 70H600 M40 120H600" stroke="#aaa" fill="none"/><g fill="currentColor" font-size="10"><text x="0" y="24">100%</text><text x="0" y="74">50%</text><text x="0" y="124">0%</text><text x="40" y="140">-7 Tage</text><text x="575" y="140">Jetzt</text></g>'.implode('',$dots).'</svg>';
+}

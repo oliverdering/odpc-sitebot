@@ -72,6 +72,9 @@ $q->p=$usage;$result=$cb($q);check(is_array($result)&&$result['publicationApprov
 check($cb($q)->code==='replay');
 check($GLOBALS['opts']['odpc_oc_metric_wpvibe_calls']['remainingPercent']==48);
 check(!isset($GLOBALS['opts']['odpc_oc_metric_wpvibe_calls']['resetAt']));
+check(count($GLOBALS['opts']['odpc_oc_wpvibe_history'])===1);
+check($GLOBALS['opts']['odpc_oc_wpvibe_history'][0]['remaining']===48);
+
 $a=$GLOBALS['admin_route'];
 check(!$a['permission_callback']());
 $GLOBALS['admin']=true;$GLOBALS['ssl']=false;check(!$a['permission_callback']());
