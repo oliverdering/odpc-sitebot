@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.4.1
+ * Version: 0.4.2
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -824,6 +824,7 @@ add_filter('the_content',function($content){
     echo '<p>'.esc_html($label.': '.($s[$k]?'Ja':'Nicht erkannt')).'</p>';
    }
    echo '<p>Konfigurationsprüfung, kein Nachweis einer gültigen Google-Autorisierung oder aktueller Messwerte.</p>';
+   echo '<p><a class="button" href="'.esc_url(wp_nonce_url(admin_url('tools.php?page=odpc-oc-google&oc_refresh=1'),'odpc_oc_google_refresh')).'">Google-Daten gemeinsam aktualisieren</a></p>';
    odpc_oc_google_snapshot_view();
    odpc_oc_sc_admin_report();
    odpc_oc_ga4_admin_report();
@@ -975,3 +976,44 @@ add_filter('the_content',function($content){
   if(!is_int($t)||$t<=0||$t>$now||$now-$t>3600||odpc_oc_fs_normalize($r['total']??null,$r['free']??null,$t)===null)return $html.'<p>Keine aktuellen Messwerte.</p>';
   return $html.'<p>'.esc_html('Dateisystem frei: '.size_format($r['free'],2).' / '.size_format($r['total'],2).' · Stand '.wp_date('d.m.Y H:i:s',$t)).'</p><p>Gemeinsam genutztes Dateisystem möglich. Kein Nachweis des vertraglichen IONOS-Speicherlimits oder des eigenen Speicherverbrauchs.</p>';
  }
+
+ // Independent diagnostics: no WPVibe dependency; WordPress native authentication.
+ add_action('rest_api_init',function(){
+  register_rest_route('one-control/v1','/admin-diagnostics',[
+   'methods'=>'GET',
+   'permission_callback'=>function(){return is_ssl()&&current_user_can('manage_options');},
+   'callback'=>function(){
+    $data=['version'=>'0.4.2','observedAt'=>gmdate('c'),'google'=>odpc_oc_sitekit_configuration(),
+     'cronScheduled'=>(bool)wp_next_scheduled('odpc_oc_poll'),'snapshots'=>[]];
+    foreach(['sc'=>'odpc_oc_google_sc','ga4'=>'odpc_oc_google_ga4','hosting'=>'odpc_oc_fs_snapshot','deepseek'=>'odpc_oc_metric_lee_balance','wpvibe'=>'odpc_oc_metric_wpvibe_calls'] as $name=>$option){
+     $value=get_option($option,[]);
+     $data['snapshots'][$name]=is_array($value)?$value:[];
+    }
+    $response=new \WP_REST_Response($data,200);
+    $response->header('Cache-Control','private, no-store, max-age=0');
+    return $response;
+   }
+  ]);
+ });
+ // Refresh only in an already authenticated administrator browser session.
+ // Never impersonate an administrator in cron or expose Google tokens.
+ add_action('admin_init',function(){
+  if(!is_ssl()||!current_user_can('manage_options')||wp_doing_ajax()||wp_doing_cron())return;
+  if(!isset($_GET['page'])||$_GET['page']!=='odpc-oc-google')return;
+  if(($_SERVER['REQUEST_METHOD']??'')!=='GET'||!isset($_GET['oc_refresh'],$_GET['_wpnonce'])||!is_string($_GET['_wpnonce'])||!wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])),'odpc_oc_google_refresh'))return;
+  if(get_transient('odpc_oc_google_browser_refresh'))return;
+  set_transient('odpc_oc_google_browser_refresh',1,3600);
+  $start=gmdate('Y-m-d',time()-30*DAY_IN_SECONDS);
+  $end=gmdate('Y-m-d',time()-3*DAY_IN_SECONDS);
+  foreach([
+   'sc'=>['search-console/data/searchanalytics',['startDate'=>$start,'endDate'=>$end,'rowLimit'=>1],'odpc_oc_sc_summary'],
+   'ga4'=>['analytics-4/data/report',['startDate'=>$start,'endDate'=>$end,'metrics'=>'activeUsers,sessions,screenPageViews','limit'=>1],'odpc_oc_ga4_summary']
+  ] as $key=>$spec){
+   $request=new \WP_REST_Request('GET','/google-site-kit/v1/modules/'.$spec[0]);
+   $request->set_query_params($spec[1]);
+   $response=rest_do_request($request);
+   if($response->get_status()!==200)continue;
+   $row=call_user_func(__NAMESPACE__.'\\'.$spec[2],odpc_oc_google_response_array($response->get_data()));
+   if($row!==null)odpc_oc_google_snapshot_save($key,$row,$start,$end);
+  }
+ });
