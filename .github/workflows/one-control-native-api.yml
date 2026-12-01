@@ -124,6 +124,7 @@ jobs:
                           raise RuntimeError("PHP probe not readable or diagnostic not deployed")
                       print("PASS PHP reads temporary 0600 probe")
                       import urllib.error
+                      inconclusive = False
                       for host in ("odpc.de","ai.odpc.de","drol.odpc.de","tante-lenchen.odpc.de"):
                           for suffix in ("/.odpc-one-control-probe-v1","/clickandbuilds/.odpc-one-control-probe-v1"):
                               req = urllib.request.Request("https://"+host+suffix,headers={"Cache-Control":"no-cache"})
@@ -134,11 +135,13 @@ jobs:
                                           raise RuntimeError("Public probe exposure detected")
                                       print(json.dumps({"host":host,"status":res.status,"markerExposed":False,"boundedResponse":True}))
                               except urllib.error.HTTPError as exc:
-                                  if exc.code not in (301,302,303,307,308,401,403,404,410):
-                                      raise
+                                  if exc.code not in (401,403,404,410):
+                                      inconclusive = True
                                   if b"odpc-storage-probe-v1-ok" in exc.read(262144):
                                       raise RuntimeError("Public probe exposure detected")
                                   print(json.dumps({"host":host,"status":exc.code,"markerExposed":False}))
+                      if inconclusive:
+                          raise RuntimeError("HTTP isolation inconclusive: unexpected or redirect response")
                       print("PASS no marker exposure on tested public URLs")
                   finally:
                       if created:
