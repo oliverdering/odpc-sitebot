@@ -75,6 +75,7 @@ jobs:
 
           PY
   storage-readiness:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
