@@ -365,6 +365,7 @@ add_action('admin_menu',function(){
  if($t>0&&$t<=$now&&$now-$t<=5400&&isset($r['used'],$r['limit'],$r['remaining']))$label=sprintf('%d von %d Aufrufen verbraucht; %d verbleibend. Stand %s',$r['used'],$r['limit'],$r['remaining'],wp_date('d.m.Y H:i:s',$t));
  echo '<div class="wrap"><h1>one.control Schnittstellen</h1><h2>WPVibe</h2><p>'.esc_html($label).'</p><p>Rollierende 24 Stunden; kein fester Reset-Zeitpunkt.</p>';
  echo odpc_oc_wpvibe_chart(get_option('odpc_oc_wpvibe_history',[]),$now);
+ echo odpc_oc_private_agents($now);
  echo '</div>';
  });
 });
@@ -433,3 +434,19 @@ add_action('rest_api_init',function(){
  'callback'=>__NAMESPACE__.'\\odpc_oc_store_agent_observation'
  ]);
 });
+
+function odpc_oc_private_agents($now){
+ if(!current_user_can('manage_options'))return '';
+ $html='<h2>KI-Agenten – private Messwerte</h2><table class="widefat striped"><thead><tr><th>Agent</th><th>Fenster</th><th>Verbleibend</th><th>Stand</th></tr></thead><tbody>';
+ foreach(odpc_oc_gateway_agents() as $agent=>$provider){
+ if($agent==='wpvibe')continue;
+ foreach(['5h','7d','monthly'] as $window){
+ $r=get_option('odpc_oc_metric_'.str_replace('-','_',$agent).'_'.$window,[]);
+ $t=(int)($r['observedAt']??0);$v=$r['remainingPercent']??null;
+ $valid=$t>0&&$t<=$now&&is_numeric($v)&&is_finite((float)$v)&&$v>=0&&$v<=100;
+ $fresh=$valid&&$now-$t<=5400&&(int)($r['resetAt']??0)>$now;
+ $html.='<tr><td>'.esc_html($agent.' / '.$provider).'</td><td>'.esc_html($window).'</td><td>'.esc_html($fresh?number_format_i18n($v,1).' %':($valid?'Veraltet':'Keine Messwerte')).'</td><td>'.esc_html($valid?wp_date('d.m.Y H:i',$t):'—').'</td></tr>';
+ }
+ }
+ return $html.'</tbody></table>';
+}
