@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.1.4
+ * Version: 0.1.5
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -155,3 +155,48 @@ add_filter('the_content',function($content){
    echo '<p>Gemeldete Plugin-Updates (WordPress-Cache): '.esc_html($count===null?'Keine Daten':(string)$count).'</p></div>';
   });
  });
+
+ // TLS expiry collector: fixed allowlist, verified peer, bounded daily network work.
+ add_action('odpc_oc_poll',function(){
+  if(get_transient('odpc_oc_tls_poll'))return;
+  set_transient('odpc_oc_tls_poll',1,DAY_IN_SECONDS);
+  $out=[];
+  foreach(odpc_oc_targets() as $host){
+   $row=['observed'=>time(),'status'=>'unavailable'];
+   if(function_exists('stream_socket_client')&&function_exists('openssl_x509_parse')){
+    $ctx=stream_context_create(['ssl'=>['capture_peer_cert'=>true,'verify_peer'=>true,'verify_peer_name'=>true,'peer_name'=>$host,'SNI_enabled'=>true]]);
+    $errno=0;$errstr='';
+    $socket=@stream_socket_client('tls://'.$host.':443',$errno,$errstr,4,STREAM_CLIENT_CONNECT,$ctx);
+    if(is_resource($socket)){
+     $params=stream_context_get_params($socket);
+     fclose($socket);
+     $cert=$params['options']['ssl']['peer_certificate']??null;
+     $parsed=$cert?openssl_x509_parse($cert):false;
+     if(is_array($parsed)&&isset($parsed['validTo_time_t'])){
+      $row['expires']=(int)$parsed['validTo_time_t'];
+      $row['status']=$row['expires']<=time()?'expired':($row['expires']-time()<14*DAY_IN_SECONDS?'warning':'ok');
+     }
+    }
+   }
+   $out[$host]=$row;
+  }
+  update_option('odpc_oc_tls_snapshot',$out,false);
+ },30);
+ add_filter('the_content',function($content){
+  if(!is_page(3866)||!in_the_loop()||!is_main_query()||strpos($content,'class="odpc-oc"')===false)return $content;
+  $rows=get_option('odpc_oc_tls_snapshot',[]);
+  $html='<details><summary>SSL / TLS Zertifikate</summary>';
+  foreach(odpc_oc_targets() as $host){
+   $r=is_array($rows)?($rows[$host]??[]):[];
+   $now=time();$seen=(int)($r['observed']??0);
+   $label='Keine aktuellen verifizierten Messdaten';
+   if($seen>0&&$seen<=$now&&$now-$seen<2*DAY_IN_SECONDS){
+    if(isset($r['expires'])){$days=(int)floor(((int)$r['expires']-$now)/DAY_IN_SECONDS);$label=$days<0?'Abgelaufen':($days<14?'Warnung: ':'Gültig: ').$days.' Tage Restlaufzeit';}
+    else $label='TLS-Prüfung nicht erfolgreich';
+   }
+   $html.='<p>'.esc_html($host.' · '.$label).'</p>';
+  }
+  $html.='</details>';
+  $anchor='<small>powered by odpc.de</small>';
+  return strpos($content,$anchor)!==false?str_replace($anchor,$html.$anchor,$content):$content;
+ },10002);
