@@ -369,6 +369,7 @@ add_action('admin_menu',function(){
  echo odpc_oc_readiness_view($now);
  echo odpc_oc_host_resources_view($now);
  echo odpc_oc_costs_view();
+ echo odpc_oc_hardware_view(time());
  echo '</div>';
  });
 });
@@ -711,3 +712,24 @@ add_action('rest_api_init',function(){
  }finally{$wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));}
  }]);
 });
+
+
+function odpc_oc_hardware_view($now){
+ if(!current_user_can('manage_options'))return '';
+ $html='<h2>Hardware – privat</h2>';
+ $keys=defined('ODPC_OC_HARDWARE_KEYS')?constant('ODPC_OC_HARDWARE_KEYS'):[];
+ if(!is_array($keys))$keys=[];
+ $count=0;
+ foreach(array_keys($keys) as $id){
+  if(!is_string($id)||!odpc_oc_hardware_key($id))continue;
+  $count++;
+  $r=get_option('odpc_oc_hardware_'.$id,[]);
+  $html.='<h3>'.esc_html($id).'</h3>';
+  $t=$r['observed']??0;
+  if(!is_int($t)||$t>$now||$t<=0||$now-$t>900){$html.='<p>Keine aktuelle Messung; Gerätestatus unbekannt.</p>';continue;}
+  $html.='<p>'.esc_html('CPU: '.round($r['cpuPercent'],1).'% | RAM verfügbar: '.size_format($r['memoryAvailableBytes']).' / '.size_format($r['memoryTotalBytes'])).'</p>';
+  if(isset($r['diskTotalBytes'],$r['diskFreeBytes']))$html.='<p>'.esc_html('Datenträger frei: '.size_format($r['diskFreeBytes']).' / '.size_format($r['diskTotalBytes'])).'</p>';
+  $html.='<p>'.esc_html('Messung: '.wp_date('d.m.Y H:i:s',$t)).'</p>';
+ }
+ return $html.($count?'':'<p>Keine autorisierten Geräte konfiguriert.</p>');
+}
