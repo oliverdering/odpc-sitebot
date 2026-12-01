@@ -25,3 +25,9 @@ The gateway resolves a runtime environment variable first and an administrator-d
 Before provisioning, verify the hosting document-root mappings for all domains sharing the account. A successful PHP read of a temporary nonsecret file outside the primary document root is not sufficient proof of isolation. Ambiguous HTTP responses or unverified mappings block file-based secret provisioning. Do not create a secret file in that location until isolation is established.
 
 Use existing authorized secret storage only. GitHub repository secrets are appropriate for authorized CI collectors, not a substitute for server-side configuration. Provision each collector separately, and do not give a read-only monitoring identity write access. WPVibe requires its own independent ODPC_OC_KEY_WPVIBE if its gateway route is used. No billing activation or new paid service is required by this design.
+
+## Preferred alternative to a shared hosting secret file
+
+First evaluate native PHP runtime environment injection through the existing hosting administration. Verify only effective key readiness through the authenticated diagnostics. Do not expose phpinfo or environment dumps. If native injection is unavailable, an administrator must establish an isolated server-side configuration location before using PHP constants.
+
+Acceptance sequence: provision one independent agent key in the approved runtime and its authorized collector; verify effective readiness for that agent only; verify denial for absent and incorrect credentials; publish a genuine authorized observation; verify private acceptance; then provision remaining agents individually. Roll back by revoking the individual key. Do not enable a shared master key or broaden the monitoring account's permissions.
