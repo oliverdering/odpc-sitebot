@@ -79,8 +79,9 @@ add_filter('the_content',function($content){
  $out='<section class="odpc-oc"><style>.odpc-oc{background:#101923;color:#fff;padding:20px;border-radius:14px}.odpc-oc h2,.odpc-oc h3,.odpc-oc a{color:#fff}.odpc-oc details{background:#1d2937;padding:12px;margin:10px 0;border-radius:8px}.odpc-oc summary{cursor:pointer;font-weight:bold}.odpc-oc p{margin:8px 0}.odpc-oc .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}.odpc-oc{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;overflow:hidden;background:linear-gradient(145deg,#101d30,#0c1421);border:1px solid #263d58;box-shadow:0 12px 32px #0003}.odpc-oc *{box-sizing:border-box}.odpc-oc h2{font-size:clamp(1.45rem,4vw,2.1rem);letter-spacing:.025em;margin:0 0 6px}.odpc-oc>p{color:#c6d6e8}.odpc-oc details{border:1px solid #30445e;background:#17283c;border-radius:12px;padding:0;overflow:hidden;margin:12px 0}.odpc-oc summary{padding:16px 18px;min-height:52px;list-style-position:inside;outline-offset:-3px}.odpc-oc details[open]>summary{border-bottom:1px solid #30445e;background:#20354e}.odpc-oc details>p,.odpc-oc details>div,.odpc-oc details>small{margin:12px 16px}.odpc-oc details>p{line-height:1.55}.odpc-oc details>div{min-width:0}.odpc-oc details a{overflow-wrap:anywhere}.odpc-oc summary:focus-visible{outline:2px solid #7dbdff}.odpc-oc .oc-hero{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.odpc-oc .oc-demo{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid #4d8cbd;color:#c2e8ff;padding:6px 10px;border-radius:999px}.odpc-oc .oc-intro{font-size:.92rem;color:#c6d6e8;margin:0 0 16px}.odpc-oc .oc-section-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:#9eb8d4;margin:16px 0 6px}.odpc-oc .oc-status-strip{max-width:100%;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;border:1px solid #30445e;border-radius:10px;background:#0d1a2b}.odpc-oc .oc-status-strip span{display:inline-block;padding:8px 0}@media(max-width:600px){.odpc-oc{padding:14px;border-radius:12px}.odpc-oc summary{padding:14px}.odpc-oc details>p,.odpc-oc details>div,.odpc-oc details>small{margin:10px 12px}.odpc-oc details>div[style*="grid"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.odpc-oc details>div[style*="grid"]>div{min-width:0}.odpc-oc details>div[style*="grid"] strong{font-size:clamp(.8rem,3vw,1.1rem)!important}}.odpc-oc .oc-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:12px 16px}.odpc-oc .oc-service-card{min-width:0;background:#101e30;border:1px solid #334b66;border-radius:12px;padding:13px;overflow-wrap:anywhere}.odpc-oc .oc-card-heading{display:flex;align-items:center;gap:10px;margin-bottom:10px}.odpc-oc .oc-brand-icon{width:32px;height:32px;flex:0 0 32px;object-fit:contain;border-radius:7px;background:#fff;padding:3px}.odpc-oc .oc-brand-fallback{display:grid;place-items:center;background:#284662;color:#fff;font-weight:700;font-size:13px}.odpc-oc .oc-card-heading strong{font-size:.92rem;line-height:1.2}.odpc-oc .oc-card-value{font-size:1.35rem;font-weight:750;line-height:1.2}.odpc-oc .oc-card-caption{display:block;color:#b5cbe1;font-size:.78rem;margin-top:6px;line-height:1.4}.odpc-oc .oc-card-status{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#9ca3af}.odpc-oc .oc-service-card small{color:#b5cbe1}@media(max-width:600px){.odpc-oc .oc-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 12px}.odpc-oc .oc-service-card{padding:10px}.odpc-oc .oc-card-heading{gap:7px}.odpc-oc .oc-brand-icon{width:28px;height:28px;flex-basis:28px}.odpc-oc .oc-card-value{font-size:1.12rem}}</style><div class="oc-hero"><h2>one.control</h2><span class="oc-demo">ODPC Live-Demo</span></div><p class="oc-intro">Business Command Center · Deine digitale Welt. Unter Kontrolle.</p><p><a href="https://allestörungen.de/" rel="noopener noreferrer">Allestörungen.de</a> · Störungsticker</p>'; $signals=get_option('odpc_oc_signals',[]); $rank=['critical'=>0,'major'=>1,'minor'=>2,'maintenance'=>3,'unknown'=>4,'none'=>5]; usort($signals,function($a,$b)use($rank){return ($rank[$a['indicator']]??4)<=>($rank[$b['indicator']]??4);}); $out.='<div class="oc-status-strip" style="padding:8px" tabindex="0">'; foreach($signals as $s){$fresh=time()-$s['observed']<900;$out.='<span style="margin-right:20px">'.esc_html($s['name'].' · '.($fresh?$s['description']:'Veraltet')).'</span>';} $out.='</div><details open><summary>KI-Agenten & Kontingente</summary><div class="oc-card-grid">';
  foreach(['Oxana / Codex','Oxana / Work','Claude','Claire','Lee','Monkey'] as $name){
   [$value,$label,$color]=$name==='Claude'?odpc_oc_claude_display():['— %','Nicht verbunden','#536171'];
-  $brand=$name==='Claude'?'Claude':(strpos($name,'Oxana')===0?'OpenAI':'');
-  $logo=$brand==='Claude'?'https://cdn.simpleicons.org/claude':($brand==='OpenAI'?'https://cdn.simpleicons.org/openai':'');
+  $brand=$name==='Claude'?'Claude':(strpos($name,'Oxana')===0?'OpenAI':($name==='Claire'?'Google Gemini':($name==='Lee'?'DeepSeek':($name==='Monkey'?'Microsoft':''))));
+  $logos=['Claude'=>'https://cdn.simpleicons.org/claude','OpenAI'=>'https://cdn.simpleicons.org/openai','Google Gemini'=>'https://cdn.simpleicons.org/googlegemini','DeepSeek'=>'https://cdn.simpleicons.org/deepseek','Microsoft'=>'https://cdn.simpleicons.org/microsoft'];
+  $logo=$logos[$brand]??'';
   $icon=$logo?'<img class="oc-brand-icon" src="'.esc_url($logo).'" alt="'.esc_attr($brand).'-Logo" loading="lazy" decoding="async">':'<span class="oc-brand-icon oc-brand-fallback" aria-hidden="true">'.esc_html(strtoupper(substr($name,0,2))).'</span>';
   $out.='<div class="oc-service-card"><div class="oc-card-heading">'.$icon.'<strong>'.esc_html($name).'</strong></div><div class="oc-card-value">'.esc_html($value).'</div><span class="oc-card-caption"><span class="oc-card-status" style="background:'.esc_attr($color).'"></span>'.esc_html($label).'</span></div>';
  }
@@ -1116,4 +1117,41 @@ add_filter('the_content',function($content){
     } finally { $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock)); }
    }
   ]);
+ });
+
+ // ChatGPT task monitoring is private: no scheduled task names or results in the public demo.
+ // Records require an authenticated WordPress administrator and an explicit, real observation.
+ add_action('rest_api_init',function(){
+  register_rest_route('one-control/v1','/admin-chatgpt-tasks',[
+   'methods'=>'POST',
+   'permission_callback'=>function(){return is_ssl()&&current_user_can('manage_options');},
+   'callback'=>function($request){
+    $p=$request->get_json_params();
+    if(!is_array($p)||($p['schemaVersion']??null)!==1||($p['source']??'')!=='ChatGPT Automations'||!is_array($p['tasks']??null)||count($p['tasks'])>100)
+     return new \WP_Error('invalid_tasks','Verified ChatGPT automation snapshot required',['status'=>400]);
+    $observed=$p['observedAt']??null;$ts=is_string($observed)?strtotime($observed):false;
+    if(!$ts||$ts>time()+60||time()-$ts>900)return new \WP_Error('stale_tasks','Current observation required',['status'=>400]);
+    $items=[];$states=['scheduled','completed','failed','running','disabled','unknown'];
+    foreach($p['tasks'] as $t){
+     if(!is_array($t)||!is_string($t['id']??null)||!preg_match('/^[a-zA-Z0-9_-]{8,100}$/',$t['id'])||!is_string($t['title']??null)||mb_strlen($t['title'])>160||!in_array($t['status']??null,$states,true))return new \WP_Error('invalid_task','Invalid task record',['status'=>400]);
+     $items[]=['id'=>$t['id'],'title'=>sanitize_text_field($t['title']),'status'=>$t['status'],'lastRun'=>is_string($t['lastRun']??null)?sanitize_text_field($t['lastRun']):null,'nextRun'=>is_string($t['nextRun']??null)?sanitize_text_field($t['nextRun']):null];
+    }
+    update_option('odpc_oc_private_chatgpt_tasks',['observed'=>$ts,'tasks'=>$items],false);
+    return rest_ensure_response(['accepted'=>true,'publicationApproved'=>false,'count'=>count($items)]);
+   }
+  ]);
+ });
+ add_action('admin_menu',function(){
+  add_management_page('one.control ChatGPT-Aufgaben','one.control ChatGPT-Aufgaben','manage_options','odpc-oc-chatgpt-tasks',function(){
+   if(!current_user_can('manage_options'))return;
+   $snapshot=get_option('odpc_oc_private_chatgpt_tasks',[]);
+   echo '<div class="wrap"><h1>one.control – ChatGPT-Automatisierungen</h1><p>Nur für angemeldete Administratoren. Keine Veröffentlichung auf der öffentlichen Produktdemo.</p>';
+   $ts=(int)($snapshot['observed']??0);
+   if(!$ts||$ts>time()||time()-$ts>3600){echo '<p>Keine aktuellen verifizierten ChatGPT-Aufgabendaten vorhanden.</p></div>';return;}
+   echo '<p>Beobachtet: '.esc_html(wp_date('d.m.Y H:i',$ts)).'</p><table class="widefat striped"><thead><tr><th>Aufgabe</th><th>Status</th><th>Letzter Lauf</th><th>Nächster Lauf</th></tr></thead><tbody>';
+   foreach((array)($snapshot['tasks']??[]) as $t){
+    echo '<tr><td>'.esc_html($t['title']??'').'</td><td>'.esc_html($t['status']??'unknown').'</td><td>'.esc_html($t['lastRun']??'—').'</td><td>'.esc_html($t['nextRun']??'—').'</td></tr>';
+   }
+   echo '</tbody></table></div>';
+  });
  });
