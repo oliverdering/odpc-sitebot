@@ -5,8 +5,10 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/one-control-deepseek-balance.yml'
+      - 'one-control/collectors/deepseek_balance.py'
+      - 'one-control/collectors/test_deepseek_balance.py'
   schedule:
-    - cron: '23 * * * *'
+    - cron: '23 8 * * *'
 permissions:
   contents: read
 concurrency:
