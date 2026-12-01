@@ -57,7 +57,7 @@ jobs:
           if isinstance(flags, dict):
               print(json.dumps({"agentKeyReadiness": {k: v for k,v in flags.items() if k in ("OXANA_CODEX","OXANA_WORK","CLAUDE","CLAIRE","LEE","MONKEY") and isinstance(v,bool)}}))
           else:
-              print("Agent key readiness not yet deployed")
+              raise SystemExit("Agent key readiness not yet deployed")
           from datetime import datetime, timezone
           now = datetime.now(timezone.utc).timestamp()
           for name, row in data["snapshots"].items():
