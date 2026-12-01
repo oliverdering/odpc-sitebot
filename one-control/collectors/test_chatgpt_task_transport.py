@@ -1,11 +1,14 @@
 import unittest
 from datetime import datetime, timezone
 from unittest.mock import patch
-from chatgpt_task_transport import validate
+from chatgpt_task_transport import validate, load_drive_snapshot
 
 class TestSnapshot(unittest.TestCase):
     def payload(self):
         return {"schemaVersion":1,"source":"ChatGPT Automations","observedAt":datetime.now(timezone.utc).isoformat(),"tasks":[{"id":"Automation_12345678","title":"Test","status":"scheduled","lastRun":None,"nextRun":None}]}
+    def test_reject_invalid_drive_id_without_auth(self):
+        with self.assertRaises(ValueError):
+            load_drive_snapshot("../invalid", "{}")
     def test_valid(self):
         self.assertEqual(len(validate(self.payload())["tasks"]),1)
     def test_reject_wrong_source(self):
