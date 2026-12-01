@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.3.3
+ * Version: 0.3.4
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -736,3 +736,35 @@ function odpc_oc_hardware_view($now){
 }
 
 function odpc_oc_quota_label($agent,$provider){return $agent==='oxana-codex'?'Oxana – Work / Codex (gemeinsamer Pool)':$agent.' / '.$provider;}
+
+function odpc_oc_repo_normalize($repo,$issues,$pulls,$now){
+ if(!is_array($repo)||($repo['full_name']??'')!=='oliverdering/odpc-sitebot')return null;
+ foreach([$issues,$pulls] as $v)if(!is_int($v)||$v<0)return null;
+ $t=strtotime($repo['pushed_at']??'');
+ if(!$t||$t>$now)return null;
+ return ['issues'=>$issues,'pulls'=>$pulls,'pushed'=>$t,'observed'=>$now];
+}
+add_action('odpc_oc_poll',function(){
+ if(get_transient('odpc_oc_repo_poll'))return;
+ set_transient('odpc_oc_repo_poll',1,1800);
+ $base='https://api.github.com/';
+ $get=function($path)use($base){
+  $r=wp_safe_remote_get($base.$path,['timeout'=>8,'redirection'=>0,'headers'=>['Accept'=>'application/vnd.github+json','User-Agent'=>'ODPC-one-control'],'limit_response_size'=>65536]);
+  return !is_wp_error($r)&&wp_remote_retrieve_response_code($r)===200?json_decode(wp_remote_retrieve_body($r),true):null;
+ };
+ $repo=$get('repos/oliverdering/odpc-sitebot');
+ if(!is_array($repo))return;
+ $q='repo%3Aoliverdering%2Fodpc-sitebot+is%3Aopen+is%3A';
+ $issues=$get('search/issues?q='.$q.'issue&per_page=1');
+ $pulls=$get('search/issues?q='.$q.'pr&per_page=1');
+ if(($issues['incomplete_results']??true)!==false||($pulls['incomplete_results']??true)!==false)return;
+ $row=odpc_oc_repo_normalize($repo,$issues['total_count']??null,$pulls['total_count']??null,time());
+ if($row!==null)update_option('odpc_oc_repo_summary',$row,false);
+},26);
+add_filter('the_content',function($content){
+ if(!is_page(3866)||!in_the_loop()||!is_main_query()||strpos($content,'class="odpc-oc"')===false)return $content;
+ $r=get_option('odpc_oc_repo_summary',[]);$t=(int)($r['observed']??0);
+ $label='Repository-Kennzahlen: keine aktuellen Daten';
+ if($t>0&&$t<=time()&&time()-$t<=3600)$label=sprintf('Offene Issues: %d · Offene Pull Requests: %d · Letzter Push: %s · Stand: %s',$r['issues'],$r['pulls'],wp_date('d.m.Y H:i',$r['pushed']),wp_date('H:i',$t));
+ return str_replace('<summary>GitHub &amp; Automatisierung</summary>','<summary>GitHub &amp; Automatisierung</summary><p>'.esc_html($label).'</p>',$content);
+},10006);
