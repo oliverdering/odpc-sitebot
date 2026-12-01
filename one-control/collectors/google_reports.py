@@ -68,6 +68,22 @@ def collect():
         ("activeUsers","sessions","screenPageViews")], "limit":1}))
     return {"start":str(start), "end":str(end), "sc":sc, "ga4":ga}
 
+def publish(report):
+    import requests
+    key = os.environ["ODPC_OC_GOOGLE_IMPORT_KEY"]
+    if len(key) < 32:
+        raise ValueError("Invalid import key")
+    response = requests.post("https://odpc.de/wp-json/one-control/v1/google-import",
+        json=report, headers={"X-ODPC-Key":key}, timeout=30, allow_redirects=False)
+    if response.status_code != 200:
+        raise RuntimeError("Import HTTP " + str(response.status_code))
+    result = response.json()
+    if result.get("accepted") is not True or result.get("publicationApproved") is not False:
+        raise RuntimeError("Import not confirmed")
+
 if __name__ == "__main__":
-    collect()
-    print("PASS validated Google aggregate reports; no values logged")
+    try:
+        publish(collect())
+    except Exception as exc:
+        raise SystemExit("Google import failed: " + type(exc).__name__) from None
+    print("PASS validated Google aggregate reports privately accepted")
