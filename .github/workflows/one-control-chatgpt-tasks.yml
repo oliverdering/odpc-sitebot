@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  id-token: write
 jobs:
   import:
     runs-on: ubuntu-latest
@@ -15,18 +16,22 @@ jobs:
         run: python3 -m unittest discover -s one-control/collectors -p 'test_chatgpt_task_transport.py'
       - name: Install Drive authentication
         run: python3 -m pip install 'google-auth[requests]>=2.35,<3'
+      - name: Authenticate to Google Cloud using OIDC
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.ODPC_GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.ODPC_GCP_SERVICE_ACCOUNT }}
+          create_credentials_file: true
       - name: Validate configured secrets
         env:
           FILE_ID: ${{ secrets.ODPC_CHATGPT_DRIVE_FILE_ID }}
-          DRIVE_CREDENTIALS: ${{ secrets.ODPC_CHATGPT_DRIVE_CREDENTIALS }}
           USER: ${{ secrets.ODPC_CHATGPT_WP_USER }}
           PASSWORD: ${{ secrets.ODPC_CHATGPT_WP_APP_PASSWORD }}
         run: |
-          test -n "$FILE_ID" && test -n "$DRIVE_CREDENTIALS" && test -n "$USER" && test -n "$PASSWORD" || { echo 'Missing private transport configuration'; exit 1; }
+          test -n "$FILE_ID" && test -n "$USER" && test -n "$PASSWORD" || { echo 'Missing private transport configuration'; exit 1; }
       - name: Import verified private snapshot
         env:
           ODPC_CHATGPT_DRIVE_FILE_ID: ${{ secrets.ODPC_CHATGPT_DRIVE_FILE_ID }}
-          ODPC_CHATGPT_DRIVE_CREDENTIALS: ${{ secrets.ODPC_CHATGPT_DRIVE_CREDENTIALS }}
           ODPC_CHATGPT_WP_USER: ${{ secrets.ODPC_CHATGPT_WP_USER }}
           ODPC_CHATGPT_WP_APP_PASSWORD: ${{ secrets.ODPC_CHATGPT_WP_APP_PASSWORD }}
         run: python3 one-control/collectors/chatgpt_task_transport.py
