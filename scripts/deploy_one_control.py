@@ -2,6 +2,9 @@
 import os
 import stat
 import time
+import re
+import urllib.request
+import urllib.error
 from pathlib import Path
 from deploy_odpc_grinch_home import HOST, USER, PIN, ROOT, paramiko, hashlib, base64, hmac, page
 
@@ -44,6 +47,27 @@ def deploy(sftp):
                 html = page("one-control")
                 if b'class="odpc-oc"' not in html:
                     raise RuntimeError("Dashboard marker missing")
+                with sftp.open(TARGET, "rb") as f:
+                    installed = f.read()
+                if installed != data:
+                    raise RuntimeError("Installed file differs from source")
+                version = re.search(rb"Version: ([0-9.]+)", installed)
+                if not version:
+                    raise RuntimeError("Missing version header")
+                url = "https://odpc.de/wp-json/one-control/v1/admin-diagnostics"
+                try:
+                    with urllib.request.urlopen(url, timeout=20) as response:
+                        raise RuntimeError("Anonymous diagnostics unexpectedly accessible")
+                except urllib.error.HTTPError as error:
+                    if error.code not in (401, 403):
+                        raise RuntimeError("Diagnostics authorization check failed") from error
+                    import json
+                    payload = json.loads(error.read(65536))
+                    if payload.get("code") != "rest_forbidden":
+                        raise RuntimeError("Unexpected authorization response")
+                print("PASS installed version " + version.group(1).decode())
+                print("PASS installed SHA256 " + hashlib.sha256(installed).hexdigest())
+                print("PASS anonymous diagnostics denied")
                 print("PASS public dashboard and homepage")
                 return
             except (OSError, RuntimeError):
