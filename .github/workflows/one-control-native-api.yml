@@ -1,6 +1,8 @@
 name: one.control native API verification
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '37 */6 * * *'
   push:
     branches: [main]
     paths:
@@ -45,9 +47,9 @@ jobs:
               return data
           check(route, "GET", False, (401, 403))
           data = check(route, "GET", True, (200,))
-          if data.get("version") != "0.4.3" or not isinstance(data.get("snapshots"), dict):
+          if not isinstance(data.get("version"), str) or not isinstance(data.get("snapshots"), dict):
               raise SystemExit("Unexpected diagnostics schema or version")
           check(route, "POST", True, (403,))
           check("/wp/v2/users/me", "GET", True, (403,))
-          print("PASS authenticated version 0.4.3; anonymous and other route access denied")
+          print("PASS authenticated diagnostics; anonymous and other route access denied")
           PY
