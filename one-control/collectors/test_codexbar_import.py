@@ -18,3 +18,13 @@ class CodexBarTests(unittest.TestCase):
         payload["usage"]["primary"]["usedPercent"]=28
         with self.assertRaises(ValueError):
             convert(payload,"Plus",datetime(2026,1,1,1,tzinfo=timezone.utc))
+
+    def test_claude(self):
+        now=datetime(2026,1,1,0,1,tzinfo=timezone.utc)
+        payload={"provider":"claude","usage":{"updatedAt":"2026-01-01T00:00:00Z",
+            "primary":{"usedPercent":12,"windowMinutes":300,"resetsAt":"2026-01-01T05:00:00Z"}}}
+        row=convert(payload,"Pro",now)[0]
+        self.assertEqual((row["agent"],row["provider"],row["remainingPercent"]),("claude","Anthropic",88))
+        payload["provider"]="gemini"
+        with self.assertRaises(ValueError):
+            convert(payload,"Pro",now)
