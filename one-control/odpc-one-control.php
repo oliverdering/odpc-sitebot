@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.2.4
+ * Version: 0.2.5
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -215,40 +215,7 @@ add_filter('the_content',function($content){
     $provided=$req->get_header('x-odpc-key');
     return is_ssl()&&is_string($key)&&strlen($key)>=32&&is_string($provided)&&hash_equals($key,$provided);
    },
-   'callback'=>function($req){
-    $agent=$req['agent'];$agents=odpc_oc_gateway_agents();$p=$req->get_json_params();$now=time();
-    $bad=function(){return new \WP_Error('invalid_metric','Invalid observation',['status'=>400]);};
-    if($agent==='wpvibe')return odpc_oc_store_wpvibe($p,strlen($req->get_body()),$now);
-    if($agent==='lee'&&is_array($p)&&($p['metricType']??null)==='balance')return odpc_oc_store_balance($p,strlen($req->get_body()),$now);
-    if(strlen($req->get_body())>4096||!is_array($p)||($p['schemaVersion']??null)!==1||($p['agent']??null)!==$agent||($p['provider']??null)!==$agents[$agent]||($p['metricType']??null)!=='quota'||($p['unit']??null)!=='percent'||($p['status']??null)!=='ok')return $bad();
-    foreach(['product','plan','window','source'] as $k){if(!isset($p[$k])||!is_string($p[$k])||!preg_match('/^[a-zA-Z0-9 ._\/-]{1,80}$/D',$p[$k]))return $bad();}
-    $v=$p['remainingPercent']??null;
-    if((!is_int($v)&&!is_float($v))||!is_finite((float)$v)||$v<0||$v>100)return $bad();
-    $stamp=$p['observedAt']??null;$reset=$p['resetAt']??null;
-    $parse=function($s){return is_string($s)&&preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/D',$s)?strtotime($s):false;};
-    $t=$parse($stamp);$end=$parse($reset);
-    if(!$t||$t>$now||$now-$t>900||!$end||$end<=$now)return $bad();
-    if(!in_array($p['window'],['5h','7d','monthly'],true))return $bad();
-    $option='odpc_oc_metric_'.str_replace('-','_',$agent).'_'.$p['window'];
-    global $wpdb;
-    $lock='odpc_oc_'.substr(hash('sha256',$wpdb->options.':'.$agent),0,40);
-    if((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 2)',$lock))!=='1')
-     return new \WP_Error('busy','Retry later',['status'=>503]);
-    try {
-    wp_cache_delete($option,'options');
-    wp_cache_delete('notoptions','options');
-    $old=get_option($option,[]);
-    if((int)($old['observedAt']??0)>=$t)return new \WP_Error('replay','Duplicate or older observation',['status'=>409]);
-    if($now-(int)($old['receivedAt']??0)<30)return new \WP_Error('rate_limit','Retry later',['status'=>429]);
-    // Private storage only until an administrator explicitly enables publication.
-    $row=['schemaVersion'=>1,'agent'=>$agent,'provider'=>$agents[$agent],'metricType'=>'quota','unit'=>'percent','remainingPercent'=>(float)$v,'usedPercent'=>100-(float)$v,'observedAt'=>$t,'receivedAt'=>$now,'resetAt'=>$end,'status'=>'ok','publicationApproved'=>false];
-    foreach(['product','plan','window','source'] as $k)$row[$k]=$p[$k];
-    if(!update_option($option,$row,false))return new \WP_Error('storage_failed','Observation not stored',['status'=>503]);
-    return rest_ensure_response(['accepted'=>true,'publicationApproved'=>false]);
-    } finally {
-     $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));
-    }
-   }
+   'callback'=>__NAMESPACE__.'\\odpc_oc_store_agent_observation'
   ]);
  });
 
@@ -424,3 +391,45 @@ function odpc_oc_wpvibe_chart($history,$now){
  if(!$count)return '<h2>Kontingenthistorie</h2><p>Noch keine historischen Messwerte.</p>';
  return '<h2>Kontingenthistorie – 7 Tage</h2><p>'.esc_html((string)$count).' tatsächliche Messpunkte</p><svg role="img" aria-label="Verbleibendes Kontingent in Prozent, letzte sieben Tage" viewBox="0 0 640 150" style="width:100%;max-width:800px;height:auto"><path d="M40 20H600 M40 70H600 M40 120H600" stroke="#aaa" fill="none"/><g fill="currentColor" font-size="10"><text x="0" y="24">100%</text><text x="0" y="74">50%</text><text x="0" y="124">0%</text><text x="40" y="140">-7 Tage</text><text x="575" y="140">Jetzt</text></g>'.implode('',$dots).'</svg>';
 }
+
+function odpc_oc_store_agent_observation($req){
+    $agent=$req['agent'];$agents=odpc_oc_gateway_agents();if(!isset($agents[$agent]))return new \WP_Error('invalid_metric','Unknown agent',['status'=>400]);$p=$req->get_json_params();$now=time();
+    $bad=function(){return new \WP_Error('invalid_metric','Invalid observation',['status'=>400]);};
+    if($agent==='wpvibe')return odpc_oc_store_wpvibe($p,strlen($req->get_body()),$now);
+    if($agent==='lee'&&is_array($p)&&($p['metricType']??null)==='balance')return odpc_oc_store_balance($p,strlen($req->get_body()),$now);
+    if(strlen($req->get_body())>4096||!is_array($p)||($p['schemaVersion']??null)!==1||($p['agent']??null)!==$agent||($p['provider']??null)!==$agents[$agent]||($p['metricType']??null)!=='quota'||($p['unit']??null)!=='percent'||($p['status']??null)!=='ok')return $bad();
+    foreach(['product','plan','window','source'] as $k){if(!isset($p[$k])||!is_string($p[$k])||!preg_match('/^[a-zA-Z0-9 ._\/-]{1,80}$/D',$p[$k]))return $bad();}
+    $v=$p['remainingPercent']??null;
+    if((!is_int($v)&&!is_float($v))||!is_finite((float)$v)||$v<0||$v>100)return $bad();
+    $stamp=$p['observedAt']??null;$reset=$p['resetAt']??null;
+    $parse=function($s){return is_string($s)&&preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/D',$s)?strtotime($s):false;};
+    $t=$parse($stamp);$end=$parse($reset);
+    if(!$t||$t>$now||$now-$t>900||!$end||$end<=$now)return $bad();
+    if(!in_array($p['window'],['5h','7d','monthly'],true))return $bad();
+    $option='odpc_oc_metric_'.str_replace('-','_',$agent).'_'.$p['window'];
+    global $wpdb;
+    $lock='odpc_oc_'.substr(hash('sha256',$wpdb->options.':'.$agent),0,40);
+    if((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 2)',$lock))!=='1')
+     return new \WP_Error('busy','Retry later',['status'=>503]);
+    try {
+    wp_cache_delete($option,'options');
+    wp_cache_delete('notoptions','options');
+    $old=get_option($option,[]);
+    if((int)($old['observedAt']??0)>=$t)return new \WP_Error('replay','Duplicate or older observation',['status'=>409]);
+    if($now-(int)($old['receivedAt']??0)<30)return new \WP_Error('rate_limit','Retry later',['status'=>429]);
+    // Private storage only until an administrator explicitly enables publication.
+    $row=['schemaVersion'=>1,'agent'=>$agent,'provider'=>$agents[$agent],'metricType'=>'quota','unit'=>'percent','remainingPercent'=>(float)$v,'usedPercent'=>100-(float)$v,'observedAt'=>$t,'receivedAt'=>$now,'resetAt'=>$end,'status'=>'ok','publicationApproved'=>false];
+    foreach(['product','plan','window','source'] as $k)$row[$k]=$p[$k];
+    if(!update_option($option,$row,false))return new \WP_Error('storage_failed','Observation not stored',['status'=>503]);
+    return rest_ensure_response(['accepted'=>true,'publicationApproved'=>false]);
+    } finally {
+     $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));
+    }
+}
+add_action('rest_api_init',function(){
+ register_rest_route('one-control/v1','/admin-agent-import/(?P<agent>[a-z-]+)',[
+ 'methods'=>'POST',
+ 'permission_callback'=>function($req){return is_ssl()&&current_user_can('manage_options')&&isset(odpc_oc_gateway_agents()[$req['agent']]);},
+ 'callback'=>__NAMESPACE__.'\\odpc_oc_store_agent_observation'
+ ]);
+});
