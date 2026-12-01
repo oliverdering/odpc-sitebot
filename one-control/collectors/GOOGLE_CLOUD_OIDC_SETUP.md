@@ -66,3 +66,28 @@ principalSet://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workl
 The provider's immutable ID and branch condition must remain enforced; do not broaden to all GitHub repositories. Replace `PROJECT_NUMBER` only with the actual Google Cloud numeric project number after checking the project. This is a configuration plan, not evidence that any GCP resources or permissions have been created.
 
 **First executable human-admin action:** Open https://console.cloud.google.com/cloud-resource-manager and select an existing authorized project (or explicitly create a dedicated one); record its project ID and number. Do not create duplicates without checking. Then implement the pool/provider/service account and restricted file-level Drive ACL.
+
+
+## Verified GitHub identity (GitHub repository API, 2026-12-01)
+- Repository: `oliverdering/odpc-sitebot`
+- **Immutable repository ID: `1172668552`**
+- **Immutable owner ID: `212237757`**
+- Branch allowed: `refs/heads/main`
+- Google Cloud project existence **not verified**: no Google Cloud Resource Manager/IAM connector is available; do not assume a project ID or number.
+
+### Hardened provider attributes (replace earlier name-only example)
+```text
+google.subject=assertion.sub,attribute.repository_id=assertion.repository_id,attribute.repository_owner_id=assertion.repository_owner_id
+```
+Provider attribute condition:
+```cel
+assertion.repository_id == '1172668552' && assertion.repository_owner_id == '212237757' && assertion.ref == 'refs/heads/main'
+```
+Grant `roles/iam.workloadIdentityUser` on the **specific service account**, using:
+```text
+principalSet://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/odpc-github/attribute.repository_id/1172668552
+```
+The provider condition must also enforce owner ID and main branch; the principalSet alone does not. Replace `PROJECT_NUMBER` only with a verified Google Cloud project number.
+
+### Next required human-authorized step
+Open Google Cloud project selector, determine whether an existing suitable project is present and obtain its **project ID and numeric project number**. Do not create a duplicate project until existing projects are checked. Then configure WIF pool/provider and service account as described above; verify in Google Cloud IAM before setting GitHub Actions variables. No public Drive sharing.
