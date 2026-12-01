@@ -53,6 +53,11 @@ jobs:
           check("/wp/v2/users/me", "GET", True, (403,))
           print("PASS authenticated diagnostics; anonymous and other route access denied")
           print(json.dumps({"version": data["version"], "cronScheduled": data.get("cronScheduled"), "snapshotPresence": {k: bool(v) for k,v in data["snapshots"].items()}}))
+          flags = data.get("agentKeyReadiness")
+          if isinstance(flags, dict):
+              print(json.dumps({"agentKeyReadiness": {k: v for k,v in flags.items() if k in ("OXANA_CODEX","OXANA_WORK","CLAUDE","CLAIRE","LEE","MONKEY") and isinstance(v,bool)}}))
+          else:
+              print("Agent key readiness not yet deployed")
           from datetime import datetime, timezone
           now = datetime.now(timezone.utc).timestamp()
           for name, row in data["snapshots"].items():
