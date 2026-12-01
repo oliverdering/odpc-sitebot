@@ -3,8 +3,13 @@ import math
 from external_import import normalize
 
 def convert(payload, plan, now=None):
-    if not isinstance(payload, dict) or payload.get("provider") != "codex":
-        raise ValueError("Expected Codex usage")
+    if not isinstance(payload, dict):
+        raise ValueError("Invalid usage payload")
+    mapping = {"codex": ("oxana-codex", "OpenAI", "Codex"), "claude": ("claude", "Anthropic", "Claude Code")}
+    provider_id = payload.get("provider")
+    if not isinstance(provider_id, str) or provider_id not in mapping:
+        raise ValueError("Unsupported provider")
+    agent, provider, product = mapping[provider_id]
     usage = payload.get("usage")
     if not isinstance(usage, dict) or payload.get("error"):
         raise ValueError("Usage unavailable")
@@ -23,8 +28,8 @@ def convert(payload, plan, now=None):
         if window in seen:
             raise ValueError("Ambiguous duplicate window")
         seen.add(window)
-        rows.append(normalize(dict(source="CodexBar",agent="oxana-codex",
-            provider="OpenAI",product="Codex",plan=plan,window=window,status="ok",
+        rows.append(normalize(dict(source="CodexBar",agent=agent,
+            provider=provider,product=product,plan=plan,window=window,status="ok",
             remainingPercent=100-used,observedAt=usage["updatedAt"],
             resetAt=w["resetsAt"]),now))
     if not rows:
