@@ -372,7 +372,7 @@ function odpc_oc_store_wpvibe($p,$size,$now){
  $bad=new \WP_Error('invalid_metric','Invalid usage observation',['status'=>400]);
  if($size>4096||!is_array($p)||($p['schemaVersion']??null)!==1||($p['agent']??null)!=='wpvibe'||($p['provider']??null)!=='WPVibe'||($p['metricType']??null)!=='quota'||($p['unit']??null)!=='calls'||($p['window']??null)!=='rolling24h'||($p['source']??null)!=='WPVibe get_profile'||($p['status']??null)!=='ok')return $bad;
  foreach(['used','limit','remaining'] as $k){if(!is_int($p[$k]??null)||$p[$k]<0||$p[$k]>999999999)return $bad;}
- if($p['limit']===0||$p['used']+$p['remaining']!==$p['limit'])return $bad;
+ if($p['limit']===0||$p['remaining']!==max(0,$p['limit']-$p['used']))return $bad;
  $s=$p['observedAt']??null;
  if(!is_string($s)||!preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/D',$s))return $bad;
  $t=strtotime($s);
