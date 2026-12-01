@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.4.3
+ * Version: 0.4.4
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -983,9 +983,9 @@ add_filter('the_content',function($content){
    'methods'=>'GET',
    'permission_callback'=>function(){return is_ssl()&&(current_user_can('manage_options')||current_user_can('odpc_oc_read_diagnostics'));},
    'callback'=>function(){
-    $data=['version'=>'0.4.3','observedAt'=>gmdate('c'),'google'=>odpc_oc_sitekit_configuration(),
+    $data=['version'=>'0.4.4','observedAt'=>gmdate('c'),'google'=>odpc_oc_sitekit_configuration(),
      'cronScheduled'=>(bool)wp_next_scheduled('odpc_oc_poll'),'snapshots'=>[]];
-    foreach(['sc'=>'odpc_oc_google_sc','ga4'=>'odpc_oc_google_ga4','hosting'=>'odpc_oc_fs_snapshot','deepseek'=>'odpc_oc_metric_lee_balance','wpvibe'=>'odpc_oc_metric_wpvibe_calls'] as $name=>$option){
+    foreach(['google_service'=>'odpc_oc_google_service_report','sc'=>'odpc_oc_google_sc','ga4'=>'odpc_oc_google_ga4','hosting'=>'odpc_oc_fs_snapshot','deepseek'=>'odpc_oc_metric_lee_balance','wpvibe'=>'odpc_oc_metric_wpvibe_calls'] as $name=>$option){
      $value=get_option($option,[]);
      $data['snapshots'][$name]=is_array($value)?$value:[];
     }
@@ -1036,3 +1036,39 @@ add_filter('the_content',function($content){
   if($user instanceof \WP_User&&in_array('odpc_oc_monitor',(array)$user->roles,true))return new \WP_Error('odpc_oc_service_only','Service account only');
   return $user;
  },99);
+
+ function odpc_oc_google_import_validate($d){
+  if(!is_array($d)||count($d)!==4)return null;
+  $start=$d['start']??null;$end=$d['end']??null;
+  if(!is_string($start)||!is_string($end))return null;
+  $expected=gmdate('Y-m-d',time()-3*DAY_IN_SECONDS);
+  if($end!==$expected||$start!==gmdate('Y-m-d',time()-30*DAY_IN_SECONDS))return null;
+  foreach(['sc'=>['clicks','impressions'],'ga4'=>['activeUsers','sessions','screenPageViews']] as $k=>$keys){
+   if(!is_array($d[$k]??null)||count($d[$k])!==count($keys))return null;
+   foreach($keys as $key)if(!is_int($d[$k][$key]??null)||$d[$k][$key]<0)return null;
+  }
+  if($d['sc']['clicks']>$d['sc']['impressions'])return null;
+  return $d;
+ }
+ add_action('rest_api_init',function(){
+  register_rest_route('one-control/v1','/google-import',[
+   'methods'=>'POST',
+   'permission_callback'=>function($request){
+    $key=defined('ODPC_OC_GOOGLE_IMPORT_KEY')?constant('ODPC_OC_GOOGLE_IMPORT_KEY'):getenv('ODPC_OC_GOOGLE_IMPORT_KEY');
+    return is_ssl()&&is_string($key)&&strlen($key)>=32&&hash_equals($key,(string)$request->get_header('X-ODPC-Key'));
+   },
+   'callback'=>function($request){
+    if(strlen($request->get_body())>4096)return new \WP_Error('invalid_size','Invalid size',['status'=>400]);
+    $d=odpc_oc_google_import_validate($request->get_json_params());
+    if($d===null)return new \WP_Error('invalid_report','Invalid report',['status'=>400]);
+    $now=time();
+    $old=get_option('odpc_oc_google_service_report',[]);
+    if(($old['observed']??0)>$now-300)return new \WP_Error('rate_limited','Retry later',['status'=>429]);
+    $value=['observed'=>$now,'start'=>$d['start'],'end'=>$d['end'],'sc'=>$d['sc'],'ga4'=>$d['ga4']];
+    if(!update_option('odpc_oc_google_service_report',$value,false))return new \WP_Error('storage_failed','Not stored',['status'=>503]);
+    $response=new \WP_REST_Response(['accepted'=>true,'publicationApproved'=>false],200);
+    $response->header('Cache-Control','private, no-store');
+    return $response;
+   }
+  ]);
+ });
