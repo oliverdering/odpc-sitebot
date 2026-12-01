@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.3.6
+ * Version: 0.3.7
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -823,6 +823,45 @@ add_filter('the_content',function($content){
     echo '<p>'.esc_html($label.': '.($s[$k]?'Ja':'Nicht erkannt')).'</p>';
    }
    echo '<p>Konfigurationsprüfung, kein Nachweis einer gültigen Google-Autorisierung oder aktueller Messwerte.</p>';
+   odpc_oc_sc_admin_report();
    echo '<p><a href="'.esc_url(admin_url('admin.php?page=googlesitekit-dashboard')).'">Site Kit Dashboard öffnen</a></p></div>';
   });
  });
+
+ // On-demand Site Kit query: use current administrator's permissions; never persist Google reports.
+ function odpc_oc_sc_summary($rows){
+  if(!is_array($rows)||count($rows)!==1)return null;
+  $row=reset($rows);
+  if(!is_array($row))return null;
+  $out=[];
+  foreach(['clicks','impressions'] as $key){
+   $v=$row[$key]??null;
+   if(!is_int($v)&&!is_float($v))return null;
+   if(!is_finite((float)$v)||$v<0||floor((float)$v)!=(float)$v||$v>PHP_INT_MAX)return null;
+   $out[$key]=(int)$v;
+  }
+  if($out['clicks']>$out['impressions'])return null;
+  return $out;
+ }
+ function odpc_oc_sc_admin_report(){
+  if(!current_user_can('manage_options'))return;
+  $end=gmdate('Y-m-d',time()-3*DAY_IN_SECONDS);
+  $start=gmdate('Y-m-d',time()-30*DAY_IN_SECONDS);
+  echo '<h2>Search Console – organische Google-Suche</h2><p>'.esc_html($start.' bis '.$end).'</p>';
+  echo '<form method="post">';
+  wp_nonce_field('odpc_oc_sc_report','odpc_oc_sc_nonce');
+  submit_button('Messwerte über Site Kit abrufen','secondary','odpc_oc_sc_fetch');
+  echo '</form>';
+  if(!isset($_POST['odpc_oc_sc_fetch']))return;
+  check_admin_referer('odpc_oc_sc_report','odpc_oc_sc_nonce');
+  $request=new \WP_REST_Request('GET','/google-site-kit/v1/modules/search-console/data/searchanalytics');
+  $request->set_query_params(['startDate'=>$start,'endDate'=>$end,'rowLimit'=>1]);
+  $response=rest_do_request($request);
+  if($response->get_status()!==200){
+   echo '<p>'.esc_html('Abruf fehlgeschlagen: HTTP '.$response->get_status().'. Site Kit und Google-Berechtigung prüfen.').'</p>';return;
+  }
+  $row=odpc_oc_sc_summary($response->get_data());
+  if($row===null){echo '<p>Keine validierbaren Messwerte zurückgegeben.</p>';return;}
+  echo '<p>'.esc_html('Klicks: '.$row['clicks'].' | Impressionen: '.$row['impressions']).'</p>';
+  echo '<p>Quelle: Site Kit / Search Console. Abruf: '.esc_html(gmdate('Y-m-d H:i:s')).' UTC. Nicht öffentlich gespeichert.</p>';
+ }
