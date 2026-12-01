@@ -10,6 +10,8 @@ Inoffiziell, nur Prozentwerte. Es werden NIE Werte geschaetzt oder erfunden.
 Env: ONE_CONTROL_STATE (optional, Pfad der Zwischendatei)
 """
 import json, os, sys, time, tempfile
+from math import isfinite
+from publish_metric import publish
 from datetime import datetime, timezone
 
 SOURCE = "claude-code-statusline:rate_limits"
@@ -89,11 +91,56 @@ def build(path=None, now=None):
     return out
 
 
+
+def gateway_rows(items, now=None):
+    """Only fresh, measured subscription windows; never guess plan or reset."""
+    now = time.time() if now is None else now
+    for item, window in zip(items, ("5h", "7d")):
+        if item.get("status") != "ok":
+            continue
+        try:
+            cap = to_epoch(item["captured_at"])
+            reset = to_epoch(item["reset_at"])
+            value = item["remaining_percent"]
+            if type(value) not in (int, float) or not isfinite(value) or not 0 <= value <= 100:
+                continue
+            if not cap or not reset or not isfinite(cap) or not isfinite(reset) or not 0 <= now-cap <= 900 or reset <= now:
+                continue
+            yield dict(schemaVersion=1, agent="claude", provider="Anthropic",
+                       product="Claude Code", plan="unspecified", metricType="quota",
+                       window=window, unit="percent", remainingPercent=value,
+                       observedAt=datetime.fromtimestamp(cap, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                       resetAt=datetime.fromtimestamp(reset, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                       source="Claude Code statusLine", status="ok")
+        except (ValueError, TypeError, KeyError, OverflowError, OSError):
+            continue
+
+
+def transmit(path=None, now=None):
+    rows = list(gateway_rows(build(path, now), now))
+    if not rows:
+        raise ValueError("No fresh Claude observations")
+    for row in rows:
+        publish(row)
+    return len(rows)
+
+
 def main(argv):
     cmd = argv[1] if len(argv) > 1 else "collect"
     if cmd == "capture":
-        capture(sys.stdin.read())
+        saved = capture(sys.stdin.read())
+        if saved and os.environ.get("ONE_CONTROL_CLAUDE_AUTO_PUBLISH") == "1":
+            try:
+                transmit()
+            except (ValueError, KeyError, TypeError):
+                print("one.control: private transfer unavailable", file=sys.stderr)
         print("one.control")
+    elif cmd == "publish":
+        try:
+            count = transmit()
+        except (ValueError, KeyError, TypeError):
+            raise SystemExit("Claude private transmission failed") from None
+        print(f"{count} private observations accepted")
     else:
         text = json.dumps(build(), ensure_ascii=False, indent=2)
         if "--out" in argv:
