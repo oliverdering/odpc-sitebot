@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.1.8
+ * Version: 0.1.9
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -262,3 +262,54 @@ function odpc_oc_agent_key($agent){
     }
     return false;
 }
+
+// Bounded history of actual HTTP observations; no extra network requests.
+function odpc_oc_history_append($history,$snapshot,$now){
+ $out=[];
+ foreach(odpc_oc_targets() as $host){
+  $samples=[];
+  foreach(array_merge((array)($history[$host]??[]),isset($snapshot[$host])?[$snapshot[$host]]:[]) as $row){
+   if(!is_array($row))continue;
+   $t=$row['observed']??null;$ms=$row['ms']??null;$http=$row['http']??null;
+   if(!is_int($t)||$t>$now||$t<$now-86400||!is_numeric($ms)||!is_finite((float)$ms)||$ms<0||$ms>120000)continue;
+   if($http!==null&&(!is_int($http)||$http<100||$http>599))continue;
+   $samples[$t]=['observed'=>$t,'ms'=>(float)$ms,'http'=>$http];
+  }
+  ksort($samples,SORT_NUMERIC);
+  $out[$host]=array_values(array_slice($samples,-300,null,true));
+ }
+ return $out;
+}
+add_action('odpc_oc_poll',function(){
+ global $wpdb;
+ $lock='odpc_oc_history_'.substr(hash('sha256',$wpdb->options),0,32);
+ if((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 2)',$lock))!=='1')return;
+ try{
+  wp_cache_delete('odpc_oc_http_history','options');
+  wp_cache_delete('notoptions','options');
+  $history=odpc_oc_history_append((array)get_option('odpc_oc_http_history',[]),(array)get_option('odpc_oc_snapshot',[]),time());
+  update_option('odpc_oc_http_history',$history,false);
+ }finally{$wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));}
+},40);
+
+add_filter('the_content',function($content){
+ if(!is_page(3866)||!in_the_loop()||!is_main_query()||strpos($content,'class="odpc-oc"')===false)return $content;
+ $now=time();$history=odpc_oc_history_append((array)get_option('odpc_oc_http_history',[]),[],$now);
+ $html='<details><summary>HTTP-Messhistorie – 24 Stunden</summary><p>Erfolgsquote der vorhandenen Messungen (HTTP 2xx), keine garantierte Verfügbarkeit.</p>';
+ foreach($history as $host=>$rows){
+  $n=count($rows);$ok=0;$max=1;$points=[];
+  foreach($rows as $row){if($row['http']>=200&&$row['http']<300){$ok++;$max=max($max,$row['ms']);}}
+  $html.='<p><strong>'.esc_html($host).'</strong> · '.esc_html($n?number_format_i18n(100*$ok/$n,1).' % · '.$n.' Messungen':'Keine Messungen').'</p>';
+  if(!$ok)continue;
+  $html.='<svg viewBox="0 0 300 64" width="100%" role="img" aria-label="Antwortzeit erfolgreicher HTTP-Messungen">';
+  foreach($rows as $row){
+   if($row['http']<200||$row['http']>=300)continue;
+   $x=round(4+292*($row['observed']-$now+86400)/86400,2);
+   $y=round(60-56*$row['ms']/$max,2);
+   $html.='<circle cx="'.esc_attr($x).'" cy="'.esc_attr($y).'" r="1.8" fill="#38bdf8"/>';
+  }
+  $html.='</svg><small>Skala: 0 bis '.esc_html(number_format_i18n($max,0)).' ms · letzte 24 Stunden</small>';
+ }
+ $html.='</details>';
+ return str_replace('<small>powered by odpc.de</small>',$html.'<small>powered by odpc.de</small>',$content);
+},10003);
