@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.3.0
+ * Version: 0.3.1
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -601,9 +601,16 @@ add_action('rest_api_init',function(){
  if(strlen($req->get_body())>32768||!is_array($p)||!isset($p['items'])||!is_array($p['items'])||count($p['items'])>100||($p['replaceAll']??null)!==true)return new \WP_Error('invalid_costs','Explicit replacement required',['status'=>400]);
  $rows=[];
  foreach($p['items'] as $item){$r=odpc_oc_cost_normalize($item);if(!$r||isset($rows[$r['id']]))return new \WP_Error('invalid_costs','Invalid or duplicate cost',['status'=>400]);$rows[$r['id']]=$r;}
+ global $wpdb;
+ $lock='odpc_oc_costs_'.md5(DB_NAME);
+ if((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 0)',$lock))!=='1')return new \WP_Error('busy','Retry later',['status'=>409]);
+ try{
+ wp_cache_delete('odpc_oc_private_costs','options');
+ wp_cache_delete('notoptions','options');
  $value=['observed'=>time(),'items'=>array_values($rows)];
  if(!update_option('odpc_oc_private_costs',$value,false)&&get_option('odpc_oc_private_costs')!==$value)return new \WP_Error('storage_failed','Not stored',['status'=>503]);
  return rest_ensure_response(['accepted'=>true,'count'=>count($rows),'publicationApproved'=>false]);
+ }finally{$wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));}
  }]);
 });
 function odpc_oc_cost_totals($rows){
@@ -622,3 +629,39 @@ function odpc_oc_costs_view(){
  foreach(odpc_oc_cost_totals($rows) as $currency=>$annual)$html.='<p>'.esc_html($currency.': '.number_format_i18n($annual/1200,2).' monatlich (Durchschnitt) / '.number_format_i18n($annual/100,2).' jährlich').'</p>';
  return $html.'<p>Nur bestätigte wiederkehrende Positionen; keine vollständige Kostenbilanz, keine Währungsumrechnung.</p>';
 }
+
+
+function odpc_oc_cost_merge($existing,$incoming){
+ if(!is_array($existing)||!is_array($incoming))return null;
+ $rows=[];
+ foreach([$existing,$incoming] as $batch){
+  $seen=[];
+  foreach($batch as $item){
+   $r=odpc_oc_cost_normalize($item);
+   if(!$r||isset($seen[$r['id']]))return null;
+   $seen[$r['id']]=true;$rows[$r['id']]=$r;
+  }
+ }
+ return count($rows)<=100?array_values($rows):null;
+}
+add_action('rest_api_init',function(){
+ register_rest_route('one-control/v1','/admin-costs-upsert',[
+ 'methods'=>'POST','permission_callback'=>function(){return is_ssl()&&current_user_can('manage_options');},
+ 'callback'=>function($req){
+ global $wpdb;
+ $p=$req->get_json_params();
+ if(strlen($req->get_body())>32768||!is_array($p)||!is_array($p['items']??null)||!count($p['items'])||count($p['items'])>100)return new \WP_Error('invalid_costs','Invalid batch',['status'=>400]);
+ $lock='odpc_oc_costs_'.md5(DB_NAME);
+ if((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 0)',$lock))!=='1')return new \WP_Error('busy','Retry later',['status'=>409]);
+ try{
+ wp_cache_delete('odpc_oc_private_costs','options');
+ wp_cache_delete('notoptions','options');
+ $old=get_option('odpc_oc_private_costs',[]);
+ $rows=odpc_oc_cost_merge($old['items']??[],$p['items']);
+ if($rows===null)return new \WP_Error('invalid_costs','Invalid or duplicate cost',['status'=>400]);
+ $value=['observed'=>time(),'items'=>$rows];
+ if(!update_option('odpc_oc_private_costs',$value,false)&&get_option('odpc_oc_private_costs')!==$value)return new \WP_Error('storage_failed','Not stored',['status'=>503]);
+ return rest_ensure_response(['accepted'=>true,'count'=>count($rows),'publicationApproved'=>false]);
+ }finally{$wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));}
+ }]);
+});
