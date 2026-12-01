@@ -824,6 +824,7 @@ add_filter('the_content',function($content){
     echo '<p>'.esc_html($label.': '.($s[$k]?'Ja':'Nicht erkannt')).'</p>';
    }
    echo '<p>Konfigurationsprüfung, kein Nachweis einer gültigen Google-Autorisierung oder aktueller Messwerte.</p>';
+   echo '<p><a class="button" href="'.esc_url(wp_nonce_url(admin_url('tools.php?page=odpc-oc-google&oc_refresh=1'),'odpc_oc_google_refresh')).'">Google-Daten gemeinsam aktualisieren</a></p>';
    odpc_oc_google_snapshot_view();
    odpc_oc_sc_admin_report();
    odpc_oc_ga4_admin_report();
@@ -999,7 +1000,7 @@ add_filter('the_content',function($content){
  add_action('admin_init',function(){
   if(!is_ssl()||!current_user_can('manage_options')||wp_doing_ajax()||wp_doing_cron())return;
   if(!isset($_GET['page'])||$_GET['page']!=='odpc-oc-google')return;
-  if($_SERVER['REQUEST_METHOD']!=='GET')return;
+  if(($_SERVER['REQUEST_METHOD']??'')!=='GET'||!isset($_GET['oc_refresh'],$_GET['_wpnonce'])||!is_string($_GET['_wpnonce'])||!wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])),'odpc_oc_google_refresh'))return;
   if(get_transient('odpc_oc_google_browser_refresh'))return;
   set_transient('odpc_oc_google_browser_refresh',1,3600);
   $start=gmdate('Y-m-d',time()-30*DAY_IN_SECONDS);
