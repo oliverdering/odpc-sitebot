@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.2.8
+ * Version: 0.2.9
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -534,6 +534,7 @@ add_action('odpc_oc_poll',function(){
  set_transient('odpc_oc_host_resources_poll',1,900);
  $row=['observed'=>time(),'phpMemoryBytes'=>memory_get_usage(true),'phpPeakBytes'=>memory_get_peak_usage(true),'phpLimitBytes'=>odpc_oc_memory_limit_bytes(ini_get('memory_limit'))];
  update_option('odpc_oc_host_resources',$row,false);
+ update_option('odpc_oc_host_history',odpc_oc_host_history_append(get_option('odpc_oc_host_history',[]),$row,time()),false);
 },45);
 function odpc_oc_host_resources_view($now){
  if(!current_user_can('manage_options'))return '';
@@ -544,5 +545,36 @@ function odpc_oc_host_resources_view($now){
   $v=$r[$k]??null;
   $html.='<p>'.esc_html($label.': '.(is_int($v)&&$v>0?size_format($v,2):'Nicht verfügbar')).'</p>';
  }
+ $pct=odpc_oc_host_percent($r);
+ $html.='<p>'.esc_html($pct===null?'Auslastung nicht verfügbar':sprintf('PHP-Limit: %.1f %% – %s',$pct,$pct>=90?'Kritisch':($pct>=80?'Warnung':'Unter Warnschwelle'))).'</p>'.odpc_oc_host_history_view(get_option('odpc_oc_host_history',[]),$now);
  return $html.'<p>Stand '.esc_html(wp_date('d.m.Y H:i:s',$t)).'. Messung des Monitoring-PHP-Prozesses, nicht des gesamten Hosts. CPU, physischer RAM und vertragliches Speicherkontingent nicht erfasst.</p>';
+}
+
+
+function odpc_oc_host_percent($r){
+ if(!is_array($r))return null;
+ $v=$r['phpPeakBytes']??null;$l=$r['phpLimitBytes']??null;
+ return is_int($v)&&is_int($l)&&$v>=0&&$l>0?100*$v/$l:null;
+}
+function odpc_oc_host_history_append($history,$row,$now){
+ $out=[];
+ foreach(array_merge(is_array($history)?$history:[],[$row]) as $r){
+  if(!is_array($r))continue;
+  $t=$r['observed']??null;
+  if(!is_int($t)||$t<$now-604800||$t>$now||odpc_oc_host_percent($r)===null)continue;
+  $out[$t]=['observed'=>$t,'phpPeakBytes'=>$r['phpPeakBytes'],'phpLimitBytes'=>$r['phpLimitBytes']];
+ }
+ ksort($out,SORT_NUMERIC);
+ return array_slice(array_values($out),-672);
+}
+function odpc_oc_host_history_view($history,$now){
+ $rows=odpc_oc_host_history_append($history,[],$now);
+ if(!$rows)return '<p>Noch keine Ressourcenhistorie.</p>';
+ $dots=[];
+ foreach($rows as $r){
+  $p=odpc_oc_host_percent($r);
+  $x=40+560*($r['observed']-$now+604800)/604800;$y=120-min(100,$p);
+  $dots[]='<circle cx="'.esc_attr(number_format($x,2,'.','')).'" cy="'.esc_attr(number_format($y,2,'.','')).'" r="2" fill="#2271b1"><title>'.esc_html(wp_date('d.m. H:i',$r['observed']).' – '.round($p,1).'%').'</title></circle>';
+ }
+ return '<h3>PHP-Spitzenverbrauch – 7 Tage</h3><p>'.count($rows).' tatsächliche Messpunkte; Skala 0–100 %, höhere Werte am oberen Rand.</p><svg role="img" aria-label="PHP-Spitzenverbrauch relativ zum Speicherlimit" viewBox="0 0 640 150" style="width:100%;max-width:800px"><path d="M40 20H600 M40 120H600" stroke="#aaa"/><path d="M40 40H600" stroke="#d97706" stroke-dasharray="4 4"/><path d="M40 30H600" stroke="#dc2626" stroke-dasharray="4 4"/><g fill="currentColor" font-size="10"><text x="0" y="24">100%</text><text x="0" y="44">80%</text><text x="0" y="124">0%</text><text x="40" y="140">-7 Tage</text><text x="575" y="140">Jetzt</text></g>'.implode('',$dots).'</svg>';
 }
