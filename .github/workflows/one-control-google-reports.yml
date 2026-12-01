@@ -1,0 +1,23 @@
+name: one.control Google reports
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 8 * * *'
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s one-control/collectors -p 'test_google_reports.py'
+      - run: python3 -m pip install 'google-auth[requests]>=2.35,<3'
+      - env:
+          GOOGLE_REPORTS_CREDENTIALS: ${{ secrets.ODPC_OC_GOOGLE_CREDENTIALS }}
+          GA4_PROPERTY_ID: ${{ vars.ODPC_OC_GA4_PROPERTY_ID }}
+          GSC_SITE_URL: ${{ vars.ODPC_OC_GSC_SITE_URL }}
+          ODPC_OC_GOOGLE_IMPORT_KEY: ${{ secrets.ODPC_OC_GOOGLE_IMPORT_KEY }}
+        run: python3 one-control/collectors/google_reports.py
