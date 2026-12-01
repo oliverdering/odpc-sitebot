@@ -142,14 +142,19 @@ add_filter('the_content',function($content){
  if(is_wp_error($res)||wp_remote_retrieve_response_code($res)!==200)return;
  $data=json_decode(wp_remote_retrieve_body($res),true);
  if(!isset($data['workflow_runs'])||!is_array($data['workflow_runs']))return;
- $counts=['success'=>0,'failure'=>0,'pending'=>0,'other'=>0];$latest=null;
+ $counts=['success'=>0,'failure'=>0,'pending'=>0,'other'=>0];$latest=null;$runs=[];
  foreach($data['workflow_runs'] as $run){
  $key=($run['status']??'')!=='completed'?'pending':($run['conclusion']??'other');
  if(!isset($counts[$key]))$key='other';
  $counts[$key]++;
  if($latest===null&&($run['name']??'')==='one.control production deployment')$latest=['status'=>$key,'id'=>(int)($run['id']??0)];
+ $id=$run['id']??null;$name=$run['name']??null;$updated=$run['updated_at']??null;
+ if(count($runs)<10&&is_int($id)&&$id>0&&is_string($name)&&$name!==''&&strlen($name)<=160&&is_string($updated)){
+  $ts=strtotime($updated);
+  if($ts&&$ts<=time()+60)$runs[]=['id'=>$id,'name'=>$name,'state'=>$key,'updated'=>$ts];
  }
- update_option('odpc_oc_gh_summary',['counts'=>$counts,'latest'=>$latest,'observed'=>time()],false);
+ }
+ update_option('odpc_oc_gh_summary',['counts'=>$counts,'latest'=>$latest,'runs'=>$runs,'observed'=>time()],false);
  },20);
  add_filter('the_content',function($content){
  if(!is_page(3866)||!in_the_loop()||!is_main_query()||strpos($content,'class="odpc-oc"')===false)return $content;
@@ -160,7 +165,20 @@ add_filter('the_content',function($content){
  if(!empty($g['latest']['id']))$label.=' · one.control Deployment: '.$g['latest']['status'];
  $label.=' · Stand '.wp_date('H:i:s',$g['observed']);
  }
- return str_replace('Repository-Deploymentdaten noch nicht verbunden',esc_html($label),$content);
+ $html='<div class="oc-task-monitor"><p>'.esc_html($label).'</p>';
+ if(isset($g['runs'])&&is_array($g['runs'])&&isset($g['observed'])&&time()-(int)$g['observed']<900){
+  $states=['success'=>'Erfolgreich','failure'=>'Fehlgeschlagen','pending'=>'Läuft / wartet','other'=>'Sonstiger Status'];
+  $html.='<ul class="oc-task-list" style="list-style:none;padding:0;margin:8px 0">';
+  foreach(array_slice($g['runs'],0,10) as $run){
+   if(!is_array($run)||!isset($run['id'],$run['name'],$run['state'],$run['updated']))continue;
+   $id=(int)$run['id'];$ts=(int)$run['updated'];if($id<=0||$ts<=0)continue;
+   $state=$states[$run['state']]??'Unbekannt';
+   $html.='<li style="padding:9px 0;border-bottom:1px solid #ffffff24"><a href="'.esc_url('https://github.com/oliverdering/odpc-sitebot/actions/runs/'.$id).'" target="_blank" rel="noopener noreferrer">'.esc_html($run['name']).'</a> · <strong>'.esc_html($state).'</strong><br><small>'.esc_html(wp_date('d.m.Y H:i',$ts)).' · GitHub Actions</small></li>';
+  }
+  $html.='</ul><small>Letzte maximal 10 tatsächliche GitHub-Actions-Läufe auf main; keine geplanten ChatGPT-Aufgaben. Quelle: öffentliche GitHub-API.</small>';
+ }else{$html.='<p>Keine frischen GitHub-Laufdaten verfügbar.</p>';}
+ $html.='</div>';
+ return str_replace('Repository-Deploymentdaten noch nicht verbunden',$html,$content);
  },10001);
 
  // Private operational diagnostics: never expose backup age or update inventory publicly.
