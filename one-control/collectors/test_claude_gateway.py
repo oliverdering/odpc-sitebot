@@ -19,3 +19,19 @@ class ClaudeGatewayTests(unittest.TestCase):
         build.return_value=[self.row,self.row]
         self.assertEqual(transmit(now=self.now),2)
         self.assertEqual(publish.call_count,2)
+
+class ClaudeCaptureFreshnessTests(unittest.TestCase):
+    def test_capture_boundaries(self):
+        import tempfile
+        from pathlib import Path
+        from claude_collector import capture, build
+        import json
+        now = 1800000000
+        with tempfile.TemporaryDirectory() as directory:
+            path = str(Path(directory) / "state.json")
+            for age, reset, expected in ((900, now+60, "ok"), (901, now+60, "stale"), (-1, now+60, "stale"), (0, None, "invalid"), (0, now, "stale"), (0, float("inf"), "invalid")):
+                with self.subTest(age=age, reset=reset):
+                    self.assertTrue(capture(json.dumps({"rate_limits":{"five_hour":{"used_percentage":58,"resets_at":reset}}}),path,now-age))
+                    row=build(path,now)[0]
+                    self.assertEqual(row["status"],expected)
+                    self.assertEqual(row["remaining_percent"],42 if expected=="ok" else None)
