@@ -23,19 +23,34 @@ def validate(raw):
             raise ValueError("Invalid task entry")
     return raw
 
+def load_drive_snapshot(file_id, credentials_json):
+    """Read an explicitly shared private file with read-only Drive OAuth."""
+    import re
+    from google.oauth2 import service_account
+    from google.auth.transport.requests import AuthorizedSession
+    if not re.fullmatch(r"[A-Za-z0-9_-]{10,128}", file_id):
+        raise ValueError("Invalid Drive file ID")
+    credentials = service_account.Credentials.from_service_account_info(
+        json.loads(credentials_json),
+        scopes=["https://www.googleapis.com/auth/drive.readonly"])
+    response = AuthorizedSession(credentials).get(
+        "https://www.googleapis.com/drive/v3/files/" + file_id,
+        params={"alt": "media"}, timeout=15)
+    response.raise_for_status()
+    if len(response.content) > 65536:
+        raise ValueError("Snapshot too large")
+    return validate(response.json())
+
 def main():
-    source = os.environ["ODPC_CHATGPT_SNAPSHOT_URL"]
+    file_id = os.environ["ODPC_CHATGPT_DRIVE_FILE_ID"]
+    credentials_json = os.environ["ODPC_CHATGPT_DRIVE_CREDENTIALS"]
     target = os.environ.get("ODPC_CHATGPT_TARGET", "https://odpc.de")
     username = os.environ["ODPC_CHATGPT_WP_USER"]
     password = os.environ["ODPC_CHATGPT_WP_APP_PASSWORD"]
-    if not source.startswith("https://") or not target.startswith("https://"):
+    if not target.startswith("https://"):
         raise ValueError("HTTPS required")
-    # Snapshot endpoint must be independently authenticated; a secret URL alone is not sufficient.
     import base64
-    source_token = os.environ["ODPC_CHATGPT_SOURCE_TOKEN"]
-    req = urllib.request.Request(source, headers={"Authorization": "Bearer " + source_token, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=15) as response:
-        payload = validate(json.load(response))
+    payload = load_drive_snapshot(file_id, credentials_json)
     auth = base64.b64encode((username + ":" + password).encode()).decode()
     request = urllib.request.Request(
         target.rstrip("/") + "/wp-json/one-control/v1/admin-chatgpt-tasks",
