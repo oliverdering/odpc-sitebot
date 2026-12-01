@@ -53,5 +53,19 @@ jobs:
           check("/wp/v2/users/me", "GET", True, (403,))
           print("PASS authenticated diagnostics; anonymous and other route access denied")
           print(json.dumps({"version": data["version"], "cronScheduled": data.get("cronScheduled"), "snapshotPresence": {k: bool(v) for k,v in data["snapshots"].items()}}))
+          from datetime import datetime, timezone
+          now = datetime.now(timezone.utc).timestamp()
+          for name, row in data["snapshots"].items():
+              if not isinstance(row, dict) or not row:
+                  print(json.dumps({"source": name, "status": "missing"}))
+                  continue
+              stamp = next((row[k] for k in ("observed", "observedAt", "receivedAt", "timestamp", "ts", "checkedAt") if k in row), None)
+              try:
+                  ts = float(stamp) if isinstance(stamp, (int, float)) else datetime.fromisoformat(stamp.replace("Z", "+00:00")).timestamp()
+                  age = round(now - ts)
+                  print(json.dumps({"source": name, "ageSeconds": age, "status": "timestamp_observed" if age >= -60 else "future_timestamp"}))
+              except (ValueError, TypeError, AttributeError, OverflowError):
+                  print(json.dumps({"source": name, "status": "timestamp_unavailable"}))
+
 
           PY
