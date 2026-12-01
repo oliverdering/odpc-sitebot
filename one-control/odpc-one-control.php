@@ -1030,6 +1030,8 @@ add_filter('the_content',function($content){
      $value=get_option($option,[]);
      $data['snapshots'][$name]=is_array($value)?$value:[];
     }
+    $probe=dirname(rtrim(ABSPATH,'/')).'/.odpc-one-control-probe-v1';
+    $data['storageProbeReadable']=is_file($probe)&&!is_link($probe)&&is_readable($probe)&&@filesize($probe)===24&&@file_get_contents($probe)==='odpc-storage-probe-v1-ok';
     $data['agentKeyReadiness']=[];
     foreach(['OXANA_CODEX','OXANA_WORK','CLAUDE','CLAIRE','LEE','MONKEY'] as $agent){
      $key=getenv('ODPC_OC_KEY_'.$agent);
