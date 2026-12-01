@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.3.5
+ * Version: 0.3.6
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -801,3 +801,28 @@ add_filter('the_content',function($content){
  }
  return str_replace('<summary>GitHub &amp; Automatisierung</summary>','<summary>GitHub &amp; Automatisierung</summary>'.$html,$content);
 },10007);
+
+
+ // Site Kit configuration diagnostics only; never read tokens or publish account identifiers.
+ function odpc_oc_sitekit_configuration(){
+  $active=(array)get_option('active_plugins',[]);
+  $network=is_multisite()?(array)get_site_option('active_sitewide_plugins',[]):[];
+  $plugin=in_array('google-site-kit/google-site-kit.php',$active,true)||isset($network['google-site-kit/google-site-kit.php']);
+  $modules=get_option('googlesitekit_active_modules',[]);
+  $modules=is_array($modules)?$modules:[];
+  $ga=get_option('googlesitekit_analytics-4_settings',[]);
+  $sc=get_option('googlesitekit_search-console_settings',[]);
+  return ['plugin'=>$plugin,'analytics'=>$plugin&&in_array('analytics-4',$modules,true)&&!empty($ga['propertyID']),'search_console'=>$plugin&&!empty($sc['propertyID'])];
+ }
+ add_action('admin_menu',function(){
+  add_management_page('one.control Google-Diagnose','one.control Google-Diagnose','manage_options','odpc-oc-google',function(){
+   if(!current_user_can('manage_options'))return;
+   $s=odpc_oc_sitekit_configuration();
+   echo '<div class="wrap"><h1>one.control Google-Diagnose</h1>';
+   foreach(['plugin'=>'Site Kit aktiv','analytics'=>'GA4-Konfiguration erkannt','search_console'=>'Search Console-Konfiguration erkannt'] as $k=>$label){
+    echo '<p>'.esc_html($label.': '.($s[$k]?'Ja':'Nicht erkannt')).'</p>';
+   }
+   echo '<p>Konfigurationsprüfung, kein Nachweis einer gültigen Google-Autorisierung oder aktueller Messwerte.</p>';
+   echo '<p><a href="'.esc_url(admin_url('admin.php?page=googlesitekit-dashboard')).'">Site Kit Dashboard öffnen</a></p></div>';
+  });
+ });
