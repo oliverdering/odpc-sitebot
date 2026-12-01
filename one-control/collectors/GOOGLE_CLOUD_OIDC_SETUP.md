@@ -91,3 +91,12 @@ The provider condition must also enforce owner ID and main branch; the principal
 
 ### Next required human-authorized step
 Open Google Cloud project selector, determine whether an existing suitable project is present and obtain its **project ID and numeric project number**. Do not create a duplicate project until existing projects are checked. Then configure WIF pool/provider and service account as described above; verify in Google Cloud IAM before setting GitHub Actions variables. No public Drive sharing.
+
+## Selected Google Cloud project (user-confirmed console screenshot, 2026-12-01)
+- Project name: `odpc`
+- Project ID: `odpc-286117`
+- Project number: `502307376498`
+- Project is visible in Google Cloud console; API enablement, IAM roles, pools and service accounts are **not yet verified**.
+- Workload Identity Provider resource after setup: `projects/502307376498/locations/global/workloadIdentityPools/odpc-github/providers/odpc-sitebot`.
+- Intended service account email after creation: `odpc-onecontrol-drive-reader@odpc-286117.iam.gserviceaccount.com` (not confirmed to exist).
+- Restrict issuer and attribute condition to `repository_id == 1172668552`, `repository_owner_id == 212237757`, `ref == refs/heads/main`.
