@@ -1061,6 +1061,10 @@ add_filter('the_content',function($content){
     if(strlen($request->get_body())>4096)return new \WP_Error('invalid_size','Invalid size',['status'=>400]);
     $d=odpc_oc_google_import_validate($request->get_json_params());
     if($d===null)return new \WP_Error('invalid_report','Invalid report',['status'=>400]);
+    global $wpdb;
+    $lock='odpc_oc_google_import_'.md5($wpdb->options);
+    if((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 0)',$lock))!=='1')return new \WP_Error('import_busy','Retry later',['status'=>429]);
+    try {
     $now=time();
     $old=get_option('odpc_oc_google_service_report',[]);
     if(($old['observed']??0)>$now-300)return new \WP_Error('rate_limited','Retry later',['status'=>429]);
@@ -1069,6 +1073,7 @@ add_filter('the_content',function($content){
     $response=new \WP_REST_Response(['accepted'=>true,'publicationApproved'=>false],200);
     $response->header('Cache-Control','private, no-store');
     return $response;
+    } finally { $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock)); }
    }
   ]);
  });
