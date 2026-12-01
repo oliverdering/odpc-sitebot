@@ -189,16 +189,29 @@ add_filter('the_content',function($content){
  return str_replace('Repository-Deploymentdaten noch nicht verbunden',$html,$content);
  },10001);
 
+ function odpc_oc_backup_status($backup,$now){
+  $result=['state'=>'unknown','observed'=>null,'ageSeconds'=>null,'restoreVerified'=>false];
+  if(!is_array($backup)||!isset($backup['backup_time']))return $result;
+  $raw=$backup['backup_time'];
+  if(!is_int($raw)&&!(is_string($raw)&&ctype_digit($raw)))return $result;
+  $stamp=(int)$raw;
+  if($stamp<=0||$stamp>$now)return $result;
+  $result['observed']=$stamp;$result['ageSeconds']=$now-$stamp;
+  if(!empty($backup['errors'])||in_array($backup['success']??null,[false,0,'0'],true))$result['state']='reported_error';
+  elseif(in_array($backup['success']??null,[true,1,'1'],true))$result['state']=$result['ageSeconds']<=7*DAY_IN_SECONDS?'reported_success':'stale';
+  return $result;
+ }
  // Private operational diagnostics: never expose backup age or update inventory publicly.
  add_action('admin_menu',function(){
   add_management_page('one.control Betriebsstatus','one.control Betriebsstatus','manage_options','odpc-oc-operations',function(){
    if(!current_user_can('manage_options'))return;
-   $backup=get_option('updraft_last_backup',[]);
-   $stamp=is_array($backup)?(int)($backup['backup_time']??0):0;
-   $valid=$stamp>0 && $stamp<=time() && !empty($backup['success']) && empty($backup['errors']);
+   $backup=odpc_oc_backup_status(get_option('updraft_last_backup',[]),time());
+   $stamp=$backup['observed'];$valid=in_array($backup['state'],['reported_success','stale'],true);
+   $labels=['unknown'=>'Nicht nachgewiesen','reported_error'=>'Fehler gemeldet','reported_success'=>'Erfolg gemeldet','stale'=>'Erfolg gemeldet, älter als 7 Tage'];
    $updates=get_site_transient('update_plugins');
    $count=is_object($updates)&&isset($updates->response)&&is_array($updates->response)?count($updates->response):null;
    echo '<div class="wrap"><h1>one.control Betriebsstatus</h1><p>Letztes gemeldetes erfolgreiches Backup: '.esc_html($valid?wp_date('d.m.Y H:i',$stamp):'Nicht nachgewiesen').'</p>';
+   echo '<p>Backup-Status: '.esc_html($labels[$backup['state']]).' · Wiederherstellung nicht nachgewiesen.</p>';
    echo '<p>Backup-Alter: '.esc_html($valid?(string)floor((time()-$stamp)/DAY_IN_SECONDS).' Tage':'Unbekannt').'</p>';
    echo '<p>Gemeldete Plugin-Updates (WordPress-Cache): '.esc_html($count===null?'Keine Daten':(string)$count).'</p></div>';
   });
@@ -1042,6 +1055,7 @@ add_filter('the_content',function($content){
     $tasks=get_option('odpc_oc_private_chatgpt_tasks',[]);
     $taskTs=(int)($tasks['observed']??0);
     $data['taskSnapshotReadiness']=['present'=>$taskTs>0,'fresh'=>$taskTs>0&&$taskTs<=time()&&time()-$taskTs<=93600];
+    $data['backupReadiness']=odpc_oc_backup_status(get_option('updraft_last_backup',[]),time());
     $data['agentKeyReadiness']=[];
     foreach(['OXANA_CODEX','OXANA_WORK','CLAUDE','CLAIRE','LEE','MONKEY'] as $agent){
      $key=getenv('ODPC_OC_KEY_'.$agent);
