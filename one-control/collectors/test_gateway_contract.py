@@ -9,8 +9,9 @@ class GatewayContract(unittest.TestCase):
 define('ABSPATH', '/');
 function add_action($a,$b,$c=10){if($a==='rest_api_init')$b();}
 function add_filter(...$args){}
-function register_rest_route($ns,$path,$args){if(strpos($path,'/metrics/')===0)$GLOBALS['route']=$args;}
-function is_ssl(){return true;}
+function register_rest_route($ns,$path,$args){if(strpos($path,'/metrics/')===0)$GLOBALS['route']=$args;if($path==='/admin-import/wpvibe')$GLOBALS['admin_route']=$args;}
+function is_ssl(){return $GLOBALS['ssl']??true;}
+function current_user_can($cap){return $cap==='manage_options'&&($GLOBALS['admin']??false);}
 function get_option($k,$d=[]){return $GLOBALS['opts'][$k]??$d;}
 function update_option($k,$v,$a=false){$GLOBALS['opts'][$k]=$v;return true;}
 function wp_cache_delete(...$args){}
@@ -71,6 +72,15 @@ $q->p=$usage;$result=$cb($q);check(is_array($result)&&$result['publicationApprov
 check($cb($q)->code==='replay');
 check($GLOBALS['opts']['odpc_oc_metric_wpvibe_calls']['remainingPercent']==48);
 check(!isset($GLOBALS['opts']['odpc_oc_metric_wpvibe_calls']['resetAt']));
+$a=$GLOBALS['admin_route'];
+check(!$a['permission_callback']());
+$GLOBALS['admin']=true;$GLOBALS['ssl']=false;check(!$a['permission_callback']());
+$GLOBALS['ssl']=true;check($a['permission_callback']());
+$q->p=$usage;check($a['callback']($q)->code==='replay');
+unset($GLOBALS['opts']['odpc_oc_metric_wpvibe_calls']);
+$q->p['remaining']=99;check($a['callback']($q)->code==='invalid_metric');
+$q->p=$usage;$result=$a['callback']($q);check(is_array($result)&&$result['publicationApproved']===false);
+
 
 '''
         subprocess.run(["php", "/dev/stdin", str(plugin)], input=php, text=True, check=True)
