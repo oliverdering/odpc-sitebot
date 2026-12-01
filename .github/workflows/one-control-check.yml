@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'one-control/**'
+      - 'scripts/deploy_one_control.py'
+      - '.github/workflows/one-control-deploy.yml'
       - '.github/workflows/one-control-check.yml'
   workflow_dispatch:
 permissions:
@@ -14,3 +16,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: php -l one-control/odpc-one-control.php
       - run: python3 -m unittest discover -s one-control/collectors -p 'test_*.py'
+      - run: python3 -m py_compile scripts/deploy_one_control.py
