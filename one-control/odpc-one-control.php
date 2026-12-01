@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.3.1
+ * Version: 0.3.2
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -662,6 +662,52 @@ add_action('rest_api_init',function(){
  $value=['observed'=>time(),'items'=>$rows];
  if(!update_option('odpc_oc_private_costs',$value,false)&&get_option('odpc_oc_private_costs')!==$value)return new \WP_Error('storage_failed','Not stored',['status'=>503]);
  return rest_ensure_response(['accepted'=>true,'count'=>count($rows),'publicationApproved'=>false]);
+ }finally{$wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));}
+ }]);
+});
+
+
+function odpc_oc_hardware_normalize($p,$id,$now){
+ if(!is_array($p)||($p['schemaVersion']??null)!==1||($p['metricType']??null)!=='hardware'||($p['deviceId']??null)!==$id||!preg_match('/^[a-z0-9_-]{1,48}$/D',$id))return null;
+ $s=$p['observedAt']??null;
+ if(!is_string($s)||!preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/D',$s))return null;
+ $t=strtotime($s);if($t===false||gmdate('Y-m-d\TH:i:s\Z',$t)!==$s||$t>$now||$t<$now-900)return null;
+ $cpu=$p['cpuPercent']??null;
+ if((!is_int($cpu)&&!is_float($cpu))||!is_finite($cpu)||$cpu<0||$cpu>100)return null;
+ $row=['deviceId'=>$id,'observed'=>$t,'cpuPercent'=>$cpu,'publicationApproved'=>false];
+ foreach([['memoryTotalBytes','memoryAvailableBytes'],['diskTotalBytes','diskFreeBytes']] as $pair){
+  [$a,$b]=$pair;
+  if($a==='diskTotalBytes'&&!array_key_exists($a,$p)&&!array_key_exists($b,$p))continue;
+  if(!is_int($p[$a]??null)||!is_int($p[$b]??null)||$p[$a]<=0||$p[$b]<0||$p[$b]>$p[$a])return null;
+  $row[$a]=$p[$a];$row[$b]=$p[$b];
+ }
+ return $row;
+}
+function odpc_oc_hardware_key($id){
+ if(!preg_match('/^[a-z0-9_-]{1,48}$/D',$id)||!defined('ODPC_OC_HARDWARE_KEYS'))return null;
+ $keys=constant('ODPC_OC_HARDWARE_KEYS');$k=is_array($keys)?($keys[$id]??null):null;
+ return is_string($k)&&strlen($k)>=32?$k:null;
+}
+add_action('rest_api_init',function(){
+ register_rest_route('one-control/v1','/hardware/(?P<device>[a-z0-9_-]{1,48})',[
+ 'methods'=>'POST','permission_callback'=>function($req){
+ $k=odpc_oc_hardware_key($req['device']);return is_ssl()&&$k!==null&&hash_equals($k,(string)$req->get_header('X-ODPC-Key'));
+ },
+ 'callback'=>function($req){
+ global $wpdb;
+ $id=$req['device'];$now=time();
+ $row=odpc_oc_hardware_normalize($req->get_json_params(),$id,$now);
+ if(strlen($req->get_body())>4096||!$row)return new \WP_Error('invalid_hardware','Invalid observation',['status'=>400]);
+ $option='odpc_oc_hardware_'.$id;$lock='odpc_hw_'.md5(DB_NAME.$id);
+ if((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 0)',$lock))!=='1')return new \WP_Error('busy','Retry later',['status'=>409]);
+ try{
+ wp_cache_delete($option,'options');wp_cache_delete('notoptions','options');
+ $old=get_option($option,[]);
+ if(($old['observed']??0)>=$row['observed'])return new \WP_Error('replay','Old observation',['status'=>409]);
+ if(($old['received']??0)>$now-60)return new \WP_Error('rate_limit','Retry later',['status'=>429]);
+ $row['received']=$now;
+ if(!update_option($option,$row,false))return new \WP_Error('storage_failed','Not stored',['status'=>503]);
+ return rest_ensure_response(['accepted'=>true,'publicationApproved'=>false]);
  }finally{$wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));}
  }]);
 });
