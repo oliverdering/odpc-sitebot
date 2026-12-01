@@ -1,0 +1,28 @@
+name: one.control Google OIDC test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/one-control-google-oidc-test.yml']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/502307376498/locations/global/workloadIdentityPools/odpc-github/providers/odpc-sitebot
+          service_account: one-control-automation-agent@odpc-286117.iam.gserviceaccount.com
+          token_format: access_token
+        id: auth
+      - name: Read Cloud Monitoring metric descriptors
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          curl --silent --show-error --fail --output /dev/null --write-out 'Monitoring API HTTP %{http_code}\n' -H "Authorization: Bearer $ACCESS_TOKEN" 'https://monitoring.googleapis.com/v3/projects/odpc-286117/metricDescriptors?pageSize=1'
