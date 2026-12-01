@@ -242,7 +242,7 @@ add_filter('the_content',function($content){
     if(isset($r['expires'])){$days=(int)floor(((int)$r['expires']-$now)/DAY_IN_SECONDS);$label=$days<0?'Abgelaufen':($days<14?'Warnung: ':'Gültig: ').$days.' Tage Restlaufzeit';}
     else $label='TLS-Prüfung nicht erfolgreich';
    }
-   $html.='<p>'.esc_html($host.' · '.$label).'</p>';
+   $html.='<p>'.esc_html($host.' · '.$label.($seen>0&&$seen<=$now?' · Messung '.wp_date('d.m.Y H:i',$seen).' Uhr':'')).'</p>';
   }
   $html.='</details>';
   $anchor='<small>powered by odpc.de</small>';
@@ -568,7 +568,7 @@ add_filter('the_content',function($content){
   $r=$rows[$host]??[];$t=(int)($r['observed']??0);
   $labels=['address_found'=>'Adresse gefunden','alias_only'=>'Alias gefunden; Adresse nicht bestätigt','no_address_observed'=>'Keine Adresse beobachtet','query_unavailable'=>'Abfrage nicht verfügbar'];
   $label=$t>0&&$t<=$now&&$now-$t<=7200?($labels[$r['status']??'']??'Unbekannt'):'Keine aktuellen Messwerte';
-  $html.='<li>'.esc_html($host.' — '.$label).'</li>';
+  $html.='<li>'.esc_html($host.' — '.$label.($t>0&&$t<=$now?' · Messung '.wp_date('d.m.Y H:i',$t).' Uhr':'')).'</li>';
  }
  $html.='</ul><p>Lokale DNS-Abfrage; keine Aussage über weltweite DNS-Verfügbarkeit.</p></details>';
  return str_replace('<small>powered by odpc.de</small>',$html.'<small>powered by odpc.de</small>',$content);
