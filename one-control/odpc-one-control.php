@@ -99,7 +99,14 @@ add_filter('the_content',function($content){
  $signals=(array)get_option('odpc_oc_signals',[]);
  $github='Keine aktuellen Statusdaten';
  foreach($signals as $s){if(($s['name']??'')==='GitHub'&&time()-(int)($s['observed']??0)<900){$github=(string)($s['description']??'Unbekannt');break;}}
+ $google=get_option('odpc_oc_google_service_report',[]);
+ if(is_array($google)&&isset($google['observed'],$google['start'],$google['end'],$google['sc'],$google['ga4'])&&is_numeric($google['observed'])&&$google['observed']<=time()&&$google['observed']>time()-3*DAY_IN_SECONDS){
+  $google_status='GA4 und Search Console verbunden · Letzter Import: '.wp_date('d.m.Y H:i',(int)$google['observed']).' Uhr · Messwerte derzeit privat';
+ }else{
+  $google_status='Noch keine aktuellen Google-Importdaten vorhanden';
+ }
  $modules=[
+ 'Google Analytics & SEO'=>$google_status,
  'Hosting & Cloud'=>'WordPress-Laufzeit: erreichbar · Live-Abfrage '.wp_date('H:i:s').' Uhr',
  'Software & Sicherheit'=>count($active).' aktive reguläre Plugins · Sicherheitsdetails nicht öffentlich',
  'GitHub & Automatisierung'=>'GitHub-Dienststatus: '.$github.' · Repository-Deploymentdaten noch nicht verbunden'
