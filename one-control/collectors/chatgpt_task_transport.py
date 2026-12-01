@@ -23,16 +23,14 @@ def validate(raw):
             raise ValueError("Invalid task entry")
     return raw
 
-def load_drive_snapshot(file_id, credentials_json):
+def load_drive_snapshot(file_id):
     """Read an explicitly shared private file with read-only Drive OAuth."""
     import re
     if not re.fullmatch(r"[A-Za-z0-9_-]{10,128}", file_id):
         raise ValueError("Invalid Drive file ID")
-    from google.oauth2 import service_account
+    import google.auth
     from google.auth.transport.requests import AuthorizedSession
-    credentials = service_account.Credentials.from_service_account_info(
-        json.loads(credentials_json),
-        scopes=["https://www.googleapis.com/auth/drive.readonly"])
+    credentials, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/drive.readonly"])
     response = AuthorizedSession(credentials).get(
         "https://www.googleapis.com/drive/v3/files/" + file_id,
         params={"alt": "media"}, timeout=15)
@@ -43,14 +41,13 @@ def load_drive_snapshot(file_id, credentials_json):
 
 def main():
     file_id = os.environ["ODPC_CHATGPT_DRIVE_FILE_ID"]
-    credentials_json = os.environ["ODPC_CHATGPT_DRIVE_CREDENTIALS"]
     target = os.environ.get("ODPC_CHATGPT_TARGET", "https://odpc.de")
     username = os.environ["ODPC_CHATGPT_WP_USER"]
     password = os.environ["ODPC_CHATGPT_WP_APP_PASSWORD"]
     if not target.startswith("https://"):
         raise ValueError("HTTPS required")
     import base64
-    payload = load_drive_snapshot(file_id, credentials_json)
+    payload = load_drive_snapshot(file_id)
     auth = base64.b64encode((username + ":" + password).encode()).decode()
     request = urllib.request.Request(
         target.rstrip("/") + "/wp-json/one-control/v1/admin-chatgpt-tasks",
