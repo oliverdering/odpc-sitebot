@@ -70,7 +70,7 @@ jobs:
           print(json.dumps({"backupReadiness": {"state": backup["state"], "restoreVerified": False}}))
           schedule = data.get("backupSchedule")
           if schedule is None:
-              print("Backup schedule diagnostics not yet deployed")
+              raise SystemExit("Backup schedule diagnostics missing")
           else:
               if not isinstance(schedule, dict) or any(not isinstance(schedule.get(k), dict) or any(type(schedule[k].get(f)) is not bool for f in ("scheduled","overdue")) for k in ("files","database")):
                   raise SystemExit("Invalid backup schedule diagnostics")
@@ -94,7 +94,7 @@ jobs:
 
           PY
   storage-readiness:
-    if: github.event_name != 'schedule'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
