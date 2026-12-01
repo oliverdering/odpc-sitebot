@@ -1,0 +1,30 @@
+name: one.control private ChatGPT task transport
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 9 * * *'
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate configured secrets
+        env:
+          SOURCE: ${{ secrets.ODPC_CHATGPT_SNAPSHOT_URL }}
+          TOKEN: ${{ secrets.ODPC_CHATGPT_SOURCE_TOKEN }}
+          USER: ${{ secrets.ODPC_CHATGPT_WP_USER }}
+          PASSWORD: ${{ secrets.ODPC_CHATGPT_WP_APP_PASSWORD }}
+        run: |
+          test -n "$SOURCE" && test -n "$TOKEN" && test -n "$USER" && test -n "$PASSWORD" || { echo 'Missing private transport configuration'; exit 1; }
+      - name: Import verified private snapshot
+        env:
+          ODPC_CHATGPT_SNAPSHOT_URL: ${{ secrets.ODPC_CHATGPT_SNAPSHOT_URL }}
+          ODPC_CHATGPT_SOURCE_TOKEN: ${{ secrets.ODPC_CHATGPT_SOURCE_TOKEN }}
+          ODPC_CHATGPT_WP_USER: ${{ secrets.ODPC_CHATGPT_WP_USER }}
+          ODPC_CHATGPT_WP_APP_PASSWORD: ${{ secrets.ODPC_CHATGPT_WP_APP_PASSWORD }}
+        run: python3 one-control/collectors/chatgpt_task_transport.py
