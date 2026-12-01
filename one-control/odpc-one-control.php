@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.2.0
+ * Version: 0.2.1
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -218,6 +218,7 @@ add_filter('the_content',function($content){
    'callback'=>function($req){
     $agent=$req['agent'];$agents=odpc_oc_gateway_agents();$p=$req->get_json_params();$now=time();
     $bad=function(){return new \WP_Error('invalid_metric','Invalid observation',['status'=>400]);};
+    if($agent==='lee'&&is_array($p)&&($p['metricType']??null)==='balance')return odpc_oc_store_balance($p,strlen($req->get_body()),$now);
     if(strlen($req->get_body())>4096||!is_array($p)||($p['schemaVersion']??null)!==1||($p['agent']??null)!==$agent||($p['provider']??null)!==$agents[$agent]||($p['metricType']??null)!=='quota'||($p['unit']??null)!=='percent'||($p['status']??null)!=='ok')return $bad();
     foreach(['product','plan','window','source'] as $k){if(!isset($p[$k])||!is_string($p[$k])||!preg_match('/^[a-zA-Z0-9 ._\/-]{1,80}$/D',$p[$k]))return $bad();}
     $v=$p['remainingPercent']??null;
@@ -320,3 +321,40 @@ add_filter('the_content',function($content){
  $css='<style>.odpc-oc{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}.odpc-oc details{min-width:0}.odpc-oc summary{min-height:44px;padding:10px 0;box-sizing:border-box}.odpc-oc summary:focus-visible,.odpc-oc a:focus-visible{outline:2px solid #38bdf8;outline-offset:3px}.odpc-oc svg{display:block;max-width:100%;height:auto}@media(max-width:480px){.odpc-oc{padding:10px}.odpc-oc details{padding:8px}}</style>';
  return str_replace('<section class="odpc-oc">','<section class="odpc-oc">'.$css,$content);
 },10004);
+
+function odpc_oc_store_balance($p,$size,$now){
+ $bad=new \WP_Error('invalid_metric','Invalid balance observation',['status'=>400]);
+ if($size>4096||($p['schemaVersion']??null)!==1||($p['agent']??null)!=='lee'||($p['provider']??null)!=='DeepSeek'||($p['product']??null)!=='DeepSeek API'||($p['source']??null)!=='DeepSeek API'||!is_bool($p['available']??null))return $bad;
+ $stamp=$p['observedAt']??null;
+ if(!is_string($stamp)||!preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/D',$stamp))return $bad;
+ $t=strtotime($stamp);
+ if(!$t||gmdate('Y-m-d\TH:i:s\Z',$t)!==$stamp||$t>$now||$now-$t>900)return $bad;
+ $entries=$p['balances']??null;
+ if(!is_array($entries)||count($entries)<1||count($entries)>2)return $bad;
+ $rows=[];
+ foreach($entries as $entry){
+  if(!is_array($entry))return $bad;
+  $currency=$entry['currency']??null;
+  if(!in_array($currency,['USD','CNY'],true)||isset($rows[$currency]))return $bad;
+  $row=['currency'=>$currency];
+  foreach(['total_balance','granted_balance','topped_up_balance'] as $field){
+   $v=$entry[$field]??null;
+   if(!is_string($v)||!preg_match('/^\d{1,10}(?:\.\d{1,8})?$/D',$v)||(float)$v>1000000000)return $bad;
+   $row[$field]=$v;
+  }
+  $rows[$currency]=$row;
+ }
+ global $wpdb;
+ $option='odpc_oc_metric_lee_balance';
+ $lock='odpc_oc_'.substr(hash('sha256',$wpdb->options.':lee'),0,40);
+ if((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 2)',$lock))!=='1')return new \WP_Error('busy','Retry later',['status'=>503]);
+ try{
+  wp_cache_delete($option,'options');wp_cache_delete('notoptions','options');
+  $old=get_option($option,[]);
+  if((int)($old['observedAt']??0)>=$t)return new \WP_Error('replay','Duplicate observation',['status'=>409]);
+  if($now-(int)($old['receivedAt']??0)<30)return new \WP_Error('rate_limit','Retry later',['status'=>429]);
+  $row=['schemaVersion'=>1,'agent'=>'lee','provider'=>'DeepSeek','metricType'=>'balance','product'=>'DeepSeek API','source'=>'DeepSeek API','available'=>$p['available'],'balances'=>array_values($rows),'observedAt'=>$t,'receivedAt'=>$now,'publicationApproved'=>false];
+  if(!update_option($option,$row,false))return new \WP_Error('storage_failed','Observation not stored',['status'=>503]);
+  return rest_ensure_response(['accepted'=>true,'publicationApproved'=>false]);
+ }finally{$wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));}
+}
