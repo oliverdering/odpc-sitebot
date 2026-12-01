@@ -64,6 +64,11 @@ jobs:
           print(json.dumps({"taskSnapshotReadiness": {k: task_flags[k] for k in ("present", "fresh")}}))
           check("/one-control/v1/admin-chatgpt-tasks", "POST", True, (403,))
           print("PASS read-only monitor cannot import tasks")
+          backup = data.get("backupReadiness")
+          if not isinstance(backup, dict) or backup.get("state") not in ("unknown","reported_error","reported_success","stale") or backup.get("restoreVerified") is not False:
+              raise SystemExit("Backup diagnostics unavailable or invalid")
+          print(json.dumps({"backupReadiness": {"state": backup["state"], "restoreVerified": False}}))
+
           from datetime import datetime, timezone
           now = datetime.now(timezone.utc).timestamp()
           for name, row in data["snapshots"].items():
