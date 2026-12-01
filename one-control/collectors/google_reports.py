@@ -41,8 +41,12 @@ def analytics_summary(data):
 def collect():
     from google.oauth2 import service_account
     from google.auth.transport.requests import AuthorizedSession
+    try:
+        info = json.loads(os.environ["GOOGLE_REPORTS_CREDENTIALS"])
+    except json.JSONDecodeError:
+        raise ValueError("Invalid Google credentials JSON in GitHub secret") from None
     credentials = service_account.Credentials.from_service_account_info(
-        json.loads(os.environ["GOOGLE_REPORTS_CREDENTIALS"]),
+        info,
         scopes=["https://www.googleapis.com/auth/analytics.readonly",
                 "https://www.googleapis.com/auth/webmasters.readonly"])
     session = AuthorizedSession(credentials)
@@ -60,7 +64,10 @@ def collect():
         response = session.post(url, json=body, timeout=30, allow_redirects=False)
         if response.status_code != 200:
             raise RuntimeError("Google report HTTP " + str(response.status_code))
-        return response.json()
+        try:
+            return response.json()
+        except ValueError:
+            raise RuntimeError("Google API returned invalid JSON: " + ("Search Console" if "searchconsole" in url else "GA4")) from None
     sc = search_summary(post("https://searchconsole.googleapis.com/webmasters/v3/sites/" +
         quote(site, safe="") + "/searchAnalytics/query", dict(dates, rowLimit=1)))
     ga = analytics_summary(post("https://analyticsdata.googleapis.com/v1beta/properties/" +
@@ -77,7 +84,10 @@ def publish(report):
         json=report, headers={"X-ODPC-Key":key}, timeout=30, allow_redirects=False)
     if response.status_code != 200:
         raise RuntimeError("Import HTTP " + str(response.status_code))
-    result = response.json()
+    try:
+        result = response.json()
+    except ValueError:
+        raise RuntimeError("WordPress import returned invalid JSON") from None
     if result.get("accepted") is not True or result.get("publicationApproved") is not False:
         raise RuntimeError("Import not confirmed")
 
