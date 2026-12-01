@@ -1061,6 +1061,21 @@ add_filter('the_content',function($content){
      $next=wp_next_scheduled($hook);
      $data['backupSchedule'][$kind]=['scheduled'=>$next!==false,'overdue'=>$next!==false&&$next<time()-3600];
     }
+    $backupServices=get_option('updraft_service',[]);
+    $backupServices=is_array($backupServices)?$backupServices:[$backupServices];
+    $allowedIntervals=['manual','hourly','every2hours','every4hours','every8hours','every12hours','daily','weekly','fortnightly','monthly'];
+    $data['backupConfiguration']=['pluginLoaded'=>class_exists('UpdraftPlus',false),'remoteDestinationConfigured'=>false];
+    foreach($backupServices as $service){
+     if(is_string($service)&&$service!==''&&$service!=='none')$data['backupConfiguration']['remoteDestinationConfigured']=true;
+    }
+    foreach(['files'=>'updraft_interval','database'=>'updraft_interval_database'] as $kind=>$option){
+     $interval=get_option($option,null);
+     $data['backupConfiguration'][$kind]=in_array($interval,$allowedIntervals,true)?$interval:'unknown';
+    }
+    foreach(['filesRetention'=>'updraft_retain','databaseRetention'=>'updraft_retain_db'] as $kind=>$option){
+     $value=get_option($option,null);
+     $data['backupConfiguration'][$kind]=is_numeric($value)&&(int)$value>=0&&(int)$value<=10000?(int)$value:null;
+    }
     $data['backupScheduleReadiness']=[
      'filesScheduled'=>(bool)wp_next_scheduled('updraft_backup'),
      'databaseScheduled'=>(bool)wp_next_scheduled('updraft_backup_database')
