@@ -1,0 +1,28 @@
+name: one.control collector readiness
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate collector runtime
+        run: python3 -m unittest discover -s one-control/collectors -p 'test_*.py'
+      - name: Check configured gateway credentials
+        env:
+          ODPC_OC_KEY_OXANA_CODEX: ${{ secrets.ODPC_OC_KEY_OXANA_CODEX }}
+          ODPC_OC_KEY_CLAUDE: ${{ secrets.ODPC_OC_KEY_CLAUDE }}
+          ODPC_OC_KEY_CLAIRE: ${{ secrets.ODPC_OC_KEY_CLAIRE }}
+          ODPC_OC_KEY_LEE: ${{ secrets.ODPC_OC_KEY_LEE }}
+          ODPC_OC_KEY_MONKEY: ${{ secrets.ODPC_OC_KEY_MONKEY }}
+          ODPC_OC_KEY_OXANA_WORK: ${{ secrets.ODPC_OC_KEY_OXANA_WORK }}
+        run: |
+          python3 - <<'PY'
+          import os
+          for agent in ("OXANA_CODEX","CLAUDE","CLAIRE","LEE","MONKEY","OXANA_WORK"):
+              ready = len(os.environ.get("ODPC_OC_KEY_"+agent,"")) >= 32
+              print(agent + ": " + ("configured; not authenticated" if ready else "missing or invalid"))
+          PY
