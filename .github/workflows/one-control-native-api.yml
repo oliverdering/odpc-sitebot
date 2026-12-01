@@ -64,6 +64,10 @@ jobs:
           print(json.dumps({"taskSnapshotReadiness": {k: task_flags[k] for k in ("present", "fresh")}}))
           check("/one-control/v1/admin-chatgpt-tasks", "POST", True, (403,))
           print("PASS read-only monitor cannot import tasks")
+          for agent in ("oxana-codex","oxana-work","claude","claire","lee","monkey","wpvibe"):
+              check("/one-control/v1/metrics/" + agent, "POST", False, (401,403))
+              check("/one-control/v1/metrics/" + agent, "POST", True, (401,403))
+          print("PASS all seven metrics routes reject anonymous and read-only monitor writes")
           backup = data.get("backupReadiness")
           if not isinstance(backup, dict) or backup.get("state") not in ("unknown","reported_error","reported_success","stale") or backup.get("restoreVerified") is not False:
               raise SystemExit("Backup diagnostics unavailable or invalid")
