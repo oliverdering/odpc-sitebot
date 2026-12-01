@@ -1,0 +1,20 @@
+name: one.control provision Google import key
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  provision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m py_compile scripts/provision_one_control_google_key.py
+      - run: python3 -m pip install 'paramiko>=3.4,<5'
+      - name: Provision dedicated server key file
+        env:
+          ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
+          ODPC_OC_GOOGLE_IMPORT_KEY: ${{ secrets.ODPC_OC_GOOGLE_IMPORT_KEY }}
+        run: python3 scripts/provision_one_control_google_key.py
