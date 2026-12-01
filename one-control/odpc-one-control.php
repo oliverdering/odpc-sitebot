@@ -1030,6 +1030,11 @@ add_filter('the_content',function($content){
      $value=get_option($option,[]);
      $data['snapshots'][$name]=is_array($value)?$value:[];
     }
+    $data['agentKeyReadiness']=[];
+    foreach(['OXANA_CODEX','OXANA_WORK','CLAUDE','CLAIRE','LEE','MONKEY'] as $agent){
+     $key=getenv('ODPC_OC_KEY_'.$agent);
+     $data['agentKeyReadiness'][$agent]=is_string($key)&&strlen($key)>=32;
+    }
     $response=new \WP_REST_Response($data,200);
     $response->header('Cache-Control','private, no-store, max-age=0');
     return $response;
