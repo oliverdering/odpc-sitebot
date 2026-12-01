@@ -121,9 +121,16 @@ add_filter('the_content',function($content){
    $google_status.='</div><small>Aggregierte Messwerte aus Google Analytics 4 und Google Search Console; keine Echtzeitdaten.</small>';
   }
  }
+ $fs=get_option('odpc_oc_fs_snapshot',[]);
+ $ft=$fs['observed']??0;
+ $hosting_status='WordPress-Seite generiert: '.wp_date('H:i:s').' Uhr (keine unabhängige Verfügbarkeitsmessung).';
+ if(is_int($ft)&&$ft>0&&$ft<=time()&&odpc_oc_fs_normalize($fs['total']??null,$fs['free']??null,$ft)!==null){
+  $hosting_status.=' Dateisystem-Monitoring: '.(time()-$ft<=3600?'Aktuell':'Veraltet').' · Messzeitpunkt '.wp_date('d.m.Y H:i:s',$ft).' Uhr.';
+ }else{$hosting_status.=' Dateisystem-Monitoring: keine validierte Messung.';}
+ $hosting_status.=' Speicherwerte und technische Details nur im Administrationsbereich.';
  $modules=[
  'Google Analytics & SEO'=>$google_status,
- 'Hosting & Cloud'=>'WordPress-Laufzeit: erreichbar · Live-Abfrage '.wp_date('H:i:s').' Uhr',
+ 'Hosting & Cloud'=>$hosting_status,
  'Software & Sicherheit'=>count($active).' aktive reguläre Plugins · Sicherheitsdetails nicht öffentlich',
  'GitHub & Automatisierung'=>'GitHub-Dienststatus: '.$github.' · Repository-Deploymentdaten noch nicht verbunden'
  ];
@@ -161,13 +168,13 @@ add_filter('the_content',function($content){
  if(!is_page(3866)||!in_the_loop()||!is_main_query()||strpos($content,'class="odpc-oc"')===false)return $content;
  $g=get_option('odpc_oc_gh_summary',[]);
  $label='Repository-Workflowdaten: keine aktuellen Daten';
- if(isset($g['counts'],$g['observed'])&&time()-$g['observed']<900){
+ if(isset($g['counts'],$g['observed'])&&$g['observed']<=time()&&time()-$g['observed']<900){
  $n=$g['counts'];$label=sprintf('Letzte %d Workflow-Läufe (main): %d erfolgreich · %d fehlgeschlagen · %d laufend/wartend · %d sonstige',array_sum($n),$n['success'],$n['failure'],$n['pending'],$n['other']);
  if(!empty($g['latest']['id']))$label.=' · one.control Deployment: '.$g['latest']['status'];
  $label.=' · Stand '.wp_date('H:i:s',$g['observed']);
  }
  $html='<div class="oc-task-monitor"><p>'.esc_html($label).'</p>';
- if(isset($g['runs'])&&is_array($g['runs'])&&isset($g['observed'])&&time()-(int)$g['observed']<900){
+ if(isset($g['runs'])&&is_array($g['runs'])&&isset($g['observed'])&&(int)$g['observed']<=time()&&time()-(int)$g['observed']<900){
   $states=['success'=>'Erfolgreich','failure'=>'Fehlgeschlagen','pending'=>'Läuft / wartet','other'=>'Sonstiger Status'];
   $html.='<ul class="oc-task-list" style="list-style:none;padding:0;margin:8px 0">';
   foreach(array_slice($g['runs'],0,10) as $run){
