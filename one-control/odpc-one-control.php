@@ -1136,18 +1136,31 @@ add_filter('the_content',function($content){
    'methods'=>'POST',
    'permission_callback'=>function(){return is_ssl()&&current_user_can('manage_options');},
    'callback'=>function($request){
+    if(strlen($request->get_body())>65536)return new \WP_Error('invalid_tasks','Payload too large',['status'=>413]);
     $p=$request->get_json_params();
     if(!is_array($p)||($p['schemaVersion']??null)!==1||($p['source']??'')!=='ChatGPT Automations'||!is_array($p['tasks']??null)||count($p['tasks'])>100)
      return new \WP_Error('invalid_tasks','Verified ChatGPT automation snapshot required',['status'=>400]);
     $observed=$p['observedAt']??null;$ts=is_string($observed)?strtotime($observed):false;
-    if(!$ts||$ts>time()+60||time()-$ts>900)return new \WP_Error('stale_tasks','Current observation required',['status'=>400]);
-    $items=[];$states=['scheduled','completed','failed','running','disabled','unknown'];
+    if(!$ts||$ts>time()||time()-$ts>900)return new \WP_Error('stale_tasks','Current observation required',['status'=>400]);
+    $items=[];$seen=[];$states=['scheduled','completed','failed','running','disabled','unknown'];
     foreach($p['tasks'] as $t){
      if(!is_array($t)||!is_string($t['id']??null)||!preg_match('/^[a-zA-Z0-9_-]{8,100}$/',$t['id'])||!is_string($t['title']??null)||mb_strlen($t['title'])>160||!in_array($t['status']??null,$states,true))return new \WP_Error('invalid_task','Invalid task record',['status'=>400]);
+     if(isset($seen[$t['id']]))return new \WP_Error('invalid_task','Duplicate task ID',['status'=>400]);
+     $seen[$t['id']]=true;
      $items[]=['id'=>$t['id'],'title'=>sanitize_text_field($t['title']),'status'=>$t['status'],'lastRun'=>is_string($t['lastRun']??null)?sanitize_text_field($t['lastRun']):null,'nextRun'=>is_string($t['nextRun']??null)?sanitize_text_field($t['nextRun']):null];
     }
-    update_option('odpc_oc_private_chatgpt_tasks',['observed'=>$ts,'tasks'=>$items],false);
-    return rest_ensure_response(['accepted'=>true,'publicationApproved'=>false,'count'=>count($items)]);
+    global $wpdb;
+    $lock='odpc_oc_'.substr(hash('sha256',$wpdb->options.':chatgpt_tasks'),0,40);
+    if((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 2)',$lock))!=='1')return new \WP_Error('busy','Retry later',['status'=>503]);
+    try{
+     wp_cache_delete('odpc_oc_private_chatgpt_tasks','options');wp_cache_delete('notoptions','options');
+     $old=get_option('odpc_oc_private_chatgpt_tasks',[]);
+     if((int)($old['observed']??0)>=$ts)return new \WP_Error('replay','Duplicate or older snapshot',['status'=>409]);
+     if(!update_option('odpc_oc_private_chatgpt_tasks',['observed'=>$ts,'tasks'=>$items],false))return new \WP_Error('storage_failed','Snapshot not stored',['status'=>503]);
+     $response=new \WP_REST_Response(['accepted'=>true,'publicationApproved'=>false,'count'=>count($items)],200);
+     $response->header('Cache-Control','private, no-store, max-age=0');
+     return $response;
+    }finally{$wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));}
    }
   ]);
  });
