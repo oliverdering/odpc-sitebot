@@ -5,11 +5,11 @@ from datetime import datetime, timezone
 def normalize(profile, observed_at):
     if not isinstance(profile, dict) or not isinstance(profile.get("usage"), str):
         raise ValueError("Usage unavailable")
-    match = re.fullmatch(r"Usage: (\d{1,9}) of (\d{1,9}) calls used in the current rolling 24-hour window \((\d{1,9}) remaining\)\. Details: https://mcp\.wpvibe\.ai/account", profile["usage"])
+    match = re.match(r"Usage: (\d{1,9}) of (\d{1,9}) calls used in the current rolling 24-hour window \((\d{1,9}) remaining\)\. Details: https://mcp\.wpvibe\.ai/account(?=\s|$)", profile["usage"])
     if not match:
         raise ValueError("Unsupported usage format")
     used, limit, remaining = map(int, match.groups())
-    if limit <= 0 or used + remaining != limit:
+    if limit <= 0 or remaining != max(0, limit - used):
         raise ValueError("Inconsistent usage")
     if not isinstance(observed_at, datetime) or observed_at.tzinfo is None:
         raise ValueError("Observation timestamp required")
