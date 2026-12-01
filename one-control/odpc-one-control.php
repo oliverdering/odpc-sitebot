@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.3.2
+ * Version: 0.3.3
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -443,13 +443,14 @@ function odpc_oc_private_agents($now){
  if(!current_user_can('manage_options'))return '';
  $html='<h2>KI-Agenten – private Messwerte</h2><table class="widefat striped"><thead><tr><th>Agent</th><th>Fenster</th><th>Verbleibend</th><th>Stand</th></tr></thead><tbody>';
  foreach(odpc_oc_gateway_agents() as $agent=>$provider){
- if($agent==='wpvibe')continue;
+ if(in_array($agent,['wpvibe','oxana-work'],true))continue;
+ $label=odpc_oc_quota_label($agent,$provider);
  foreach(['5h','7d','monthly'] as $window){
  $r=get_option('odpc_oc_metric_'.str_replace('-','_',$agent).'_'.$window,[]);
  $t=(int)($r['observedAt']??0);$v=$r['remainingPercent']??null;
  $valid=$t>0&&$t<=$now&&is_numeric($v)&&is_finite((float)$v)&&$v>=0&&$v<=100;
  $fresh=$valid&&$now-$t<=5400&&(int)($r['resetAt']??0)>$now;
- $html.='<tr><td>'.esc_html($agent.' / '.$provider).'</td><td>'.esc_html($window).'</td><td>'.esc_html($fresh?number_format_i18n($v,1).' %':($valid?'Veraltet':'Keine Messwerte')).'</td><td>'.esc_html($valid?wp_date('d.m.Y H:i',$t):'—').'</td></tr>';
+ $html.='<tr><td>'.esc_html($label).'</td><td>'.esc_html($window).'</td><td>'.esc_html($fresh?number_format_i18n($v,1).' %':($valid?'Veraltet':'Keine Messwerte')).'</td><td>'.esc_html($valid?wp_date('d.m.Y H:i',$t):'—').'</td></tr>';
  }
  }
  return $html.'</tbody></table>';
@@ -733,3 +734,5 @@ function odpc_oc_hardware_view($now){
  }
  return $html.($count?'':'<p>Keine autorisierten Geräte konfiguriert.</p>');
 }
+
+function odpc_oc_quota_label($agent,$provider){return $agent==='oxana-codex'?'Oxana – Work / Codex (gemeinsamer Pool)':$agent.' / '.$provider;}
