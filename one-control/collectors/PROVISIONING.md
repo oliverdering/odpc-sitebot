@@ -17,3 +17,11 @@ Run publish_metric.py with an actual, authorized, fresh observation via stdin. N
 Rotate individual keys on suspected exposure. Revoke the old key in the server runtime and update only the corresponding collector. Do not publish private usage data without explicit approval.
 
 No subscription upgrade or permanent private PC is required by this provisioning procedure. Actual provider access remains a separate prerequisite.
+
+## Production provisioning gate
+
+The gateway resolves a runtime environment variable first and an administrator-defined protected PHP constant second. Private diagnostics report only whether the effective key resolves; they never return its value.
+
+Before provisioning, verify the hosting document-root mappings for all domains sharing the account. A successful PHP read of a temporary nonsecret file outside the primary document root is not sufficient proof of isolation. Ambiguous HTTP responses or unverified mappings block file-based secret provisioning. Do not create a secret file in that location until isolation is established.
+
+Use existing authorized secret storage only. GitHub repository secrets are appropriate for authorized CI collectors, not a substitute for server-side configuration. Provision each collector separately, and do not give a read-only monitoring identity write access. WPVibe requires its own independent ODPC_OC_KEY_WPVIBE if its gateway route is used. No billing activation or new paid service is required by this design.
