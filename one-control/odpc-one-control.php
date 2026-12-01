@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.2.3
+ * Version: 0.2.4
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -380,6 +380,12 @@ function odpc_oc_store_wpvibe($p,$size,$now){
  if($now-(int)($old['receivedAt']??0)<30)return new \WP_Error('rate_limit','Retry later',['status'=>429]);
  $row=['schemaVersion'=>1,'agent'=>'wpvibe','provider'=>'WPVibe','metricType'=>'quota','unit'=>'calls','window'=>'rolling24h','used'=>$p['used'],'limit'=>$p['limit'],'remaining'=>$p['remaining'],'remainingPercent'=>100*$p['remaining']/$p['limit'],'observedAt'=>$t,'receivedAt'=>$now,'source'=>'WPVibe get_profile','status'=>'ok','publicationApproved'=>false];
  if(!update_option($option,$row,false))return new \WP_Error('storage_failed','Observation not stored',['status'=>503]);
+ $history=get_option('odpc_oc_wpvibe_history',[]);
+ if(!is_array($history))$history=[];
+ $history=array_values(array_filter($history,function($v)use($now){return is_array($v)&&isset($v['observedAt'])&&$v['observedAt']>=$now-7*86400&&$v['observedAt']<=$now;}));
+ $history[]=['observedAt'=>$t,'used'=>$row['used'],'limit'=>$row['limit'],'remaining'=>$row['remaining']];
+ update_option('odpc_oc_wpvibe_history',array_slice($history,-168),false);
+
  return rest_ensure_response(['accepted'=>true,'publicationApproved'=>false]);
  }finally{$wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));}
 }
@@ -389,7 +395,7 @@ add_action('admin_menu',function(){
  $r=get_option('odpc_oc_metric_wpvibe_calls',[]);
  $t=(int)($r['observedAt']??0);$now=time();
  $label='Keine aktuellen Messwerte';
- if($t>0&&$t<=$now&&$now-$t<=900&&isset($r['used'],$r['limit'],$r['remaining']))$label=sprintf('%d von %d Aufrufen verbraucht; %d verbleibend. Stand %s',$r['used'],$r['limit'],$r['remaining'],wp_date('d.m.Y H:i:s',$t));
+ if($t>0&&$t<=$now&&$now-$t<=5400&&isset($r['used'],$r['limit'],$r['remaining']))$label=sprintf('%d von %d Aufrufen verbraucht; %d verbleibend. Stand %s',$r['used'],$r['limit'],$r['remaining'],wp_date('d.m.Y H:i:s',$t));
  echo '<div class="wrap"><h1>one.control Schnittstellen</h1><h2>WPVibe</h2><p>'.esc_html($label).'</p><p>Rollierende 24 Stunden; kein fester Reset-Zeitpunkt.</p></div>';
  });
 });
