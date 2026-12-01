@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.2.2
+ * Version: 0.2.3
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -392,4 +392,12 @@ add_action('admin_menu',function(){
  if($t>0&&$t<=$now&&$now-$t<=900&&isset($r['used'],$r['limit'],$r['remaining']))$label=sprintf('%d von %d Aufrufen verbraucht; %d verbleibend. Stand %s',$r['used'],$r['limit'],$r['remaining'],wp_date('d.m.Y H:i:s',$t));
  echo '<div class="wrap"><h1>one.control Schnittstellen</h1><h2>WPVibe</h2><p>'.esc_html($label).'</p><p>Rollierende 24 Stunden; kein fester Reset-Zeitpunkt.</p></div>';
  });
+});
+
+add_action('rest_api_init',function(){
+ register_rest_route('one-control/v1','/admin-import/wpvibe',[
+ 'methods'=>'POST',
+ 'permission_callback'=>function(){return is_ssl()&&current_user_can('manage_options');},
+ 'callback'=>function($req){return odpc_oc_store_wpvibe($req->get_json_params(),strlen($req->get_body()),time());}
+ ]);
 });
