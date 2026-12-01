@@ -47,6 +47,10 @@ def deploy(sftp):
                 html = page("one-control")
                 if b'class="odpc-oc"' not in html:
                     raise RuntimeError("Dashboard marker missing")
+                # Verify the actual public response contains the newly deployed UI,
+                # not just an old cached dashboard or an unrelated plugin version.
+                if b'oc-card-grid' in data and (b'oc-card-grid' not in html or b'KI-Agenten &amp; Kontingente' not in html and b'KI-Agenten & Kontingente' not in html):
+                    raise RuntimeError("Public logo-card dashboard is stale or missing")
                 with sftp.open(TARGET, "rb") as f:
                     installed = f.read()
                 if installed != data:
