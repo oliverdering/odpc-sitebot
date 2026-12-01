@@ -601,9 +601,16 @@ add_action('rest_api_init',function(){
  if(strlen($req->get_body())>32768||!is_array($p)||!isset($p['items'])||!is_array($p['items'])||count($p['items'])>100||($p['replaceAll']??null)!==true)return new \WP_Error('invalid_costs','Explicit replacement required',['status'=>400]);
  $rows=[];
  foreach($p['items'] as $item){$r=odpc_oc_cost_normalize($item);if(!$r||isset($rows[$r['id']]))return new \WP_Error('invalid_costs','Invalid or duplicate cost',['status'=>400]);$rows[$r['id']]=$r;}
+ global $wpdb;
+ $lock='odpc_oc_costs_'.md5(DB_NAME);
+ if((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 0)',$lock))!=='1')return new \WP_Error('busy','Retry later',['status'=>409]);
+ try{
+ wp_cache_delete('odpc_oc_private_costs','options');
+ wp_cache_delete('notoptions','options');
  $value=['observed'=>time(),'items'=>array_values($rows)];
  if(!update_option('odpc_oc_private_costs',$value,false)&&get_option('odpc_oc_private_costs')!==$value)return new \WP_Error('storage_failed','Not stored',['status'=>503]);
  return rest_ensure_response(['accepted'=>true,'count'=>count($rows),'publicationApproved'=>false]);
+ }finally{$wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));}
  }]);
 });
 function odpc_oc_cost_totals($rows){
