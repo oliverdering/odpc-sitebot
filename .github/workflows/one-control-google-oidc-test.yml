@@ -51,3 +51,44 @@ jobs:
                   seen.add(token)
                   params['pageToken'] = token
           PY
+
+      - name: Read actual Gemini time series
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          from datetime import datetime, timedelta, timezone
+          end = datetime.now(timezone.utc)
+          start = end - timedelta(days=7)
+          base = 'https://monitoring.googleapis.com/v3/projects/odpc-286117/timeSeries'
+          prefix = 'generativelanguage.googleapis.com/'
+          metrics = [prefix + 'generate_content_usage_output_token_count']
+          for tier in ('free_tier', 'paid_tier_2', 'paid_tier_3'):
+              for measure in ('requests', 'input_token_count'):
+                  for kind in ('usage', 'limit'):
+                      metrics.append(prefix + 'quota/generate_content_' + tier + '_' + measure + '/' + kind)
+          for metric in metrics:
+              params = {'filter': 'metric.type = "' + metric + '"', 'interval.startTime': start.isoformat(), 'interval.endTime': end.isoformat(), 'view': 'FULL', 'pageSize': 1000}
+              series = points = 0
+              seen = set()
+              while True:
+                  req = urllib.request.Request(base + '?' + urllib.parse.urlencode(params), headers={'Authorization': 'Bearer ' + os.environ['ACCESS_TOKEN']})
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      data = json.load(response)
+                  if data.get('executionErrors'):
+                      raise RuntimeError('Incomplete monitoring response')
+                  for item in data.get('timeSeries', []):
+                      series += 1
+                      points += len(item.get('points', []))
+                      labels = item.get('metric', {}).get('labels', {})
+                      print(json.dumps({'metric': metric, 'labels': {k: v for k, v in labels.items() if k in ('model', 'limit_name', 'method', 'output_modality', 'thinking_enabled')}, 'kind': item.get('metricKind'), 'points': item.get('points', [])[:3], 'pointCount': len(item.get('points', []))}))
+                  token = data.get('nextPageToken')
+                  if not token:
+                      break
+                  if token in seen:
+                      raise RuntimeError('Repeated page token')
+                  seen.add(token)
+                  params['pageToken'] = token
+              print(json.dumps({'metric': metric, 'seriesFragments': series, 'pointCount': points, 'status': 'observed' if points else 'no_data'}))
+          PY
