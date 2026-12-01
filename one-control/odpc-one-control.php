@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.2.1
+ * Version: 0.2.2
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -203,7 +203,7 @@ add_filter('the_content',function($content){
 
  // Versioned quota gateway. Dedicated per-agent secrets supplied via server configuration.
  function odpc_oc_gateway_agents(){
-  return ['oxana-codex'=>'OpenAI','oxana-work'=>'OpenAI','claude'=>'Anthropic','claire'=>'Google','lee'=>'DeepSeek','monkey'=>'Microsoft'];
+  return ['oxana-codex'=>'OpenAI','oxana-work'=>'OpenAI','claude'=>'Anthropic','claire'=>'Google','lee'=>'DeepSeek','monkey'=>'Microsoft','wpvibe'=>'WPVibe'];
  }
  add_action('rest_api_init',function(){
   register_rest_route('one-control/v1','/metrics/(?P<agent>[a-z-]+)',[
@@ -218,6 +218,7 @@ add_filter('the_content',function($content){
    'callback'=>function($req){
     $agent=$req['agent'];$agents=odpc_oc_gateway_agents();$p=$req->get_json_params();$now=time();
     $bad=function(){return new \WP_Error('invalid_metric','Invalid observation',['status'=>400]);};
+    if($agent==='wpvibe')return odpc_oc_store_wpvibe($p,strlen($req->get_body()),$now);
     if($agent==='lee'&&is_array($p)&&($p['metricType']??null)==='balance')return odpc_oc_store_balance($p,strlen($req->get_body()),$now);
     if(strlen($req->get_body())>4096||!is_array($p)||($p['schemaVersion']??null)!==1||($p['agent']??null)!==$agent||($p['provider']??null)!==$agents[$agent]||($p['metricType']??null)!=='quota'||($p['unit']??null)!=='percent'||($p['status']??null)!=='ok')return $bad();
     foreach(['product','plan','window','source'] as $k){if(!isset($p[$k])||!is_string($p[$k])||!preg_match('/^[a-zA-Z0-9 ._\/-]{1,80}$/D',$p[$k]))return $bad();}
@@ -358,3 +359,37 @@ function odpc_oc_store_balance($p,$size,$now){
   return rest_ensure_response(['accepted'=>true,'publicationApproved'=>false]);
  }finally{$wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));}
 }
+
+function odpc_oc_store_wpvibe($p,$size,$now){
+ $bad=new \WP_Error('invalid_metric','Invalid usage observation',['status'=>400]);
+ if($size>4096||!is_array($p)||($p['schemaVersion']??null)!==1||($p['agent']??null)!=='wpvibe'||($p['provider']??null)!=='WPVibe'||($p['metricType']??null)!=='quota'||($p['unit']??null)!=='calls'||($p['window']??null)!=='rolling24h'||($p['source']??null)!=='WPVibe get_profile'||($p['status']??null)!=='ok')return $bad;
+ foreach(['used','limit','remaining'] as $k){if(!is_int($p[$k]??null)||$p[$k]<0||$p[$k]>999999999)return $bad;}
+ if($p['limit']===0||$p['used']+$p['remaining']!==$p['limit'])return $bad;
+ $s=$p['observedAt']??null;
+ if(!is_string($s)||!preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/D',$s))return $bad;
+ $t=strtotime($s);
+ if(!$t||gmdate('Y-m-d\TH:i:s\Z',$t)!==$s||$t>$now||$now-$t>900)return $bad;
+ global $wpdb;
+ $option='odpc_oc_metric_wpvibe_calls';
+ $lock='odpc_oc_'.substr(hash('sha256',$wpdb->options.':wpvibe'),0,40);
+ if((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 2)',$lock))!=='1')return new \WP_Error('busy','Retry later',['status'=>503]);
+ try{
+ wp_cache_delete($option,'options');wp_cache_delete('notoptions','options');
+ $old=get_option($option,[]);
+ if((int)($old['observedAt']??0)>=$t)return new \WP_Error('replay','Duplicate observation',['status'=>409]);
+ if($now-(int)($old['receivedAt']??0)<30)return new \WP_Error('rate_limit','Retry later',['status'=>429]);
+ $row=['schemaVersion'=>1,'agent'=>'wpvibe','provider'=>'WPVibe','metricType'=>'quota','unit'=>'calls','window'=>'rolling24h','used'=>$p['used'],'limit'=>$p['limit'],'remaining'=>$p['remaining'],'remainingPercent'=>100*$p['remaining']/$p['limit'],'observedAt'=>$t,'receivedAt'=>$now,'source'=>'WPVibe get_profile','status'=>'ok','publicationApproved'=>false];
+ if(!update_option($option,$row,false))return new \WP_Error('storage_failed','Observation not stored',['status'=>503]);
+ return rest_ensure_response(['accepted'=>true,'publicationApproved'=>false]);
+ }finally{$wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$lock));}
+}
+add_action('admin_menu',function(){
+ add_management_page('one.control Schnittstellen','one.control Schnittstellen','manage_options','odpc-oc-integrations',function(){
+ if(!current_user_can('manage_options'))return;
+ $r=get_option('odpc_oc_metric_wpvibe_calls',[]);
+ $t=(int)($r['observedAt']??0);$now=time();
+ $label='Keine aktuellen Messwerte';
+ if($t>0&&$t<=$now&&$now-$t<=900&&isset($r['used'],$r['limit'],$r['remaining']))$label=sprintf('%d von %d Aufrufen verbraucht; %d verbleibend. Stand %s',$r['used'],$r['limit'],$r['remaining'],wp_date('d.m.Y H:i:s',$t));
+ echo '<div class="wrap"><h1>one.control Schnittstellen</h1><h2>WPVibe</h2><p>'.esc_html($label).'</p><p>Rollierende 24 Stunden; kein fester Reset-Zeitpunkt.</p></div>';
+ });
+});
