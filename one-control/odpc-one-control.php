@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.3.9
+ * Version: 0.4.0
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -368,6 +368,7 @@ add_action('admin_menu',function(){
  echo odpc_oc_private_agents($now);
  echo odpc_oc_readiness_view($now);
  echo odpc_oc_host_resources_view($now);
+ echo odpc_oc_fs_view($now);
  echo odpc_oc_costs_view();
  echo odpc_oc_hardware_view(time());
  echo '</div>';
@@ -928,3 +929,26 @@ add_filter('the_content',function($content){
    echo '</div>';
   });
  });
+
+ function odpc_oc_fs_normalize($total,$free,$now){
+  foreach([$total,$free] as $v)if((!is_int($v)&&!is_float($v))||!is_finite((float)$v)||$v<0||$v>=PHP_INT_MAX)return null;
+  if($total<=0||$free>$total)return null;
+  return ['total'=>(int)$total,'free'=>(int)$free,'observed'=>$now];
+ }
+ add_action('odpc_oc_poll',function(){
+  if(get_transient('odpc_oc_fs_poll'))return;
+  set_transient('odpc_oc_fs_poll',1,1800);
+  $row=null;
+  if(function_exists('disk_total_space')&&function_exists('disk_free_space')){
+   $row=odpc_oc_fs_normalize(@disk_total_space(ABSPATH),@disk_free_space(ABSPATH),time());
+  }
+  update_option('odpc_oc_fs_snapshot',$row??[],false);
+ },46);
+ function odpc_oc_fs_view($now){
+  if(!current_user_can('manage_options'))return '';
+  $r=get_option('odpc_oc_fs_snapshot',[]);
+  $t=$r['observed']??0;
+  $html='<h2>Hosting – Dateisystem</h2>';
+  if(!is_int($t)||$t<=0||$t>$now||$now-$t>3600||odpc_oc_fs_normalize($r['total']??null,$r['free']??null,$t)===null)return $html.'<p>Keine aktuellen Messwerte.</p>';
+  return $html.'<p>'.esc_html('Dateisystem frei: '.size_format($r['free'],2).' / '.size_format($r['total'],2).' · Stand '.wp_date('d.m.Y H:i:s',$t)).'</p><p>Gemeinsam genutztes Dateisystem möglich. Kein Nachweis des vertraglichen IONOS-Speicherlimits oder des eigenen Speicherverbrauchs.</p>';
+ }
