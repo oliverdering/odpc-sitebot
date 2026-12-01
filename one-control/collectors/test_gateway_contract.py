@@ -19,9 +19,9 @@ class WP_Error {public $code; function __construct($c,$m,$d){$this->code=$c;}}
 class DB {public $options='test_options';function prepare($s,...$a){return $s;}function get_var($s){return 1;}}
 $wpdb=new DB;
 class Req implements ArrayAccess {
- public $p; public $key='';
+ public $p; public $key=''; public $agent='claude';
  function offsetExists(mixed $o):bool{return $o==='agent';}
- function offsetGet(mixed $o):mixed{return 'claude';}
+ function offsetGet(mixed $o):mixed{return $this->agent;}
  function offsetSet(mixed $o,mixed $v):void{}
  function offsetUnset(mixed $o):void{}
  function get_header($k){return $this->key;}
@@ -49,6 +49,17 @@ $q->p=$good;$q->p['provider']='OpenAI';check($cb($q)->code==='invalid_metric');
 $q->p=$good;$q->p['observedAt']=gmdate('Y-m-d\\TH:i:s\\Z',time()-3600);check($cb($q)->code==='invalid_metric');
 $q->p=$good;$result=$cb($q);check(is_array($result)&&$result['publicationApproved']===false);
 check($cb($q)->code==='replay');
+$q->agent='lee';check(!$auth($q));
+putenv('ODPC_OC_KEY_LEE='.str_repeat('c',32));
+$q->key=str_repeat('c',32);check($auth($q));
+$q->p=['schemaVersion'=>1,'agent'=>'lee','provider'=>'DeepSeek','metricType'=>'balance','product'=>'DeepSeek API','source'=>'DeepSeek API','available'=>true,'observedAt'=>gmdate('Y-m-d\TH:i:s\Z',time()-1),'balances'=>[['currency'=>'USD','total_balance'=>'1.25','granted_balance'=>'0.25','topped_up_balance'=>'1.00']]];
+$balance=$q->p;
+$q->p['balances'][0]['total_balance']='-1';check($cb($q)->code==='invalid_metric');
+$q->p=$balance;$q->p['balances'][]=$balance['balances'][0];check($cb($q)->code==='invalid_metric');
+$q->p=$balance;$q->p['observedAt']=gmdate('Y-m-d\TH:i:s\Z',time()-3600);check($cb($q)->code==='invalid_metric');
+$q->p=$balance;$result=$cb($q);check(is_array($result)&&$result['publicationApproved']===false);
+check($cb($q)->code==='replay');
+check($GLOBALS['opts']['odpc_oc_metric_lee_balance']['balances'][0]['total_balance']==='1.25');
 '''
         subprocess.run(["php", "/dev/stdin", str(plugin)], input=php, text=True, check=True)
 
