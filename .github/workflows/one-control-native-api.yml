@@ -52,4 +52,6 @@ jobs:
           check(route, "POST", True, (403,))
           check("/wp/v2/users/me", "GET", True, (403,))
           print("PASS authenticated diagnostics; anonymous and other route access denied")
+          print(json.dumps({"version": data["version"], "cronScheduled": data.get("cronScheduled"), "snapshotPresence": {k: bool(v) for k,v in data["snapshots"].items()}}))
+
           PY
