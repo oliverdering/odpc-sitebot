@@ -1,6 +1,9 @@
 name: one.control collector readiness
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/one-control-collector-readiness.yml']
 permissions:
   contents: read
 jobs:
