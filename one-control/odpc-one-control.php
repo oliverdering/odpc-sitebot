@@ -1056,6 +1056,10 @@ add_filter('the_content',function($content){
     $taskTs=(int)($tasks['observed']??0);
     $data['taskSnapshotReadiness']=['present'=>$taskTs>0,'fresh'=>$taskTs>0&&$taskTs<=time()&&time()-$taskTs<=93600];
     $data['backupReadiness']=odpc_oc_backup_status(get_option('updraft_last_backup',[]),time());
+    $data['backupScheduleReadiness']=[
+     'filesScheduled'=>(bool)wp_next_scheduled('updraft_backup'),
+     'databaseScheduled'=>(bool)wp_next_scheduled('updraft_backup_database')
+    ];
     $data['agentKeyReadiness']=[];
     foreach(['OXANA_CODEX','OXANA_WORK','CLAUDE','CLAIRE','LEE','MONKEY'] as $agent){
      $key=getenv('ODPC_OC_KEY_'.$agent);
