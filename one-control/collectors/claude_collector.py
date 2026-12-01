@@ -15,7 +15,7 @@ from publish_metric import publish
 from datetime import datetime, timezone
 
 SOURCE = "claude-code-statusline:rate_limits"
-MAX_AGE = 6 * 3600
+MAX_AGE = 900
 WINDOWS = (("five_hour", "Sitzung (5 h)"), ("seven_day", "Woche (alle Modelle)"))
 
 
@@ -79,11 +79,18 @@ def build(path=None, now=None):
         except (TypeError, ValueError, KeyError):
             item["status"] = "invalid"
             out.append(item); continue
-        item["captured_at"] = iso(cap)
-        item["reset_at"] = iso(reset)
+        if not isfinite(cap) or reset is None or not isfinite(reset):
+            item["status"] = "invalid"
+            out.append(item); continue
+        try:
+            item["captured_at"] = iso(cap)
+            item["reset_at"] = iso(reset)
+        except (ValueError, OverflowError, OSError):
+            item["status"] = "invalid"
+            out.append(item); continue
         if not 0 <= used <= 100:
             item["status"] = "invalid"
-        elif (reset and reset < now) or now - cap > MAX_AGE:
+        elif reset <= now or not 0 <= now - cap <= MAX_AGE:
             item["status"] = "stale"  # kein Prozentwert, Fenster nicht mehr gueltig
         else:
             item.update(used_percent=round(used, 1), remaining_percent=round(100 - used, 1), status="ok")
