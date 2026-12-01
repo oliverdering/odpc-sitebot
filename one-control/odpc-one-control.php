@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.1.9
+ * Version: 0.2.0
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -313,3 +313,10 @@ add_filter('the_content',function($content){
  $html.='</details>';
  return str_replace('<small>powered by odpc.de</small>',$html.'<small>powered by odpc.de</small>',$content);
 },10003);
+
+add_filter('the_content',function($content){
+ if(!is_page(3866)||!in_the_loop()||!is_main_query()||strpos($content,'class="odpc-oc"')===false)return $content;
+ $content=str_replace('Updates, Backup und SSL-Ablauf: noch nicht verbunden','SSL: siehe Zertifikatsübersicht · Backup und Updates: interne Betriebsprüfung',$content);
+ $css='<style>.odpc-oc{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}.odpc-oc details{min-width:0}.odpc-oc summary{min-height:44px;padding:10px 0;box-sizing:border-box}.odpc-oc summary:focus-visible,.odpc-oc a:focus-visible{outline:2px solid #38bdf8;outline-offset:3px}.odpc-oc svg{display:block;max-width:100%;height:auto}@media(max-width:480px){.odpc-oc{padding:10px}.odpc-oc details{padding:8px}}</style>';
+ return str_replace('<section class="odpc-oc">','<section class="odpc-oc">'.$css,$content);
+},10004);
