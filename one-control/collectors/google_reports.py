@@ -45,10 +45,13 @@ def collect():
         info = json.loads(os.environ["GOOGLE_REPORTS_CREDENTIALS"])
     except json.JSONDecodeError:
         raise ValueError("Invalid Google credentials JSON in GitHub secret") from None
-    credentials = service_account.Credentials.from_service_account_info(
-        info,
-        scopes=["https://www.googleapis.com/auth/analytics.readonly",
-                "https://www.googleapis.com/auth/webmasters.readonly"])
+    try:
+        credentials = service_account.Credentials.from_service_account_info(
+            info,
+            scopes=["https://www.googleapis.com/auth/analytics.readonly",
+                    "https://www.googleapis.com/auth/webmasters.readonly"])
+    except (ValueError, KeyError, TypeError):
+        raise RuntimeError("Google service-account key invalid or incomplete") from None
     session = AuthorizedSession(credentials)
     property_id = os.environ["GA4_PROPERTY_ID"]
     if not re.fullmatch(r"[0-9]+", property_id):
@@ -68,11 +71,17 @@ def collect():
             return response.json()
         except ValueError:
             raise RuntimeError("Google API returned invalid JSON: " + ("Search Console" if "searchconsole" in url else "GA4")) from None
-    sc = search_summary(post("https://searchconsole.googleapis.com/webmasters/v3/sites/" +
-        quote(site, safe="") + "/searchAnalytics/query", dict(dates, rowLimit=1)))
-    ga = analytics_summary(post("https://analyticsdata.googleapis.com/v1beta/properties/" +
-        property_id + ":runReport", {"dateRanges":[dates], "metrics":[{"name":k} for k in
-        ("activeUsers","sessions","screenPageViews")], "limit":1}))
+    try:
+        sc = search_summary(post("https://searchconsole.googleapis.com/webmasters/v3/sites/" +
+            quote(site, safe="") + "/searchAnalytics/query", dict(dates, rowLimit=1)))
+    except ValueError:
+        raise RuntimeError("Search Console report validation failed") from None
+    try:
+        ga = analytics_summary(post("https://analyticsdata.googleapis.com/v1beta/properties/" +
+            property_id + ":runReport", {"dateRanges":[dates], "metrics":[{"name":k} for k in
+            ("activeUsers","sessions","screenPageViews")], "limit":1}))
+    except ValueError:
+        raise RuntimeError("GA4 report validation failed") from None
     return {"start":str(start), "end":str(end), "sc":sc, "ga4":ga}
 
 def publish(report):
