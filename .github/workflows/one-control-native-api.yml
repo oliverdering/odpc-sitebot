@@ -83,9 +83,10 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m pip install 'paramiko>=3.4,<5'
-      - name: Read-only SFTP storage topology
+      - name: SFTP topology and temporary nonsecret probe
         env:
           ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
+          MONITOR_PASSWORD: ${{ secrets.ODPC_OC_MONITOR_PASSWORD }}
         run: |
           PYTHONPATH=scripts python3 - <<'PY'
           import os, stat, posixpath, json
@@ -102,5 +103,29 @@ jobs:
                   for label,path in (("site_root",root),("parent",parent),("account_root",sftp.normalize("."))):
                       info = sftp.stat(path)
                       print(json.dumps({"location":label,"directory":stat.S_ISDIR(info.st_mode),"outside_site_root":path != root and not path.startswith(root.rstrip("/")+"/"),"mode":oct(stat.S_IMODE(info.st_mode))}))
-                  print("Read-only topology; PHP access and HTTP isolation not established")
+                  import urllib.request
+                  probe = posixpath.join(parent, ".odpc-one-control-probe-v1")
+                  created = False
+                  try:
+                      with sftp.open(probe, "wx") as f:
+                          created = True
+                          sftp.chmod(probe, 0o600)
+                          f.write(b"odpc-storage-probe-v1-ok")
+                      if stat.S_IMODE(sftp.lstat(probe).st_mode) != 0o600:
+                          raise RuntimeError("Probe permissions incorrect")
+                      class NoRedirect(urllib.request.HTTPRedirectHandler):
+                          def redirect_request(self,*args,**kwargs):
+                              return None
+                      auth = "Basic " + base64.b64encode(("onecontrol-monitor:"+os.environ["MONITOR_PASSWORD"]).encode()).decode()
+                      req = urllib.request.Request("https://odpc.de/wp-json/one-control/v1/admin-diagnostics",headers={"Authorization":auth,"Cache-Control":"no-cache"})
+                      with urllib.request.build_opener(NoRedirect()).open(req,timeout=20) as res:
+                          result = json.loads(res.read(262144))
+                      if result.get("storageProbeReadable") is not True:
+                          raise RuntimeError("PHP probe not readable or diagnostic not deployed")
+                      print("PASS PHP reads temporary 0600 probe")
+                  finally:
+                      if created:
+                          sftp.remove(probe)
+                          print("PASS temporary probe removed")
+                  print("HTTP isolation remains unverified")
           PY
