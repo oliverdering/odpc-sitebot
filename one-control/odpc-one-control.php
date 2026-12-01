@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.1.3
+ * Version: 0.1.4
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -79,7 +79,7 @@ add_filter('the_content',function($content){
  $rows=get_option('odpc_oc_snapshot',[]);
  $out='<section class="odpc-oc"><style>.odpc-oc{background:#101923;color:#fff;padding:20px;border-radius:14px}.odpc-oc h2,.odpc-oc h3,.odpc-oc a{color:#fff}.odpc-oc details{background:#1d2937;padding:12px;margin:10px 0;border-radius:8px}.odpc-oc summary{cursor:pointer;font-weight:bold}.odpc-oc p{margin:8px 0}.odpc-oc .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}</style><h2>one.control</h2><p>Deine digitale Welt. Unter Kontrolle.</p><p><a href="https://allestörungen.de/" rel="noopener noreferrer">Allestörungen.de</a> · Störungsticker</p>'; $signals=get_option('odpc_oc_signals',[]); $rank=['critical'=>0,'major'=>1,'minor'=>2,'maintenance'=>3,'unknown'=>4,'none'=>5]; usort($signals,function($a,$b)use($rank){return ($rank[$a['indicator']]??4)<=>($rank[$b['indicator']]??4);}); $out.='<div style="overflow-x:auto;white-space:nowrap;padding:8px" tabindex="0">'; foreach($signals as $s){$fresh=time()-$s['observed']<900;$out.='<span style="margin-right:20px">'.esc_html($s['name'].' · '.($fresh?$s['description']:'Veraltet')).'</span>';} $out.='</div><details open><summary>Webseiten – HTTP-Erreichbarkeit</summary>';
  foreach(odpc_oc_targets() as $host){
-  $r=$rows[$host]??[];$fresh=isset($r['observed'])&&time()-$r['observed']<900;
+  $r=$rows[$host]??[];$fresh=isset($r['observed'])&&$r['observed']<=time() && time()-$r['observed']<900;
   $colors=['green'=>'#008b45','orange'=>'#f59e0b','red'=>'#dc2626'];
   $color=$fresh?($colors[$r['status']]??'#9ca3af'):'#9ca3af';
   $label=$fresh?('HTTP '.($r['http']??'Fehler').' · '.$r['ms'].' ms · '.wp_date('H:i:s',$r['observed'])):'Keine aktuellen Daten';
@@ -140,3 +140,18 @@ add_filter('the_content',function($content){
  }
  return str_replace('Repository-Deploymentdaten noch nicht verbunden',esc_html($label),$content);
  },10001);
+
+ // Private operational diagnostics: never expose backup age or update inventory publicly.
+ add_action('admin_menu',function(){
+  add_management_page('one.control Betriebsstatus','one.control Betriebsstatus','manage_options','odpc-oc-operations',function(){
+   if(!current_user_can('manage_options'))return;
+   $backup=get_option('updraft_last_backup',[]);
+   $stamp=is_array($backup)?(int)($backup['backup_time']??0):0;
+   $valid=$stamp>0 && $stamp<=time() && !empty($backup['success']) && empty($backup['errors']);
+   $updates=get_site_transient('update_plugins');
+   $count=is_object($updates)&&isset($updates->response)&&is_array($updates->response)?count($updates->response):null;
+   echo '<div class="wrap"><h1>one.control Betriebsstatus</h1><p>Letztes gemeldetes erfolgreiches Backup: '.esc_html($valid?wp_date('d.m.Y H:i',$stamp):'Nicht nachgewiesen').'</p>';
+   echo '<p>Backup-Alter: '.esc_html($valid?(string)floor((time()-$stamp)/DAY_IN_SECONDS).' Tage':'Unbekannt').'</p>';
+   echo '<p>Gemeldete Plugin-Updates (WordPress-Cache): '.esc_html($count===null?'Keine Daten':(string)$count).'</p></div>';
+  });
+ });
