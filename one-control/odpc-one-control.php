@@ -854,7 +854,7 @@ add_filter('the_content',function($content){
   echo '</form>';
   if(!isset($_POST['odpc_oc_sc_fetch']))return;
   check_admin_referer('odpc_oc_sc_report','odpc_oc_sc_nonce');
-  $request=new \\WP_REST_Request('GET','/google-site-kit/v1/modules/search-console/data/searchanalytics');
+  $request=new \WP_REST_Request('GET','/google-site-kit/v1/modules/search-console/data/searchanalytics');
   $request->set_query_params(['startDate'=>$start,'endDate'=>$end,'rowLimit'=>1]);
   $response=rest_do_request($request);
   if($response->get_status()!==200){
