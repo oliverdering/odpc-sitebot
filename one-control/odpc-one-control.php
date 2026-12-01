@@ -1117,3 +1117,40 @@ add_filter('the_content',function($content){
    }
   ]);
  });
+
+ // ChatGPT task monitoring is private: no scheduled task names or results in the public demo.
+ // Records require an authenticated WordPress administrator and an explicit, real observation.
+ add_action('rest_api_init',function(){
+  register_rest_route('one-control/v1','/admin-chatgpt-tasks',[
+   'methods'=>'POST',
+   'permission_callback'=>function(){return is_ssl()&&current_user_can('manage_options');},
+   'callback'=>function($request){
+    $p=$request->get_json_params();
+    if(!is_array($p)||($p['schemaVersion']??null)!==1||($p['source']??'')!=='ChatGPT Automations'||!is_array($p['tasks']??null)||count($p['tasks'])>100)
+     return new \\WP_Error('invalid_tasks','Verified ChatGPT automation snapshot required',['status'=>400]);
+    $observed=$p['observedAt']??null;$ts=is_string($observed)?strtotime($observed):false;
+    if(!$ts||$ts>time()+60||time()-$ts>900)return new \\WP_Error('stale_tasks','Current observation required',['status'=>400]);
+    $items=[];$states=['scheduled','completed','failed','running','disabled','unknown'];
+    foreach($p['tasks'] as $t){
+     if(!is_array($t)||!is_string($t['id']??null)||!preg_match('/^[a-zA-Z0-9_-]{8,100}$/',$t['id'])||!is_string($t['title']??null)||mb_strlen($t['title'])>160||!in_array($t['status']??null,$states,true))return new \\WP_Error('invalid_task','Invalid task record',['status'=>400]);
+     $items[]=['id'=>$t['id'],'title'=>sanitize_text_field($t['title']),'status'=>$t['status'],'lastRun'=>is_string($t['lastRun']??null)?sanitize_text_field($t['lastRun']):null,'nextRun'=>is_string($t['nextRun']??null)?sanitize_text_field($t['nextRun']):null];
+    }
+    update_option('odpc_oc_private_chatgpt_tasks',['observed'=>$ts,'tasks'=>$items],false);
+    return rest_ensure_response(['accepted'=>true,'publicationApproved'=>false,'count'=>count($items)]);
+   }
+  ]);
+ });
+ add_action('admin_menu',function(){
+  add_management_page('one.control ChatGPT-Aufgaben','one.control ChatGPT-Aufgaben','manage_options','odpc-oc-chatgpt-tasks',function(){
+   if(!current_user_can('manage_options'))return;
+   $snapshot=get_option('odpc_oc_private_chatgpt_tasks',[]);
+   echo '<div class="wrap"><h1>one.control – ChatGPT-Automatisierungen</h1><p>Nur für angemeldete Administratoren. Keine Veröffentlichung auf der öffentlichen Produktdemo.</p>';
+   $ts=(int)($snapshot['observed']??0);
+   if(!$ts||$ts>time()||time()-$ts>3600){echo '<p>Keine aktuellen verifizierten ChatGPT-Aufgabendaten vorhanden.</p></div>';return;}
+   echo '<p>Beobachtet: '.esc_html(wp_date('d.m.Y H:i',$ts)).'</p><table class="widefat striped"><thead><tr><th>Aufgabe</th><th>Status</th><th>Letzter Lauf</th><th>Nächster Lauf</th></tr></thead><tbody>';
+   foreach((array)($snapshot['tasks']??[]) as $t){
+    echo '<tr><td>'.esc_html($t['title']??'').'</td><td>'.esc_html($t['status']??'unknown').'</td><td>'.esc_html($t['lastRun']??'—').'</td><td>'.esc_html($t['nextRun']??'—').'</td></tr>';
+   }
+   echo '</tbody></table></div>';
+  });
+ });
