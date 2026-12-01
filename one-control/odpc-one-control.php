@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.2.5
+ * Version: 0.2.6
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -366,6 +366,7 @@ add_action('admin_menu',function(){
  echo '<div class="wrap"><h1>one.control Schnittstellen</h1><h2>WPVibe</h2><p>'.esc_html($label).'</p><p>Rollierende 24 Stunden; kein fester Reset-Zeitpunkt.</p>';
  echo odpc_oc_wpvibe_chart(get_option('odpc_oc_wpvibe_history',[]),$now);
  echo odpc_oc_private_agents($now);
+ echo odpc_oc_readiness_view($now);
  echo '</div>';
  });
 });
@@ -449,4 +450,36 @@ function odpc_oc_private_agents($now){
  }
  }
  return $html.'</tbody></table>';
+}
+
+add_action('odpc_oc_poll',function(){
+ if(get_transient('odpc_oc_readiness_poll'))return;
+ set_transient('odpc_oc_readiness_poll',1,900);
+ $url='https://api.github.com/repos/oliverdering/odpc-sitebot/actions/workflows/one-control-collector-readiness.yml/runs?branch=main&per_page=1';
+ $res=wp_safe_remote_get($url,['timeout'=>8,'redirection'=>0,'headers'=>['Accept'=>'application/vnd.github+json','User-Agent'=>'ODPC-one-control'],'limit_response_size'=>131072]);
+ if(is_wp_error($res)||wp_remote_retrieve_response_code($res)!==200)return;
+ $data=json_decode(wp_remote_retrieve_body($res),true);
+ if(!isset($data['workflow_runs'])||!is_array($data['workflow_runs']))return;
+ $row=odpc_oc_readiness_normalize($data['workflow_runs'][0]??null,time());
+ update_option('odpc_oc_readiness_snapshot',$row,false);
+},25);
+function odpc_oc_readiness_normalize($run,$now){
+ $row=['observed'=>$now,'status'=>'no_run'];
+ if(!is_array($run)||!is_int($run['id']??null)||$run['id']<=0)return $row;
+ $row['id']=$run['id'];
+ foreach(['event','status','conclusion'] as $k){
+ $v=$run[$k]??'unknown';
+ $row[$k]=is_string($v)&&preg_match('/^[a-z_]{1,40}$/D',$v)?$v:'unknown';
+ }
+ return $row;
+}
+function odpc_oc_readiness_view($now){
+ if(!current_user_can('manage_options'))return '';
+ $r=get_option('odpc_oc_readiness_snapshot',[]);
+ $t=(int)($r['observed']??0);
+ $html='<h2>Collector-Bereitschaftsworkflow</h2>';
+ if(!$t||$t>$now||$now-$t>1800)return $html.'<p>Keine aktuellen Workflowdaten.</p>';
+ if(empty($r['id']))return $html.'<p>Kein Workflow-Lauf gefunden.</p>';
+ $url='https://github.com/oliverdering/odpc-sitebot/actions/runs/'.(int)$r['id'];
+ return $html.'<p><a href="'.esc_url($url).'">Workflow-Lauf öffnen</a> · '.esc_html(($r['event']??'unknown').' / '.($r['status']??'unknown').' / '.($r['conclusion']??'unknown')).' · Stand '.esc_html(wp_date('d.m.Y H:i',$t)).'</p><p>Workflow-Erfolg bestätigt keine vorhandenen oder gültigen Anbieterschlüssel.</p>';
 }
