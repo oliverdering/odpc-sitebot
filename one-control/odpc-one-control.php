@@ -1082,8 +1082,7 @@ add_filter('the_content',function($content){
     ];
     $data['agentKeyReadiness']=[];
     foreach(['OXANA_CODEX','OXANA_WORK','CLAUDE','CLAIRE','LEE','MONKEY'] as $agent){
-     $key=getenv('ODPC_OC_KEY_'.$agent);
-     $data['agentKeyReadiness'][$agent]=is_string($key)&&strlen($key)>=32;
+     $data['agentKeyReadiness'][$agent]=odpc_oc_agent_key(strtolower(str_replace('_','-',$agent)))!==false;
     }
     $response=new \WP_REST_Response($data,200);
     $response->header('Cache-Control','private, no-store, max-age=0');
