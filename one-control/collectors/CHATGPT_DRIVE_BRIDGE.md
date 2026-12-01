@@ -29,3 +29,18 @@ Never expose task titles, IDs, customer information, OAuth tokens, or applicatio
 5. Only after a successful authenticated run and privacy review consider a daily schedule.
 
 **Current release gate: BLOCKED pending authorized writer, service-account viewer grant, and secrets.**
+
+
+## Service-account discovery and private writer plan (2026-12-01)
+- Rechecked folder permissions: owner-only, no public sharing, no service-account viewer.
+- Google Drive search for `service account one.control` found no matching item; this does not establish whether a service account exists in Google Cloud IAM.
+- GitHub repository search found no matching one.control service-account implementation; repository search is not proof of absent secrets.
+- Neither Google Cloud IAM nor GitHub Actions secret management is exposed by the currently authorized connector actions.
+
+### Private snapshot writer — proposed, not yet deployed
+- ChatGPT automation reads only its own authorized task metadata from Automations `peek`.
+- A separate, explicitly authorized Drive writer creates/updates a JSON snapshot in this private folder. The Automations tool alone does not write to Drive; this requires a supported Drive write action within the automation runtime and an actual tested file write.
+- Use minimal fields `schemaVersion,source,observedAt,tasks` and `id,title,status,lastRun,nextRun`, with a privacy review of titles before writing.
+- Authenticate GitHub Actions as a dedicated service account with file-level viewer grant; never use public links or place service-account keys in Git.
+- Prefer workload identity federation if the Google Cloud project supports it, to avoid long-lived JSON keys. Existing Python implementation currently expects a JSON key and requires follow-up to support federation.
+- No schedule, merge, or production import until write/readback and permissions are demonstrated.
