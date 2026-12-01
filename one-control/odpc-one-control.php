@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.1.6
+ * Version: 0.1.7
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -226,7 +226,8 @@ add_filter('the_content',function($content){
     $parse=function($s){return is_string($s)&&preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/D',$s)?strtotime($s):false;};
     $t=$parse($stamp);$end=$parse($reset);
     if(!$t||$t>$now||$now-$t>900||!$end||$end<=$now)return $bad();
-    $option='odpc_oc_metric_'.str_replace('-','_',$agent);
+    if(!in_array($p['window'],['5h','7d','monthly'],true))return $bad();
+    $option='odpc_oc_metric_'.str_replace('-','_',$agent).'_'.$p['window'];
     global $wpdb;
     $lock='odpc_oc_'.substr(hash('sha256',$wpdb->options.':'.$agent),0,40);
     if((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 2)',$lock))!=='1')
