@@ -1052,6 +1052,9 @@ add_filter('the_content',function($content){
     }
     $probe=dirname(rtrim(ABSPATH,'/')).'/.odpc-one-control-probe-v1';
     $data['storageProbeReadable']=is_file($probe)&&!is_link($probe)&&is_readable($probe)&&@filesize($probe)===24&&@file_get_contents($probe)==='odpc-storage-probe-v1-ok';
+    $vault=dirname(rtrim(ABSPATH,'/'),2).'/OneControl';
+    $vaultProbe=$vault.'/.odpc-one-control-probe-v1';
+    $data['vaultProbeReadable']=is_dir($vault)&&!is_link($vault)&&is_file($vaultProbe)&&!is_link($vaultProbe)&&is_readable($vaultProbe)&&@filesize($vaultProbe)===24&&@file_get_contents($vaultProbe)==='odpc-storage-probe-v1-ok';
     $tasks=get_option('odpc_oc_private_chatgpt_tasks',[]);
     $taskTs=(int)($tasks['observed']??0);
     $data['taskSnapshotReadiness']=['present'=>$taskTs>0,'fresh'=>$taskTs>0&&$taskTs<=time()&&time()-$taskTs<=93600];
