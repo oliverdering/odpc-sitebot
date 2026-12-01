@@ -1127,12 +1127,12 @@ add_filter('the_content',function($content){
    'callback'=>function($request){
     $p=$request->get_json_params();
     if(!is_array($p)||($p['schemaVersion']??null)!==1||($p['source']??'')!=='ChatGPT Automations'||!is_array($p['tasks']??null)||count($p['tasks'])>100)
-     return new \\WP_Error('invalid_tasks','Verified ChatGPT automation snapshot required',['status'=>400]);
+     return new \WP_Error('invalid_tasks','Verified ChatGPT automation snapshot required',['status'=>400]);
     $observed=$p['observedAt']??null;$ts=is_string($observed)?strtotime($observed):false;
-    if(!$ts||$ts>time()+60||time()-$ts>900)return new \\WP_Error('stale_tasks','Current observation required',['status'=>400]);
+    if(!$ts||$ts>time()+60||time()-$ts>900)return new \WP_Error('stale_tasks','Current observation required',['status'=>400]);
     $items=[];$states=['scheduled','completed','failed','running','disabled','unknown'];
     foreach($p['tasks'] as $t){
-     if(!is_array($t)||!is_string($t['id']??null)||!preg_match('/^[a-zA-Z0-9_-]{8,100}$/',$t['id'])||!is_string($t['title']??null)||mb_strlen($t['title'])>160||!in_array($t['status']??null,$states,true))return new \\WP_Error('invalid_task','Invalid task record',['status'=>400]);
+     if(!is_array($t)||!is_string($t['id']??null)||!preg_match('/^[a-zA-Z0-9_-]{8,100}$/',$t['id'])||!is_string($t['title']??null)||mb_strlen($t['title'])>160||!in_array($t['status']??null,$states,true))return new \WP_Error('invalid_task','Invalid task record',['status'=>400]);
      $items[]=['id'=>$t['id'],'title'=>sanitize_text_field($t['title']),'status'=>$t['status'],'lastRun'=>is_string($t['lastRun']??null)?sanitize_text_field($t['lastRun']):null,'nextRun'=>is_string($t['nextRun']??null)?sanitize_text_field($t['nextRun']):null];
     }
     update_option('odpc_oc_private_chatgpt_tasks',['observed'=>$ts,'tasks'=>$items],false);
