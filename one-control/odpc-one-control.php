@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.2.6
+ * Version: 0.2.7
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -483,3 +483,40 @@ function odpc_oc_readiness_view($now){
  $url='https://github.com/oliverdering/odpc-sitebot/actions/runs/'.(int)$r['id'];
  return $html.'<p><a href="'.esc_url($url).'">Workflow-Lauf öffnen</a> · '.esc_html(($r['event']??'unknown').' / '.($r['status']??'unknown').' / '.($r['conclusion']??'unknown')).' · Stand '.esc_html(wp_date('d.m.Y H:i',$t)).'</p><p>Workflow-Erfolg bestätigt keine vorhandenen oder gültigen Anbieterschlüssel.</p>';
 }
+
+
+function odpc_oc_dns_normalize($records,$now){
+ $counts=['A'=>0,'AAAA'=>0,'CNAME'=>0];
+ if(is_array($records))foreach($records as $record){
+  if(!is_array($record))continue;
+  $type=$record['type']??'';
+  if($type==='A'&&filter_var($record['ip']??'',FILTER_VALIDATE_IP,FILTER_FLAG_IPV4))$counts['A']++;
+  if($type==='AAAA'&&filter_var($record['ipv6']??'',FILTER_VALIDATE_IP,FILTER_FLAG_IPV6))$counts['AAAA']++;
+  if($type==='CNAME'&&!empty($record['target'])&&is_string($record['target']))$counts['CNAME']++;
+ }
+ return ['observed'=>$now,'status'=>($counts['A']+$counts['AAAA']>0?'address_found':($counts['CNAME']>0?'alias_only':'no_address_observed')),'counts'=>$counts];
+}
+add_action('odpc_oc_poll',function(){
+ if(get_transient('odpc_oc_dns_poll'))return;
+ set_transient('odpc_oc_dns_poll',1,3600);
+ $rows=[];
+ foreach(['odpc.de','ai.odpc.de','drol.odpc.de','ra-justen.de','tante-lenchen.odpc.de'] as $host){
+  $records=function_exists('dns_get_record')?@dns_get_record($host,DNS_A|DNS_AAAA|DNS_CNAME):false;
+  $rows[$host]=odpc_oc_dns_normalize($records,time());
+  if($records===false)$rows[$host]['status']='query_unavailable';
+ }
+ update_option('odpc_oc_dns_snapshot',$rows,false);
+},35);
+add_filter('the_content',function($content){
+ if(!is_page(3866)||!in_the_loop()||!is_main_query()||strpos($content,'class="odpc-oc"')===false)return $content;
+ $rows=get_option('odpc_oc_dns_snapshot',[]);$now=time();
+ $html='<details><summary>DNS – Namensauflösung</summary><ul>';
+ foreach(['odpc.de','ai.odpc.de','drol.odpc.de','ra-justen.de','tante-lenchen.odpc.de'] as $host){
+  $r=$rows[$host]??[];$t=(int)($r['observed']??0);
+  $labels=['address_found'=>'Adresse gefunden','alias_only'=>'Alias gefunden; Adresse nicht bestätigt','no_address_observed'=>'Keine Adresse beobachtet','query_unavailable'=>'Abfrage nicht verfügbar'];
+  $label=$t>0&&$t<=$now&&$now-$t<=7200?($labels[$r['status']??'']??'Unbekannt'):'Keine aktuellen Messwerte';
+  $html.='<li>'.esc_html($host.' — '.$label).'</li>';
+ }
+ $html.='</ul><p>Lokale DNS-Abfrage; keine Aussage über weltweite DNS-Verfügbarkeit.</p></details>';
+ return str_replace('<small>powered by odpc.de</small>',$html.'<small>powered by odpc.de</small>',$content);
+},10005);
