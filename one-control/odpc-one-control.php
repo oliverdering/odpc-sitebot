@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.2.9
+ * Version: 0.3.0
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -368,6 +368,7 @@ add_action('admin_menu',function(){
  echo odpc_oc_private_agents($now);
  echo odpc_oc_readiness_view($now);
  echo odpc_oc_host_resources_view($now);
+ echo odpc_oc_costs_view();
  echo '</div>';
  });
 });
@@ -577,4 +578,47 @@ function odpc_oc_host_history_view($history,$now){
   $dots[]='<circle cx="'.esc_attr(number_format($x,2,'.','')).'" cy="'.esc_attr(number_format($y,2,'.','')).'" r="2" fill="#2271b1"><title>'.esc_html(wp_date('d.m. H:i',$r['observed']).' – '.round($p,1).'%').'</title></circle>';
  }
  return '<h3>PHP-Spitzenverbrauch – 7 Tage</h3><p>'.count($rows).' tatsächliche Messpunkte; Skala 0–100 %, höhere Werte am oberen Rand.</p><svg role="img" aria-label="PHP-Spitzenverbrauch relativ zum Speicherlimit" viewBox="0 0 640 150" style="width:100%;max-width:800px"><path d="M40 20H600 M40 120H600" stroke="#aaa"/><path d="M40 40H600" stroke="#d97706" stroke-dasharray="4 4"/><path d="M40 30H600" stroke="#dc2626" stroke-dasharray="4 4"/><g fill="currentColor" font-size="10"><text x="0" y="24">100%</text><text x="0" y="44">80%</text><text x="0" y="124">0%</text><text x="40" y="140">-7 Tage</text><text x="575" y="140">Jetzt</text></g>'.implode('',$dots).'</svg>';
+}
+
+
+function odpc_oc_cost_normalize($p){
+ if(!is_array($p))return null;
+ foreach(['id','label','source'] as $k){
+  if(!is_string($p[$k]??null)||trim($p[$k])===''||strlen($p[$k])>120)return null;
+ }
+ if(!preg_match('/^[a-z0-9_-]{1,60}$/D',$p['id']))return null;
+ if(!in_array($p['currency']??null,['EUR','USD','GBP','CHF'],true)||!in_array($p['interval']??null,['monthly','yearly'],true))return null;
+ if(!is_int($p['amountMinor']??null)||$p['amountMinor']<0||$p['amountMinor']>1000000000||($p['confirmed']??null)!==true)return null;
+ $renew=$p['renewalDate']??null;
+ if($renew!==null&&(!is_string($renew)||!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$renew)||!checkdate((int)substr($renew,5,2),(int)substr($renew,8,2),(int)substr($renew,0,4))))return null;
+ return ['id'=>$p['id'],'label'=>$p['label'],'source'=>$p['source'],'currency'=>$p['currency'],'interval'=>$p['interval'],'amountMinor'=>$p['amountMinor'],'confirmed'=>true,'renewalDate'=>$renew];
+}
+add_action('rest_api_init',function(){
+ register_rest_route('one-control/v1','/admin-costs',[
+ 'methods'=>'POST','permission_callback'=>function(){return is_ssl()&&current_user_can('manage_options');},
+ 'callback'=>function($req){
+ $p=$req->get_json_params();
+ if(strlen($req->get_body())>32768||!is_array($p)||!isset($p['items'])||!is_array($p['items'])||count($p['items'])>100||($p['replaceAll']??null)!==true)return new \WP_Error('invalid_costs','Explicit replacement required',['status'=>400]);
+ $rows=[];
+ foreach($p['items'] as $item){$r=odpc_oc_cost_normalize($item);if(!$r||isset($rows[$r['id']]))return new \WP_Error('invalid_costs','Invalid or duplicate cost',['status'=>400]);$rows[$r['id']]=$r;}
+ $value=['observed'=>time(),'items'=>array_values($rows)];
+ if(!update_option('odpc_oc_private_costs',$value,false)&&get_option('odpc_oc_private_costs')!==$value)return new \WP_Error('storage_failed','Not stored',['status'=>503]);
+ return rest_ensure_response(['accepted'=>true,'count'=>count($rows),'publicationApproved'=>false]);
+ }]);
+});
+function odpc_oc_cost_totals($rows){
+ $totals=[];
+ foreach($rows as $item){$r=odpc_oc_cost_normalize($item);if(!$r)continue;$c=$r['currency'];$totals[$c]=($totals[$c]??0)+$r['amountMinor']*($r['interval']==='monthly'?12:1);}
+ return $totals;
+}
+function odpc_oc_costs_view(){
+ if(!current_user_can('manage_options'))return '';
+ $data=get_option('odpc_oc_private_costs',[]);$rows=$data['items']??[];
+ $html='<h2>Kosten und Lizenzen – privat</h2>';
+ if(!$rows||!is_array($rows))return $html.'<p>Keine bestätigten Kostendaten. Gesamtkosten unbekannt.</p>';
+ $html.='<table class="widefat striped"><thead><tr><th>Leistung</th><th>Betrag</th><th>Intervall</th><th>Verlängerung</th><th>Quelle</th></tr></thead><tbody>';
+ foreach($rows as $item){$r=odpc_oc_cost_normalize($item);if(!$r)continue;$html.='<tr><td>'.esc_html($r['label']).'</td><td>'.esc_html(number_format_i18n($r['amountMinor']/100,2).' '.$r['currency']).'</td><td>'.esc_html($r['interval']).'</td><td>'.esc_html($r['renewalDate']??'Unbekannt').'</td><td>'.esc_html($r['source']).'</td></tr>';}
+ $html.='</tbody></table>';
+ foreach(odpc_oc_cost_totals($rows) as $currency=>$annual)$html.='<p>'.esc_html($currency.': '.number_format_i18n($annual/1200,2).' monatlich (Durchschnitt) / '.number_format_i18n($annual/100,2).' jährlich').'</p>';
+ return $html.'<p>Nur bestätigte wiederkehrende Positionen; keine vollständige Kostenbilanz, keine Währungsumrechnung.</p>';
 }
