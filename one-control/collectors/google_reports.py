@@ -18,6 +18,8 @@ def count(value):
 
 def search_summary(data):
     rows = data.get("rows", [])
+    if not rows:
+        return {"clicks":0,"impressions":0}
     if len(rows) != 1:
         raise ValueError("Expected one aggregate row")
     result = {k: count(rows[0][k]) for k in ("clicks", "impressions")}
@@ -31,8 +33,12 @@ def analytics_summary(data):
     if meta.get("subjectToThresholding") or meta.get("dataLossFromOtherRow"):
         raise ValueError("Incomplete report")
     headers = [h["name"] for h in data["metricHeaders"]]
-    if sorted(headers) != sorted(keys) or len(data["rows"]) != 1:
+    if sorted(headers) != sorted(keys):
         raise ValueError("Unexpected report schema")
+    if not data.get("rows"):
+        return {k:0 for k in keys}
+    if len(data["rows"]) != 1:
+        raise ValueError("Unexpected report row count")
     values = data["rows"][0]["metricValues"]
     if len(values) != 3:
         raise ValueError("Unexpected metric count")
@@ -104,5 +110,8 @@ if __name__ == "__main__":
     try:
         publish(collect())
     except Exception as exc:
-        raise SystemExit("Google import failed: " + type(exc).__name__) from None
+        safe = str(exc) if isinstance(exc, (ValueError, RuntimeError)) else type(exc).__name__
+        if isinstance(exc, ValueError) and safe not in ("Invalid GA4 property", "Unexpected site", "Invalid import key", "Invalid Google credentials JSON in GitHub secret"):
+            safe = "Report validation: " + type(exc).__name__
+        raise SystemExit("Google import failed: " + safe) from None
     print("PASS validated Google aggregate reports privately accepted")
