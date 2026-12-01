@@ -1,0 +1,32 @@
+name: one.control DeepSeek balance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/one-control-deepseek-balance.yml'
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: one-control-deepseek-balance
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate collector
+        run: python3 -m unittest discover -s one-control/collectors -p 'test_*.py'
+      - name: Read and privately transmit real balance
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          ODPC_OC_KEY_LEE: ${{ secrets.ODPC_OC_KEY_LEE }}
+        run: |
+          if [ -z "$DEEPSEEK_API_KEY" ] || [ "${#ODPC_OC_KEY_LEE}" -lt 32 ]; then
+            echo "::warning::DeepSeek or gateway credential missing; no collection attempted"
+            exit 1
+          fi
+          python3 one-control/collectors/deepseek_balance.py --publish
