@@ -100,10 +100,20 @@ add_filter('the_content',function($content){
  $github='Keine aktuellen Statusdaten';
  foreach($signals as $s){if(($s['name']??'')==='GitHub'&&time()-(int)($s['observed']??0)<900){$github=(string)($s['description']??'Unbekannt');break;}}
  $google=get_option('odpc_oc_google_service_report',[]);
- if(is_array($google)&&isset($google['observed'],$google['start'],$google['end'],$google['sc'],$google['ga4'])&&is_numeric($google['observed'])&&$google['observed']<=time()&&$google['observed']>time()-3*DAY_IN_SECONDS){
-  $google_status='GA4 und Search Console verbunden · Letzter Import: '.wp_date('d.m.Y H:i',(int)$google['observed']).' Uhr · Messwerte derzeit privat';
- }else{
-  $google_status='Noch keine aktuellen Google-Importdaten vorhanden';
+ $google_status='Noch keine aktuellen Google-Importdaten vorhanden';
+ if(is_array($google)&&isset($google['observed'],$google['start'],$google['end'],$google['sc'],$google['ga4'])&&is_numeric($google['observed'])&&$google['observed']<=time()){
+  $valid_dates=is_string($google['start'])&&is_string($google['end'])&&preg_match('/^\\d{4}-\\d{2}-\\d{2}$/',$google['start'])&&preg_match('/^\\d{4}-\\d{2}-\\d{2}$/',$google['end']);
+  $fields=['ga4'=>['activeUsers'=>'Aktive Nutzer','sessions'=>'Sitzungen','screenPageViews'=>'Seitenaufrufe'],'sc'=>['clicks'=>'Google-Klicks','impressions'=>'Google-Impressionen']];
+  $valid=$valid_dates;
+  foreach($fields as $group=>$metrics){if(!isset($google[$group])||!is_array($google[$group])){$valid=false;break;}foreach($metrics as $key=>$label){$n=$google[$group][$key]??null;if(!is_int($n)||$n<0){$valid=false;break;}}}
+  if($valid){
+   $age=time()-(int)$google['observed'];
+   $state=$age<=3*DAY_IN_SECONDS?'Aktuell':'Letzter verfügbarer Stand (Import veraltet)';
+   $google_status='<strong>'.esc_html($state).'</strong><br>Berichtszeitraum: '.esc_html($google['start'].' bis '.$google['end']).' · Import: '.esc_html(wp_date('d.m.Y H:i',(int)$google['observed'])).' Uhr';
+   $google_status.='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px">';
+   foreach($fields as $group=>$metrics){foreach($metrics as $key=>$label){$google_status.='<div style="border:1px solid #536171;border-radius:8px;padding:12px"><strong style="font-size:1.35rem">'.esc_html(number_format_i18n($google[$group][$key])).'</strong><br><small>'.esc_html($label).'</small></div>';}}
+   $google_status.='</div><small>Aggregierte Messwerte aus Google Analytics 4 und Google Search Console; keine Echtzeitdaten.</small>';
+  }
  }
  $modules=[
  'Google Analytics & SEO'=>$google_status,
@@ -113,7 +123,7 @@ add_filter('the_content',function($content){
  ];
  foreach($modules as $name=>$value){
  $pattern='~(<summary>'.preg_quote(esc_html($name),'~').'</summary>)\s*<p>Datenquelle noch nicht verbunden\.</p>~u';
- $content=preg_replace_callback($pattern,function($m)use($value){return $m[1].'<p>'.esc_html($value).'</p>';},$content,1)??$content;
+ $content=preg_replace_callback($pattern,function($m)use($value,$name){return $m[1].'<div>'.($name==='Google Analytics & SEO'?$value:esc_html($value)).'</div>';},$content,1)??$content;
  }
  return $content;
  },10000);
