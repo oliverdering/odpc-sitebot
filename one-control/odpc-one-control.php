@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.3.8
+ * Version: 0.3.9
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -901,3 +901,30 @@ add_filter('the_content',function($content){
   echo '<p>'.esc_html('Aktive Nutzer: '.$row['activeUsers'].' | Sitzungen: '.$row['sessions'].' | Seiten-/Bildschirmaufrufe: '.$row['screenPageViews']).'</p>';
   echo '<p>Quelle: Site Kit / GA4. Abruf: '.esc_html(gmdate('Y-m-d H:i:s')).' UTC. Keine öffentliche Speicherung.</p>';
  }
+
+ function odpc_oc_psi_summary($data){
+  $l=$data['lighthouseResult']??null;
+  if(!is_array($l)||!empty($l['runtimeError']))return null;
+  $score=$l['categories']['performance']['score']??null;
+  if((!is_float($score)&&!is_int($score))||!is_finite((float)$score)||$score<0||$score>1)return null;
+  return (int)round($score*100);
+ }
+ add_action('admin_menu',function(){
+  add_management_page('one.control Performance','one.control Performance','manage_options','odpc-oc-performance',function(){
+   if(!current_user_can('manage_options'))return;
+   echo '<div class="wrap"><h1>one.control Performance</h1><p>Google PageSpeed Insights: mobiler Lighthouse-Labortest für odpc.de.</p><form method="post">';
+   wp_nonce_field('odpc_oc_psi','odpc_oc_psi_nonce');
+   submit_button('Performance messen','secondary','odpc_oc_psi_fetch');
+   echo '</form>';
+   if(isset($_POST['odpc_oc_psi_fetch'])){
+    check_admin_referer('odpc_oc_psi','odpc_oc_psi_nonce');
+    $url='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%2Fodpc.de%2F&strategy=mobile&category=performance';
+    $r=wp_safe_remote_get($url,['timeout'=>60,'redirection'=>0,'limit_response_size'=>4194304]);
+    $status=is_wp_error($r)?0:wp_remote_retrieve_response_code($r);
+    $score=$status===200?odpc_oc_psi_summary(json_decode(wp_remote_retrieve_body($r),true)):null;
+    if($score===null)echo '<p>'.esc_html('Keine validierte Messung. HTTP-Status: '.($status?:'Transportfehler')).'</p>';
+    else echo '<p>'.esc_html('Lighthouse Performance: '.$score.'/100 · Abruf '.gmdate('Y-m-d H:i:s').' UTC').'</p>';
+   }
+   echo '</div>';
+  });
+ });
