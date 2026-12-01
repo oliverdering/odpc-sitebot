@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.3.7
+ * Version: 0.3.8
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -824,6 +824,7 @@ add_filter('the_content',function($content){
    }
    echo '<p>Konfigurationsprüfung, kein Nachweis einer gültigen Google-Autorisierung oder aktueller Messwerte.</p>';
    odpc_oc_sc_admin_report();
+   odpc_oc_ga4_admin_report();
    echo '<p><a href="'.esc_url(admin_url('admin.php?page=googlesitekit-dashboard')).'">Site Kit Dashboard öffnen</a></p></div>';
   });
  });
@@ -864,4 +865,39 @@ add_filter('the_content',function($content){
   if($row===null){echo '<p>Keine validierbaren Messwerte zurückgegeben.</p>';return;}
   echo '<p>'.esc_html('Klicks: '.$row['clicks'].' | Impressionen: '.$row['impressions']).'</p>';
   echo '<p>Quelle: Site Kit / Search Console. Abruf: '.esc_html(gmdate('Y-m-d H:i:s')).' UTC. Nicht öffentlich gespeichert.</p>';
+ }
+
+ function odpc_oc_ga4_summary($data){
+  if(!is_array($data)||!is_array($data['metricHeaders']??null)||count($data['metricHeaders'])!==3||!is_array($data['rows']??null)||count($data['rows'])!==1)return null;
+  if(!empty($data['metadata']['subjectToThresholding'])||!empty($data['metadata']['dataLossFromOtherRow']))return null;
+  $values=$data['rows'][0]['metricValues']??null;
+  if(!is_array($values)||count($values)!==3)return null;
+  $out=[];
+  foreach($data['metricHeaders'] as $i=>$header){
+   $key=$header['name']??null;$v=$values[$i]['value']??null;
+   if(!in_array($key,['activeUsers','sessions','screenPageViews'],true)||isset($out[$key])||!is_string($v)||!preg_match('/^(0|[1-9][0-9]*)$/D',$v))return null;
+   $n=filter_var($v,FILTER_VALIDATE_INT,['options'=>['min_range'=>0]]);
+   if($n===false)return null;
+   $out[$key]=$n;
+  }
+  return $out;
+ }
+ function odpc_oc_ga4_admin_report(){
+  if(!current_user_can('manage_options'))return;
+  $start=gmdate('Y-m-d',time()-30*DAY_IN_SECONDS);
+  $end=gmdate('Y-m-d',time()-3*DAY_IN_SECONDS);
+  echo '<h2>Google Analytics 4</h2><p>'.esc_html($start.' bis '.$end).'</p><form method="post">';
+  wp_nonce_field('odpc_oc_ga4_report','odpc_oc_ga4_nonce');
+  submit_button('GA4-Messwerte abrufen','secondary','odpc_oc_ga4_fetch');
+  echo '</form>';
+  if(!isset($_POST['odpc_oc_ga4_fetch']))return;
+  check_admin_referer('odpc_oc_ga4_report','odpc_oc_ga4_nonce');
+  $request=new \WP_REST_Request('GET','/google-site-kit/v1/modules/analytics-4/data/report');
+  $request->set_query_params(['startDate'=>$start,'endDate'=>$end,'metrics'=>'activeUsers,sessions,screenPageViews','limit'=>1]);
+  $response=rest_do_request($request);
+  if($response->get_status()!==200){echo '<p>'.esc_html('GA4-Abruf fehlgeschlagen: HTTP '.$response->get_status()).'</p>';return;}
+  $row=odpc_oc_ga4_summary($response->get_data());
+  if($row===null){echo '<p>Keine validierbaren GA4-Messwerte.</p>';return;}
+  echo '<p>'.esc_html('Aktive Nutzer: '.$row['activeUsers'].' | Sitzungen: '.$row['sessions'].' | Seiten-/Bildschirmaufrufe: '.$row['screenPageViews']).'</p>';
+  echo '<p>Quelle: Site Kit / GA4. Abruf: '.esc_html(gmdate('Y-m-d H:i:s')).' UTC. Keine öffentliche Speicherung.</p>';
  }
