@@ -8,7 +8,7 @@ class TestSnapshot(unittest.TestCase):
         return {"schemaVersion":1,"source":"ChatGPT Automations","observedAt":datetime.now(timezone.utc).isoformat(),"tasks":[{"id":"Automation_12345678","title":"Test","status":"scheduled","lastRun":None,"nextRun":None}]}
     def test_reject_invalid_drive_id_without_auth(self):
         with self.assertRaises(ValueError):
-            load_drive_snapshot("../invalid", "{}")
+            load_drive_snapshot("../invalid")
     def test_valid(self):
         self.assertEqual(len(validate(self.payload())["tasks"]),1)
     def test_reject_wrong_source(self):
