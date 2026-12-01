@@ -9,7 +9,7 @@ class GatewayContract(unittest.TestCase):
 define('ABSPATH', '/');
 function add_action($a,$b,$c=10){if($a==='rest_api_init')$b();}
 function add_filter(...$args){}
-function register_rest_route($ns,$path,$args){if(strpos($path,'/metrics/')===0)$GLOBALS['route']=$args;if($path==='/admin-import/wpvibe')$GLOBALS['admin_route']=$args;}
+function register_rest_route($ns,$path,$args){if(strpos($path,'/metrics/')===0)$GLOBALS['route']=$args;if(strpos($path,'/admin-agent-import/')===0)$GLOBALS['agent_admin_route']=$args;if($path==='/admin-import/wpvibe')$GLOBALS['admin_route']=$args;}
 function is_ssl(){return $GLOBALS['ssl']??true;}
 function current_user_can($cap){return $cap==='manage_options'&&($GLOBALS['admin']??false);}
 function get_option($k,$d=[]){return $GLOBALS['opts'][$k]??$d;}
@@ -83,7 +83,15 @@ $q->p=$usage;check($a['callback']($q)->code==='replay');
 unset($GLOBALS['opts']['odpc_oc_metric_wpvibe_calls']);
 $q->p['remaining']=99;check($a['callback']($q)->code==='invalid_metric');
 $q->p=$usage;$result=$a['callback']($q);check(is_array($result)&&$result['publicationApproved']===false);
-
+$aa=$GLOBALS['agent_admin_route'];$q->agent='claude';$q->p=$good;
+$GLOBALS['admin']=false;check(!$aa['permission_callback']($q));
+$GLOBALS['admin']=true;$GLOBALS['ssl']=false;check(!$aa['permission_callback']($q));
+$GLOBALS['ssl']=true;check($aa['permission_callback']($q));
+$q->agent='unknown';check(!$aa['permission_callback']($q));check($aa['callback']($q)->code==='invalid_metric');
+$q->agent='claude';check($aa['callback']($q)->code==='replay');
+$q->p['window']='7d';$result=$aa['callback']($q);check(is_array($result)&&$result['publicationApproved']===false);
+check(isset($GLOBALS['opts']['odpc_oc_metric_claude_5h'],$GLOBALS['opts']['odpc_oc_metric_claude_7d']));
+$q->p['provider']='OpenAI';check($aa['callback']($q)->code==='invalid_metric');
 
 '''
         subprocess.run(["php", "/dev/stdin", str(plugin)], input=php, text=True, check=True)
