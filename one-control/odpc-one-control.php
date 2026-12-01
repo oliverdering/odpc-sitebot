@@ -1032,6 +1032,9 @@ add_filter('the_content',function($content){
     }
     $probe=dirname(rtrim(ABSPATH,'/')).'/.odpc-one-control-probe-v1';
     $data['storageProbeReadable']=is_file($probe)&&!is_link($probe)&&is_readable($probe)&&@filesize($probe)===24&&@file_get_contents($probe)==='odpc-storage-probe-v1-ok';
+    $tasks=get_option('odpc_oc_private_chatgpt_tasks',[]);
+    $taskTs=(int)($tasks['observed']??0);
+    $data['taskSnapshotReadiness']=['present'=>$taskTs>0,'fresh'=>$taskTs>0&&$taskTs<=time()&&time()-$taskTs<=93600];
     $data['agentKeyReadiness']=[];
     foreach(['OXANA_CODEX','OXANA_WORK','CLAUDE','CLAIRE','LEE','MONKEY'] as $agent){
      $key=getenv('ODPC_OC_KEY_'.$agent);
@@ -1154,7 +1157,7 @@ add_filter('the_content',function($content){
    $snapshot=get_option('odpc_oc_private_chatgpt_tasks',[]);
    echo '<div class="wrap"><h1>one.control – ChatGPT-Automatisierungen</h1><p>Nur für angemeldete Administratoren. Keine Veröffentlichung auf der öffentlichen Produktdemo.</p>';
    $ts=(int)($snapshot['observed']??0);
-   if(!$ts||$ts>time()||time()-$ts>3600){echo '<p>Keine aktuellen verifizierten ChatGPT-Aufgabendaten vorhanden.</p></div>';return;}
+   if(!$ts||$ts>time()||time()-$ts>93600){echo '<p>Keine aktuellen verifizierten ChatGPT-Aufgabendaten vorhanden.</p></div>';return;}
    echo '<p>Beobachtet: '.esc_html(wp_date('d.m.Y H:i',$ts)).'</p><table class="widefat striped"><thead><tr><th>Aufgabe</th><th>Status</th><th>Letzter Lauf</th><th>Nächster Lauf</th></tr></thead><tbody>';
    foreach((array)($snapshot['tasks']??[]) as $t){
     echo '<tr><td>'.esc_html($t['title']??'').'</td><td>'.esc_html($t['status']??'unknown').'</td><td>'.esc_html($t['lastRun']??'—').'</td><td>'.esc_html($t['nextRun']??'—').'</td></tr>';
