@@ -1,0 +1,73 @@
+"""Fetch private aggregate reports using explicitly authorized Google credentials."""
+import datetime as dt
+import re
+import os
+import json
+
+def count(value):
+    if isinstance(value, bool) or not isinstance(value, (str, int, float)):
+        raise ValueError("Invalid count")
+    if isinstance(value, float) and not value.is_integer():
+        raise ValueError("Fractional count")
+    if isinstance(value, str) and not re.fullmatch(r"[0-9]{1,19}", value):
+        raise ValueError("Invalid count")
+    n = int(value)
+    if not 0 <= n <= 2**63-1:
+        raise ValueError("Count outside range")
+    return n
+
+def search_summary(data):
+    rows = data.get("rows", [])
+    if len(rows) != 1:
+        raise ValueError("Expected one aggregate row")
+    result = {k: count(rows[0][k]) for k in ("clicks", "impressions")}
+    if result["clicks"] > result["impressions"]:
+        raise ValueError("Invalid clicks")
+    return result
+
+def analytics_summary(data):
+    keys = ("activeUsers", "sessions", "screenPageViews")
+    meta = data.get("metadata", {})
+    if meta.get("subjectToThresholding") or meta.get("dataLossFromOtherRow"):
+        raise ValueError("Incomplete report")
+    headers = [h["name"] for h in data["metricHeaders"]]
+    if sorted(headers) != sorted(keys) or len(data["rows"]) != 1:
+        raise ValueError("Unexpected report schema")
+    values = data["rows"][0]["metricValues"]
+    if len(values) != 3:
+        raise ValueError("Unexpected metric count")
+    return {k: count(v["value"]) for k, v in zip(headers, values)}
+
+def collect():
+    from google.oauth2 import service_account
+    from google.auth.transport.requests import AuthorizedSession
+    credentials = service_account.Credentials.from_service_account_info(
+        json.loads(os.environ["GOOGLE_REPORTS_CREDENTIALS"]),
+        scopes=["https://www.googleapis.com/auth/analytics.readonly",
+                "https://www.googleapis.com/auth/webmasters.readonly"])
+    session = AuthorizedSession(credentials)
+    property_id = os.environ["GA4_PROPERTY_ID"]
+    if not re.fullmatch(r"[0-9]+", property_id):
+        raise ValueError("Invalid GA4 property")
+    from urllib.parse import quote
+    site = os.environ["GSC_SITE_URL"]
+    if site not in ("https://odpc.de/", "sc-domain:odpc.de"):
+        raise ValueError("Unexpected site")
+    end = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=3)
+    start = end - dt.timedelta(days=27)
+    dates = {"startDate": str(start), "endDate": str(end)}
+    def post(url, body):
+        response = session.post(url, json=body, timeout=30, allow_redirects=False)
+        if response.status_code != 200:
+            raise RuntimeError("Google report HTTP " + str(response.status_code))
+        return response.json()
+    sc = search_summary(post("https://searchconsole.googleapis.com/webmasters/v3/sites/" +
+        quote(site, safe="") + "/searchAnalytics/query", dict(dates, rowLimit=1)))
+    ga = analytics_summary(post("https://analyticsdata.googleapis.com/v1beta/properties/" +
+        property_id + ":runReport", {"dateRanges":[dates], "metrics":[{"name":k} for k in
+        ("activeUsers","sessions","screenPageViews")], "limit":1}))
+    return {"start":str(start), "end":str(end), "sc":sc, "ga4":ga}
+
+if __name__ == "__main__":
+    collect()
+    print("PASS validated Google aggregate reports; no values logged")
