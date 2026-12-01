@@ -26,3 +26,28 @@ jobs:
           ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: |
           curl --silent --show-error --fail-with-body --write-out '\nMonitoring API HTTP %{http_code}\n' -H "Authorization: Bearer $ACCESS_TOKEN" 'https://monitoring.googleapis.com/v3/projects/odpc-286117/metricDescriptors?pageSize=1'
+
+      - name: Discover Gemini and quota metric descriptors
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          base = 'https://monitoring.googleapis.com/v3/projects/odpc-286117/metricDescriptors'
+          for prefix in ('generativelanguage.googleapis.com/', 'aiplatform.googleapis.com/', 'serviceruntime.googleapis.com/'):
+              params = {'filter': 'metric.type = starts_with("' + prefix + '")', 'pageSize': 100}
+              seen = set()
+              while True:
+                  req = urllib.request.Request(base + '?' + urllib.parse.urlencode(params), headers={'Authorization': 'Bearer ' + os.environ['ACCESS_TOKEN']})
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      data = json.load(response)
+                  for item in data.get('metricDescriptors', []):
+                      print(json.dumps({k: item.get(k) for k in ('type', 'metricKind', 'valueType', 'unit', 'labels', 'monitoredResourceTypes')}, ensure_ascii=True))
+                  token = data.get('nextPageToken')
+                  if not token:
+                      break
+                  if token in seen:
+                      raise RuntimeError('Repeated page token')
+                  seen.add(token)
+                  params['pageToken'] = token
+          PY
