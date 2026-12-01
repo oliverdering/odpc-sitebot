@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.1.5
+ * Version: 0.1.6
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
@@ -200,3 +200,41 @@ add_filter('the_content',function($content){
   $anchor='<small>powered by odpc.de</small>';
   return strpos($content,$anchor)!==false?str_replace($anchor,$html.$anchor,$content):$content;
  },10002);
+
+ // Versioned quota gateway. Dedicated per-agent secrets supplied via server configuration.
+ function odpc_oc_gateway_agents(){
+  return ['oxana-codex'=>'OpenAI','oxana-work'=>'OpenAI','claude'=>'Anthropic','claire'=>'Google','lee'=>'DeepSeek','monkey'=>'Microsoft'];
+ }
+ add_action('rest_api_init',function(){
+  register_rest_route('one-control/v1','/metrics/(?P<agent>[a-z-]+)',[
+   'methods'=>'POST',
+   'permission_callback'=>function($req){
+    $agent=$req['agent'];$agents=odpc_oc_gateway_agents();
+    if(!isset($agents[$agent]))return false;
+    $key=getenv('ODPC_OC_KEY_'.strtoupper(str_replace('-','_',$agent)));
+    $provided=$req->get_header('x-odpc-key');
+    return is_ssl()&&is_string($key)&&strlen($key)>=32&&is_string($provided)&&hash_equals($key,$provided);
+   },
+   'callback'=>function($req){
+    $agent=$req['agent'];$agents=odpc_oc_gateway_agents();$p=$req->get_json_params();$now=time();
+    $bad=function(){return new \WP_Error('invalid_metric','Invalid observation',['status'=>400]);};
+    if(strlen($req->get_body())>4096||!is_array($p)||($p['schemaVersion']??null)!==1||($p['agent']??null)!==$agent||($p['provider']??null)!==$agents[$agent]||($p['metricType']??null)!=='quota'||($p['unit']??null)!=='percent'||($p['status']??null)!=='ok')return $bad();
+    foreach(['product','plan','window','source'] as $k){if(!isset($p[$k])||!is_string($p[$k])||!preg_match('/^[a-zA-Z0-9 ._\/-]{1,80}$/D',$p[$k]))return $bad();}
+    $v=$p['remainingPercent']??null;
+    if((!is_int($v)&&!is_float($v))||!is_finite((float)$v)||$v<0||$v>100)return $bad();
+    $stamp=$p['observedAt']??null;$reset=$p['resetAt']??null;
+    $parse=function($s){return is_string($s)&&preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/D',$s)?strtotime($s):false;};
+    $t=$parse($stamp);$end=$parse($reset);
+    if(!$t||$t>$now||$now-$t>900||!$end||$end<=$now)return $bad();
+    $option='odpc_oc_metric_'.str_replace('-','_',$agent);
+    $old=get_option($option,[]);
+    if((int)($old['observedAt']??0)>=$t)return new \WP_Error('replay','Duplicate or older observation',['status'=>409]);
+    if($now-(int)($old['receivedAt']??0)<30)return new \WP_Error('rate_limit','Retry later',['status'=>429]);
+    // Private storage only until an administrator explicitly enables publication.
+    $row=['schemaVersion'=>1,'agent'=>$agent,'provider'=>$agents[$agent],'metricType'=>'quota','unit'=>'percent','remainingPercent'=>(float)$v,'usedPercent'=>100-(float)$v,'observedAt'=>$t,'receivedAt'=>$now,'resetAt'=>$end,'status'=>'ok','publicationApproved'=>false];
+    foreach(['product','plan','window','source'] as $k)$row[$k]=$p[$k];
+    if(!update_option($option,$row,false))return new \WP_Error('storage_failed','Observation not stored',['status'=>503]);
+    return rest_ensure_response(['accepted'=>true,'publicationApproved'=>false]);
+   }
+  ]);
+ });
