@@ -54,10 +54,10 @@ jobs:
           print("PASS authenticated diagnostics; anonymous and other route access denied")
           print(json.dumps({"version": data["version"], "cronScheduled": data.get("cronScheduled"), "snapshotPresence": {k: bool(v) for k,v in data["snapshots"].items()}}))
           flags = data.get("agentKeyReadiness")
-          if isinstance(flags, dict):
-              print(json.dumps({"agentKeyReadiness": {k: v for k,v in flags.items() if k in ("OXANA_CODEX","OXANA_WORK","CLAUDE","CLAIRE","LEE","MONKEY") and isinstance(v,bool)}}))
-          else:
-              raise SystemExit("Agent key readiness not yet deployed")
+          expected_agents = ("OXANA_CODEX","OXANA_WORK","CLAUDE","CLAIRE","LEE","MONKEY","WPVIBE")
+          if not isinstance(flags, dict) or any(type(flags.get(k)) is not bool for k in expected_agents):
+              raise SystemExit("Complete agent key readiness not yet deployed")
+          print(json.dumps({"agentKeyReadiness": {k: flags[k] for k in expected_agents}}))
           task_flags = data.get("taskSnapshotReadiness")
           if not isinstance(task_flags, dict) or any(type(task_flags.get(k)) is not bool for k in ("present", "fresh")):
               raise SystemExit("Task snapshot readiness unavailable")
