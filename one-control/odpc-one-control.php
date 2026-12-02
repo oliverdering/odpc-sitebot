@@ -1084,8 +1084,8 @@ add_filter('the_content',function($content){
      'databaseScheduled'=>(bool)wp_next_scheduled('updraft_backup_database')
     ];
     $data['agentKeyReadiness']=[];
-    foreach(['OXANA_CODEX','OXANA_WORK','CLAUDE','CLAIRE','LEE','MONKEY'] as $agent){
-     $data['agentKeyReadiness'][$agent]=odpc_oc_agent_key(strtolower(str_replace('_','-',$agent)))!==false;
+    foreach(array_keys(odpc_oc_gateway_agents()) as $agent){
+     $data['agentKeyReadiness'][strtoupper(str_replace('-','_',$agent))]=odpc_oc_agent_key($agent)!==false;
     }
     $response=new \WP_REST_Response($data,200);
     $response->header('Cache-Control','private, no-store, max-age=0');
