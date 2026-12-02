@@ -1,96 +1,6 @@
 {
   "changes": [
     {
-      "at": "2026-11-13T03:40:46.986866+00:00",
-      "id": "copilot-m365",
-      "review_status": "pending_human_review",
-      "sha256": "69f1110a9b3088fb3ea140dee1216cbad6bb624e5ec4c2173a00606da431f489"
-    },
-    {
-      "at": "2026-11-13T03:40:46.986866+00:00",
-      "id": "copilot-studio",
-      "review_status": "pending_human_review",
-      "sha256": "ecb9e21198d0ebad37165e5112fa2d981941488761c01941b4395af90027a7b2"
-    },
-    {
-      "at": "2026-11-13T03:40:46.986866+00:00",
-      "id": "graph-powershell",
-      "review_status": "pending_human_review",
-      "sha256": "ea8ad28502a62cd8e2fcd304939229e8c0d5c59df78e875003ac46ae90cba0c8"
-    },
-    {
-      "at": "2026-11-13T03:40:46.986866+00:00",
-      "id": "exchange-online",
-      "review_status": "pending_human_review",
-      "sha256": "b0c871bd98c5a8f04367f157ca88bb21aaed380b05a47bd2dec1ece32a1735ad"
-    },
-    {
-      "at": "2026-11-13T03:40:46.986866+00:00",
-      "id": "teams-admin",
-      "review_status": "pending_human_review",
-      "sha256": "0d78ee05f7638a9dec274f046510bfcdc43fde50ea5e4588ab79784a4ab372c0"
-    },
-    {
-      "at": "2026-11-13T03:40:46.986866+00:00",
-      "id": "sharepoint-admin",
-      "review_status": "pending_human_review",
-      "sha256": "d1f943ab21b121e716bc32c18d5d7f3246a8fbc7cea5e245841a2f8b1ba228cd"
-    },
-    {
-      "at": "2026-11-13T03:40:46.986866+00:00",
-      "id": "defender-xdr",
-      "review_status": "pending_human_review",
-      "sha256": "926f34e2f303311d4c0f8171b94814ec3ca36a372a1eae1251e393b7f7eb486a"
-    },
-    {
-      "at": "2026-11-13T03:40:46.986866+00:00",
-      "id": "purview",
-      "review_status": "pending_human_review",
-      "sha256": "10062af60cbc8bc3b8181f7e499532a4179dc0e5e23db0bc1b933bad57963cab"
-    },
-    {
-      "at": "2026-11-13T03:40:46.986866+00:00",
-      "id": "azure-powershell",
-      "review_status": "pending_human_review",
-      "sha256": "2fba12587011e55a7003a8a73528c071e939b03c360b15a64ca880537982ad65"
-    },
-    {
-      "at": "2026-11-13T03:40:46.986866+00:00",
-      "id": "credentials",
-      "review_status": "pending_human_review",
-      "sha256": "cf1d4c2176e377f93d1ba031b73336ef3d4926feb8efa5d396b88c4bba9ae249"
-    },
-    {
-      "at": "2026-11-13T11:32:09.273030+00:00",
-      "id": "m365-admin",
-      "review_status": "pending_human_review",
-      "sha256": "590de0e191919541b3f7a9571f55dab610b8c6d24870c89a74fef847d06f6b69"
-    },
-    {
-      "at": "2026-11-13T11:32:09.273030+00:00",
-      "id": "graph",
-      "review_status": "pending_human_review",
-      "sha256": "74b540f3bc5e1413c87f7383284b655f8bf96bbeabc03934a5d68a92756e0f6b"
-    },
-    {
-      "at": "2026-11-13T11:32:09.273030+00:00",
-      "id": "entra",
-      "review_status": "pending_human_review",
-      "sha256": "095fdfb6e7d5fc58ab8ae8d0a512fb05bbdfc3b608be6f961054938c55305a56"
-    },
-    {
-      "at": "2026-11-13T11:32:09.273030+00:00",
-      "id": "intune",
-      "review_status": "pending_human_review",
-      "sha256": "f8de963a3c08a710523d0a815be5c89585185b953fd934e966acc7b3f19aa7e4"
-    },
-    {
-      "at": "2026-11-13T11:32:09.273030+00:00",
-      "id": "azure",
-      "review_status": "pending_human_review",
-      "sha256": "5efa9ebdf65804ca15935b5958b3db07f3d3600d075fd93d21711ffe632822c8"
-    },
-    {
       "at": "2026-11-13T11:32:09.273030+00:00",
       "id": "copilot-m365",
       "review_status": "pending_human_review",
@@ -5999,6 +5909,96 @@
       "id": "credentials",
       "review_status": "pending_human_review",
       "sha256": "f989c2bde2aaa1d0da7b3051101f9f56eb95eece73f4c6d7286a857856063ce0"
+    },
+    {
+      "at": "2026-12-02T17:14:37.063781+00:00",
+      "id": "m365-admin",
+      "review_status": "pending_human_review",
+      "sha256": "5ef0813f7236e51e437df6814db428468d19e552c9d32a6d5e0e9cd141814bd2"
+    },
+    {
+      "at": "2026-12-02T17:14:37.063781+00:00",
+      "id": "graph",
+      "review_status": "pending_human_review",
+      "sha256": "8d846ebc4de2d2f5d8a5dd2b1de894be7a7e2143511ceaaf05b4e3148835b847"
+    },
+    {
+      "at": "2026-12-02T17:14:37.063781+00:00",
+      "id": "entra",
+      "review_status": "pending_human_review",
+      "sha256": "d01fc7937153dc127a8a64f68f3241aafc70c9816f3256fd95f7e77c82d721b4"
+    },
+    {
+      "at": "2026-12-02T17:14:37.063781+00:00",
+      "id": "intune",
+      "review_status": "pending_human_review",
+      "sha256": "dc8bfd74b0ca9509f43e90af056b4100e17605fb5f127b9522530a8a7754d9d7"
+    },
+    {
+      "at": "2026-12-02T17:14:37.063781+00:00",
+      "id": "azure",
+      "review_status": "pending_human_review",
+      "sha256": "2463f873b271bead70bf74614d10196c0ba00e99a0cb0248e0ab44a6fd83ba24"
+    },
+    {
+      "at": "2026-12-02T17:14:37.063781+00:00",
+      "id": "copilot-m365",
+      "review_status": "pending_human_review",
+      "sha256": "416bcb5897f21bcf249641c186321a0f3ab7a94675e2e2f3db9ac711ce7d4900"
+    },
+    {
+      "at": "2026-12-02T17:14:37.063781+00:00",
+      "id": "copilot-studio",
+      "review_status": "pending_human_review",
+      "sha256": "1b2b3de43313382f1e6cacda84ec857a40b67a10abbcd843a1924d7b196458a9"
+    },
+    {
+      "at": "2026-12-02T17:14:37.063781+00:00",
+      "id": "graph-powershell",
+      "review_status": "pending_human_review",
+      "sha256": "7b423e0de474ff8d5ac7695e2063e36d822766efd54a4448d320786055372af5"
+    },
+    {
+      "at": "2026-12-02T17:14:37.063781+00:00",
+      "id": "exchange-online",
+      "review_status": "pending_human_review",
+      "sha256": "e9255ecfebc31870fb6a03ecaae8b37562e8a82ac469b895928005d0d07f8dee"
+    },
+    {
+      "at": "2026-12-02T17:14:37.063781+00:00",
+      "id": "teams-admin",
+      "review_status": "pending_human_review",
+      "sha256": "9c02c414c8d9a236bd16c714764e081fad48bd373402f60707dd91bd895b6c9f"
+    },
+    {
+      "at": "2026-12-02T17:14:37.063781+00:00",
+      "id": "sharepoint-admin",
+      "review_status": "pending_human_review",
+      "sha256": "5a9323762fc10e22d03b9f330423fe1a0540ae6472cf25e1fbe0b0fabaf62ce3"
+    },
+    {
+      "at": "2026-12-02T17:14:37.063781+00:00",
+      "id": "defender-xdr",
+      "review_status": "pending_human_review",
+      "sha256": "62061e127976036de46db99203d75576b3058e61c2a56cae70664ebfee24419c"
+    },
+    {
+      "at": "2026-12-02T17:14:37.063781+00:00",
+      "id": "purview",
+      "review_status": "pending_human_review",
+      "sha256": "49ca63837907396a3936423d0e6a49732103a8d7a00679ff571cca7447f1be99"
+    },
+    {
+      "at": "2026-12-02T17:14:37.063781+00:00",
+      "id": "azure-powershell",
+      "review_status": "pending_human_review",
+      "sha256": "81eedada5dd45b3ca15befb642ce28f1f7cb7dc1a6acae4fd6c15740344d75df"
+    },
+    {
+      "at": "2026-12-02T17:14:37.063781+00:00",
+      "id": "credentials",
+      "review_status": "pending_human_review",
+      "sha256": "a37fc622d6f20f7ea7b408aedef561e3f3099a4079096ba15368d81d56023a70"
     }
   ],
   "schema_version": 1,
@@ -6007,31 +6007,31 @@
       "bytes_sampled": 65771,
       "final_url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview",
       "review_status": "pending_human_review",
-      "sha256": "183867f128f06294443953b4261912af9bce57f74c3b449827f783879b82e5aa",
+      "sha256": "2463f873b271bead70bf74614d10196c0ba00e99a0cb0248e0ab44a6fd83ba24",
       "status": "ok",
       "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview"
     },
     "azure-powershell": {
-      "bytes_sampled": 44138,
-      "final_url": "https://learn.microsoft.com/en-us/powershell/azure/?view=azps-16.5.0",
+      "bytes_sampled": 44648,
+      "final_url": "https://learn.microsoft.com/en-us/powershell/azure/?view=azps-17.1.0",
       "review_status": "pending_human_review",
-      "sha256": "f7e8a4f3b7eee1501895a03a17bb7e50a6da2c2604ea8473fe8dfde75c1a90d2",
+      "sha256": "81eedada5dd45b3ca15befb642ce28f1f7cb7dc1a6acae4fd6c15740344d75df",
       "status": "ok",
       "url": "https://learn.microsoft.com/en-us/powershell/azure/overview"
     },
     "copilot-m365": {
-      "bytes_sampled": 34972,
+      "bytes_sampled": 34962,
       "final_url": "https://learn.microsoft.com/en-us/copilot/",
       "review_status": "pending_human_review",
-      "sha256": "38cb15b62fed360573c283daf116967fc72dd4a8d32af41665f26a1b92ddae0e",
+      "sha256": "416bcb5897f21bcf249641c186321a0f3ab7a94675e2e2f3db9ac711ce7d4900",
       "status": "ok",
       "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/"
     },
     "copilot-studio": {
-      "bytes_sampled": 67425,
+      "bytes_sampled": 67431,
       "final_url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/",
       "review_status": "pending_human_review",
-      "sha256": "e9ffc2c4ded1037b86c052c30ffd9c9281524071039caefc1bb1fa16bcc9ba64",
+      "sha256": "1b2b3de43313382f1e6cacda84ec857a40b67a10abbcd843a1924d7b196458a9",
       "status": "ok",
       "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/"
     },
@@ -6039,7 +6039,7 @@
       "bytes_sampled": 36112,
       "final_url": "https://learn.microsoft.com/en-us/credentials/",
       "review_status": "pending_human_review",
-      "sha256": "f989c2bde2aaa1d0da7b3051101f9f56eb95eece73f4c6d7286a857856063ce0",
+      "sha256": "a37fc622d6f20f7ea7b408aedef561e3f3099a4079096ba15368d81d56023a70",
       "status": "ok",
       "url": "https://learn.microsoft.com/en-us/credentials/"
     },
@@ -6047,7 +6047,7 @@
       "bytes_sampled": 56071,
       "final_url": "https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender",
       "review_status": "pending_human_review",
-      "sha256": "480a6db06c4be5318d024539f639bf827dfe7d05cd14135fb0812d6d76d4a481",
+      "sha256": "62061e127976036de46db99203d75576b3058e61c2a56cae70664ebfee24419c",
       "status": "ok",
       "url": "https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender"
     },
@@ -6055,7 +6055,7 @@
       "bytes_sampled": 58952,
       "final_url": "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra",
       "review_status": "pending_human_review",
-      "sha256": "3ee5ad72424669593f8ca3b8971028a0bf72b4fc01b23a45b8753dfd757c0fba",
+      "sha256": "d01fc7937153dc127a8a64f68f3241aafc70c9816f3256fd95f7e77c82d721b4",
       "status": "ok",
       "url": "https://learn.microsoft.com/en-us/entra/fundamentals/whatis"
     },
@@ -6063,7 +6063,7 @@
       "bytes_sampled": 39700,
       "final_url": "https://learn.microsoft.com/en-us/exchange/exchange-online",
       "review_status": "pending_human_review",
-      "sha256": "984689460e9c91b80042227e2edfdcb0004664e6f08272d46c18eb8691200565",
+      "sha256": "e9255ecfebc31870fb6a03ecaae8b37562e8a82ac469b895928005d0d07f8dee",
       "status": "ok",
       "url": "https://learn.microsoft.com/en-us/exchange/exchange-online"
     },
@@ -6071,7 +6071,7 @@
       "bytes_sampled": 64337,
       "final_url": "https://learn.microsoft.com/en-us/graph/overview",
       "review_status": "pending_human_review",
-      "sha256": "a4161cd38588fe248eac2475b26b7587a2efe67e03c2d74350d650182f4dce76",
+      "sha256": "8d846ebc4de2d2f5d8a5dd2b1de894be7a7e2143511ceaaf05b4e3148835b847",
       "status": "ok",
       "url": "https://learn.microsoft.com/en-us/graph/overview"
     },
@@ -6079,7 +6079,7 @@
       "bytes_sampled": 51004,
       "final_url": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview?view=graph-powershell-1.0",
       "review_status": "pending_human_review",
-      "sha256": "b9ef3929c20e48b38d460e75d8b46d54029eab88a6742773523eda9ce86821b6",
+      "sha256": "7b423e0de474ff8d5ac7695e2063e36d822766efd54a4448d320786055372af5",
       "status": "ok",
       "url": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
     },
@@ -6087,7 +6087,7 @@
       "bytes_sampled": 53749,
       "final_url": "https://learn.microsoft.com/en-us/intune/fundamentals/what-is-intune",
       "review_status": "pending_human_review",
-      "sha256": "f14e7b0e6a2ae35a764733946833bb0ed6e603d8381ee3cc54e08afee4acef71",
+      "sha256": "dc8bfd74b0ca9509f43e90af056b4100e17605fb5f127b9522530a8a7754d9d7",
       "status": "ok",
       "url": "https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/what-is-intune"
     },
@@ -6095,7 +6095,7 @@
       "bytes_sampled": 32945,
       "final_url": "https://learn.microsoft.com/en-us/microsoft-365/admin/?view=o365-worldwide",
       "review_status": "pending_human_review",
-      "sha256": "7b91ce4beb77db52571a4291b03c8e063ce68bd254fe54c1c78892f6e0e25fa1",
+      "sha256": "5ef0813f7236e51e437df6814db428468d19e552c9d32a6d5e0e9cd141814bd2",
       "status": "ok",
       "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/"
     },
@@ -6103,7 +6103,7 @@
       "bytes_sampled": 33145,
       "final_url": "https://learn.microsoft.com/en-us/purview/",
       "review_status": "pending_human_review",
-      "sha256": "8ee191fbb7d5c00d213288f740c4ab9df9b9b1710ff57490b1485a3f667fccea",
+      "sha256": "49ca63837907396a3936423d0e6a49732103a8d7a00679ff571cca7447f1be99",
       "status": "ok",
       "url": "https://learn.microsoft.com/en-us/purview/"
     },
@@ -6111,7 +6111,7 @@
       "bytes_sampled": 62220,
       "final_url": "https://learn.microsoft.com/en-us/sharepoint/introduction",
       "review_status": "pending_human_review",
-      "sha256": "2527837f4a0e60a614e1e09534c6847b7821f9e9b145f1b6b7e4e54e140a81d3",
+      "sha256": "5a9323762fc10e22d03b9f330423fe1a0540ae6472cf25e1fbe0b0fabaf62ce3",
       "status": "ok",
       "url": "https://learn.microsoft.com/en-us/sharepoint/sharepoint-online"
     },
@@ -6119,7 +6119,7 @@
       "bytes_sampled": 54035,
       "final_url": "https://learn.microsoft.com/en-us/microsoftteams/teams-overview",
       "review_status": "pending_human_review",
-      "sha256": "0f633012027c71cc4ef8a74decdc57fb15c72d9387f4a5390671b242a285ee90",
+      "sha256": "9c02c414c8d9a236bd16c714764e081fad48bd373402f60707dd91bd895b6c9f",
       "status": "ok",
       "url": "https://learn.microsoft.com/en-us/microsoftteams/teams-overview"
     }
