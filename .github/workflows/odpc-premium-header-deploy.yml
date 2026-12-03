@@ -38,64 +38,93 @@ jobs:
           path: odpc-header-backup/
           if-no-files-found: ignore
           retention-days: 15
-  title-browser-qa:
+  domain-header-qa:
     needs: release
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 45
     steps:
       - run: pip install playwright && python -m playwright install --with-deps chromium
-      - name: Inspect actual title and computed styles
+      - name: Discover published pages and compare both designs against About
         run: |
           python - <<'PY'
           from playwright.sync_api import sync_playwright
-          import json
+          import json, re, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+          from pathlib import Path
+          base = "https://odpc.de"
+          urls = {base+"/",base+"/about-me/",base+"/sonde/",base+"/contact-me/",base+"/unser-team/",base+"/one-control/",base+"/ki-mediathek/",base+"/news-signals/",base+"/remote-fernwartung/",base+"/preise-angebote/"}
+          visited=set()
+          def crawl(url):
+              if url in visited or urllib.parse.urlsplit(url).hostname!="odpc.de": return
+              visited.add(url)
+              try:
+                  req=urllib.request.Request(url,headers={"User-Agent":"ODPC-Design-QA/1.0"})
+                  with urllib.request.urlopen(req,timeout=20) as r: root=ET.fromstring(r.read(6000000))
+              except Exception as e:
+                  print("SITEMAP",url,str(e)); return
+              for loc in root.findall(".//{*}loc"):
+                  u=(loc.text or "").strip()
+                  if urllib.parse.urlsplit(u).hostname!="odpc.de": continue
+                  if root.tag.endswith("sitemapindex"):
+                      if any(x in u for x in ("page","post","wp-sitemap-posts")): crawl(u)
+                  elif root.tag.endswith("urlset"): urls.add(u)
+          for u in (base+"/wp-sitemap.xml",base+"/sitemap_index.xml",base+"/sitemap.xml"): crawl(u)
+          report=[]; issues=[]
+          Path("header-qa").mkdir(exist_ok=True)
           with sync_playwright() as p:
-              browser = p.chromium.launch()
-              configs = {
-                  "desktop": {"viewport": {"width": 1440, "height": 1000}},
-                  "mobile": dict(p.devices["Galaxy S9+"]),
-              }
-              for device, config in configs.items():
-                  ctx = browser.new_context(**config, locale="de-DE")
-                  page = ctx.new_page()
-                  page.goto("https://odpc.de/", wait_until="load", timeout=60000)
-                  switch = page.locator("#odpc-appearance-switch")
-                  switch.wait_for()
-                  for mode in ("blue", "green"):
-                      green = page.locator("html").get_attribute("data-odpc-appearance") == "green"
-                      if green != (mode == "green"):
-                          switch.click()
-                      result = page.evaluate("""() => {
-                        const nav = document.querySelector('#odpc-navigation');
-                        const title = getComputedStyle(nav, '::before');
-                        const bar = getComputedStyle(nav.querySelector('.odpc-menu-bar'));
-                        return {
-                          mode: document.documentElement.dataset.odpcAppearance,
-                          text: title.content, surface: title.backgroundColor,
-                          bar: bar.backgroundColor, border: title.borderTopWidth,
-                          shadow: title.boxShadow, padding: title.padding,
-                          overflow: document.documentElement.scrollWidth > innerWidth,
-                        };
+              browser=p.chromium.launch()
+              configs={"desktop":{"viewport":{"width":1440,"height":1000}},"mobile":dict(p.devices["Galaxy S9+"])}
+              for device,cfg in configs.items():
+                  ctx=browser.new_context(**cfg,locale="de-DE")
+                  page=ctx.new_page()
+                  def inspect(url,mode):
+                      page.goto(url,wait_until="domcontentloaded",timeout=30000)
+                      page.locator("#odpc-appearance-switch").wait_for(timeout=10000)
+                      green=page.locator("html").get_attribute("data-odpc-appearance")=="green"
+                      if green!=(mode=="green"): page.locator("#odpc-appearance-switch").click()
+                      page.wait_for_timeout(200)
+                      return page.evaluate("""() => {
+                        const nav=document.querySelector('#odpc-navigation'), bar=nav.querySelector('.odpc-menu-bar');
+                        const read=e=>{const s=getComputedStyle(e);return {background:s.backgroundColor,border:s.borderTopWidth,shadow:s.boxShadow,padding:s.padding,radius:s.borderRadius,color:s.color,minHeight:s.minHeight}};
+                        const ps=getComputedStyle(nav,'::before');
+                        return {marker:!!document.getElementById('odpc-header-harmony-v4'),nav:read(nav),bar:read(bar),title:{content:ps.content,background:ps.backgroundColor,border:ps.borderTopWidth,shadow:ps.boxShadow,padding:ps.padding,color:ps.color},button:read(nav.querySelector('.odpc-nav-toggle')),design:read(document.getElementById('odpc-appearance-switch')),overflow:document.documentElement.scrollWidth>innerWidth+2,logo:!!document.querySelector('#masthead img.custom-logo'),url:location.href};
                       }""")
-                      print(device, mode, json.dumps(result), flush=True)
-                      page.screenshot(path=f"header-{device}-{mode}.png")
-                      assert (result["mode"] == "green") == (mode == "green"), result
-                      assert "Oliver Dering IT-Consulting" in result["text"], result
-                      assert result["surface"] == result["bar"], result
-                      assert result["border"] == "0px" and result["shadow"] == "none", result
-                      assert not result["overflow"], result
-                      assert page.locator("#masthead img.custom-logo:visible").first.is_visible()
-                      assert page.locator("#odpc-utility-dock").is_visible()
-                      toggle = page.locator("#odpc-navigation .odpc-nav-toggle")
-                      toggle.click()
-                      assert page.locator("#odpc-nav-panel").is_visible()
-                      toggle.click()
-                      assert not page.locator("#odpc-nav-panel").is_visible()
+                  refs={mode:inspect(base+"/about-me/",mode) for mode in ("blue","green")}
+                  page.goto(base+"/",wait_until="domcontentloaded")
+                  for u in page.locator("#odpc-nav-panel a[href]").evaluate_all("(a)=>a.map(x=>x.href)"):
+                      q=urllib.parse.urlsplit(u)
+                      if q.hostname=="odpc.de" and not q.query: urls.add(urllib.parse.urlunsplit((q.scheme,q.netloc,q.path,"","")))
+                  for url in sorted(urls):
+                      for mode in ("blue","green"):
+                          row={"url":url,"device":device,"mode":mode}
+                          try:
+                              data=inspect(url,mode); row["computed"]=data
+                              ref=refs[mode]
+                              diffs=[k for k in ("nav","bar","button","design") if data[k]!=ref[k]]
+                              if data["title"]["content"] not in ("none","normal",'""'):
+                                  if data["title"]["background"]!=data["bar"]["background"] or data["title"]["border"]!="0px" or data["title"]["shadow"]!="none": diffs.append("pseudo-title")
+                              if not data["marker"]: diffs.append("stale-or-independent-template")
+                              if data["overflow"]: diffs.append("horizontal-overflow")
+                              if not data["logo"]: diffs.append("missing-logo")
+                              toggle=page.locator("#odpc-navigation .odpc-nav-toggle")
+                              if not page.locator("#odpc-nav-panel").is_visible(): toggle.click()
+                              if not page.locator("#odpc-nav-panel").is_visible(): diffs.append("menu-open")
+                              else: toggle.click()
+                              if page.locator("#odpc-nav-panel").is_visible(): diffs.append("menu-close")
+                              row["issues"]=diffs
+                              if diffs or url.rstrip("/") in (base,base+"/about-me",base+"/sonde"):
+                                  page.screenshot(path="header-qa/"+str(len(report))+"-"+device+"-"+mode+".png")
+                          except Exception as e: row["issues"]=[str(e)[:500]]
+                          report.append(row)
+                          if row["issues"]: issues.append(row)
+                          print(json.dumps(row,ensure_ascii=False),flush=True)
                   ctx.close()
               browser.close()
+          Path("header-qa/report.json").write_text(json.dumps({"discovered_urls":sorted(urls),"checks":report,"issues":issues},ensure_ascii=False,indent=2))
+          print("SUMMARY",len(urls),"URLs",len(report),"checks",len(issues),"exceptions")
+          if issues: raise SystemExit(1)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: header-visual-diagnostics
-          path: header-*.png
+          name: odpc-domain-header-qa
+          path: header-qa/
