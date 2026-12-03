@@ -1,0 +1,50 @@
+name: ODPC CV final live QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/odpc-cv-final-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify live pages and PDF signatures
+        run: |
+          python - <<'PY'
+          import urllib.request as u, urllib.parse as p, re, time
+          from html.parser import HTMLParser
+          root='https://odpc.de'
+          class Links(HTMLParser):
+              def __init__(self):super().__init__();self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=='a' and dict(attrs).get('href'):self.links.append(dict(attrs)['href'])
+          def get(path,pdf=False):
+              req=u.Request(root+path if path.startswith('/') else path,headers={'User-Agent':'ODPC live QA','Cache-Control':'no-cache',**({'Range':'bytes=0-4'} if pdf else {})})
+              with u.urlopen(req,timeout=25) as r:return r.read(5) if pdf else r.read().decode('utf-8','replace')
+          def links(html):
+              a=Links();a.feed(html);return set(a.links)
+          expected=['Lebenslauf-Oliver-Dering-deutsch.pdf','Lebenslauf_Oliver_Dering_EN.pdf','Lebenslauf_Oliver_Dering_FR.pdf','Lebenslauf_Oliver_Dering_ES1.pdf','Lebenslauf_Oliver_Dering_TR.pdf','Lebenslauf_Oliver_Dering_ZH.pdf','Lebenslauf_Oliver_Dering_AR.pdf']
+          docs=['Access-Schulung.pdf','Arbeitszeugnis-Oriental-Garden.pdf','Arbeitszeugnisse-Toll-Collect.pdf','Berufsschulzeugnis.pdf','Compaq-Zertifikat-Bonus-Kurse.pdf','Gesellenbrief.pdf','Schulzeugnis.pdf','Telesales-Zertifikat.pdf','Xerox-Zertifikat.pdf','Zwischenzeugnis-Toll-Collet.pdf']
+          for attempt in range(6):
+              about=get('/about-me/?cvqa=20261203');cv=get('/lebenslauf-oliver-dering/?cvqa=20261203')
+              if 'id="odpc-cv-downloads-2026"' in cv and 'id="odpc-cv-downloads-2026"' not in about:break
+              time.sleep(10)
+          a,c=links(about),links(cv)
+          assert 'id="odpc-cv-downloads-2026"' in cv
+          assert 'id="odpc-cv-downloads-2026"' not in about
+          assert 'class="oa-full-cv"' not in about and 'class="oa-cv-entry"' not in about
+          assert root+'/lebenslauf-oliver-dering/' in a
+          assert not any(h in a for h in ['#cv-de','#cv-english','#odpc-cv'])
+          for name in expected+docs:
+              url=root+'/wp-content/uploads/2026/'+('12/' if name in expected else '03/')+name
+              assert url in c, 'Missing CV link: '+name
+              assert url not in a, 'Unexpected About link: '+name
+              assert get(url,True)==b'%PDF-', 'Invalid PDF: '+name
+              print('PASS PDF',name)
+          for page in ['/kennenlernen','/struktur-portfolio']:
+              assert any('lebenslauf-oliver-dering' in h for h in links(get(page))),page
+              print('PASS central CV reference',page)
+          print('PASS About separation, 7 downloads, 10 preserved documents')
+          PY
