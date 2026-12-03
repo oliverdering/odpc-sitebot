@@ -358,3 +358,9 @@ add_filter('the_content', function ($content) {
  if (preg_match('~(<section class="odpc-about26"\\b.*?<section id="odpc-cv"\\b.*?</section></section>)~s', $content, $m)) return $m[1];
  return $content;
 }, 9999);
+
+/* CV page: remove only obsolete duplicate language navigation, not career evidence. */
+add_action('wp_footer', function () {
+ if (is_admin() || !is_page(1172)) return;
+ echo '<script>(function(){function clean(){const root=document.querySelector(".entry-content")||document.querySelector("main");if(!root||!document.getElementById("odpc-cv-downloads-2026"))return;root.querySelectorAll("details").forEach(function(d){const s=d.querySelector("summary");if(s&&/English version\\s*[–-]\\s*full CV and supporting documents/i.test(s.textContent||""))d.remove();});root.querySelectorAll("p,strong,div").forEach(function(e){if(e.children.length>5)return;const t=(e.textContent||"").trim();if(!/^Sprachfassungen:\\s*Deutsch\\b/i.test(t)||t.length>450)return;let target=e.closest("p");if(!target){target=e.closest("div");if(target&&target.querySelectorAll("p").length>3)target=null;}if(target&&target!==root)target.remove();});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",clean);else clean();})();</script>';
+}, 110);
