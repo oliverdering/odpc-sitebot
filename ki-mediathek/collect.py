@@ -149,7 +149,7 @@ def link_check(item):
   with urlopen(req,timeout=7) as r:
    return 'ok' if canonical(r.url) else 'unknown'
  except HTTPError as e:return 'gone' if e.code in (404,410) else 'unknown'
- except OSError:return 'unknown'
+ except (OSError, UnicodeError, ValueError):return 'unknown'
 
 def collect(old, now):
  config=json.loads((ROOT/'editorial.json').read_text())
