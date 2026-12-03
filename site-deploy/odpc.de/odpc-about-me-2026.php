@@ -308,24 +308,53 @@ html[data-odpc-appearance="green"] body.postid-1093 #primary .entry-meta,html[da
 }, 101);
 
 
-/* CV page only: preserve original career and certificate markup. */
+/* CV page: compact, accessible language selector; preserve all existing career and certificate content. */
 add_filter('the_content', function ($content) {
-    if (is_admin() || !is_page(1172) || !in_the_loop() || !is_main_query() || strpos($content, 'odpc-cv-downloads-2026') !== false) return $content;
-    $downloads = '<section id="odpc-cv-downloads-2026" aria-label="Lebenslauf als PDF"><h2>Lebenslauf als PDF</h2><p>Bitte wähle deine bevorzugte Sprache.</p><div class="odpc-cv-download-grid"><a href="https://odpc.de/wp-content/uploads/2026/12/Lebenslauf-Oliver-Dering-deutsch.pdf" download hreflang="de"><strong>DE</strong> Deutsch <small>PDF</small></a><a href="https://odpc.de/wp-content/uploads/2026/12/Lebenslauf_Oliver_Dering_EN.pdf" download hreflang="en"><strong>EN</strong> English <small>PDF</small></a><a href="https://odpc.de/wp-content/uploads/2026/12/Lebenslauf_Oliver_Dering_FR.pdf" download hreflang="fr"><strong>FR</strong> Français <small>PDF</small></a><a href="https://odpc.de/wp-content/uploads/2026/12/Lebenslauf_Oliver_Dering_ES1.pdf" download hreflang="es"><strong>ES</strong> Español <small>PDF</small></a><a href="https://odpc.de/wp-content/uploads/2026/12/Lebenslauf_Oliver_Dering_TR.pdf" download hreflang="tr"><strong>TR</strong> Türkçe <small>PDF</small></a><a href="https://odpc.de/wp-content/uploads/2026/12/Lebenslauf_Oliver_Dering_ZH.pdf" download hreflang="zh"><strong>ZH</strong> 中文 <small>PDF</small></a><a href="https://odpc.de/wp-content/uploads/2026/12/Lebenslauf_Oliver_Dering_AR.pdf" download hreflang="ar"><strong>AR</strong> العربية <small>PDF</small></a></div></section>';
-    return $downloads . $content;
+ if (is_admin() || !is_page(1172) || !in_the_loop() || !is_main_query() || strpos($content, 'odpc-cv-downloads-2026') !== false) return $content;
+ $items = [
+ ['de','🇩🇪 Deutsch','Lebenslauf herunterladen','Lebenslauf-Oliver-Dering-deutsch.pdf'],
+ ['en','🇬🇧 English','Download CV','Lebenslauf_Oliver_Dering_EN.pdf'],
+ ['fr','🇫🇷 Français','Télécharger le CV','Lebenslauf_Oliver_Dering_FR.pdf'],
+ ['es','🇪🇸 Español','Descargar currículum','Lebenslauf_Oliver_Dering_ES1.pdf'],
+ ['tr','🇹🇷 Türkçe','Özgeçmişi indir','Lebenslauf_Oliver_Dering_TR.pdf'],
+ ['zh','🇨🇳 中文','下载简历','Lebenslauf_Oliver_Dering_ZH.pdf'],
+ ['ar','🇸🇦 العربية','تنزيل السيرة الذاتية','Lebenslauf_Oliver_Dering_AR.pdf']
+ ];
+ $options = '';
+ foreach ($items as $item) {
+  $url = 'https://odpc.de/wp-content/uploads/2026/12/'.$item[3];
+  $options .= '<option value="'.esc_url($url).'" data-label="'.esc_attr($item[2]).'" lang="'.esc_attr($item[0]).'">'.esc_html($item[1]).'</option>';
+ }
+ $html = '<section id="odpc-cv-downloads-2026" aria-labelledby="odpc-cv-heading"><div class="odpc-cv-head"><strong id="odpc-cv-heading">Lebenslauf / Curriculum Vitae</strong><small>CV · Résumé · Currículum · Özgeçmiş · 简历 · السيرة الذاتية</small></div><label for="odpc-cv-language">Sprache / Language / Langue / Idioma</label><div class="odpc-cv-controls"><select id="odpc-cv-language" aria-label="PDF-Sprache auswählen">'.$options.'</select><a id="odpc-cv-download-link" href="https://odpc.de/wp-content/uploads/2026/12/Lebenslauf-Oliver-Dering-deutsch.pdf" download>↓ Lebenslauf herunterladen</a></div></section>';
+ return $html . $content;
 }, 60);
 add_action('wp_head', function () {
-    if (is_admin() || !is_page(1172)) return;
-    echo '<style id="odpc-cv-download-style">
-    #odpc-cv-downloads-2026{margin:0 auto 24px;padding:18px;border:1px solid #54738f;border-radius:12px;background:#1c3047;color:#eaf2fc;max-width:100%;box-sizing:border-box}
-    #odpc-cv-downloads-2026 h2{font-size:clamp(18px,3vw,23px);margin:0 0 6px;color:#fff}
-    #odpc-cv-downloads-2026 p{margin:0 0 12px;color:#eaf2fc}
-    #odpc-cv-downloads-2026 .odpc-cv-download-grid{display:flex;flex-wrap:wrap;gap:8px}
-    #odpc-cv-downloads-2026 a{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #54738f;border-radius:7px;color:#eaf2fc;background:#253e58;text-decoration:none;font-size:14px}
-    #odpc-cv-downloads-2026 a small{font-size:10px;opacity:.85}
-    #odpc-cv-downloads-2026 a:focus-visible{outline:3px solid #8fc7ff;outline-offset:2px}
-    html[data-odpc-appearance="green"] #odpc-cv-downloads-2026{background:#faf7ed;border-color:#91ac8b;color:#294735}
-    html[data-odpc-appearance="green"] #odpc-cv-downloads-2026 :is(h2,p){color:#294735}
-    html[data-odpc-appearance="green"] #odpc-cv-downloads-2026 a{background:#e4eadb;color:#294735;border-color:#91ac8b}
-    </style>';
-}, 100);
+ if (is_admin() || !is_page(1172)) return;
+ echo '<style id="odpc-cv-download-style">
+ #odpc-cv-downloads-2026{max-width:540px;margin:0 auto 24px;padding:16px 18px;border:1px solid #547ca3;border-radius:12px;background:#1c3047;color:#eaf2fc;box-sizing:border-box}
+ #odpc-cv-downloads-2026 *{box-sizing:border-box}
+ #odpc-cv-downloads-2026 .odpc-cv-head{display:flex;flex-direction:column;gap:3px;margin-bottom:12px}
+ #odpc-cv-downloads-2026 strong{color:#fff;font-size:18px}
+ #odpc-cv-downloads-2026 small{color:#c4d9ef;font-size:12px}
+ #odpc-cv-downloads-2026 label{display:block;color:#eaf2fc;font-size:13px;margin-bottom:5px}
+ #odpc-cv-downloads-2026 .odpc-cv-controls{display:flex;gap:9px;flex-wrap:wrap}
+ #odpc-cv-downloads-2026 select{flex:1 1 180px;min-width:0;padding:10px;border:1px solid #7ba6d1;border-radius:7px;background:#f7fbff;color:#173c67;font:inherit}
+ #odpc-cv-download-link{display:inline-flex;justify-content:center;align-items:center;flex:1 1 180px;padding:10px 12px;border-radius:7px;background:#23619b;color:#fff!important;text-decoration:none;font-weight:650;font-size:14px;text-align:center}
+ #odpc-cv-downloads-2026 :is(select,a):focus-visible{outline:3px solid #9bd2ff;outline-offset:3px}
+ html[data-odpc-appearance="green"] #odpc-cv-downloads-2026{background:#faf7ed;border-color:#91ac8b;color:#294735}
+ html[data-odpc-appearance="green"] #odpc-cv-downloads-2026 :is(strong,label,small){color:#294735}
+ html[data-odpc-appearance="green"] #odpc-cv-download-link{background:#315f40;color:#fff!important}
+ </style>';
+},100);
+add_action('wp_footer', function () {
+ if (is_admin() || !is_page(1172)) return;
+ echo '<script>(function(){const s=document.getElementById("odpc-cv-language"),a=document.getElementById("odpc-cv-download-link");if(!s||!a)return;function sync(){const o=s.options[s.selectedIndex];if(!o)return;a.href=o.value;const label=o.getAttribute("data-label")||"Download CV";a.textContent="↓ "+label;a.setAttribute("aria-label",label);a.setAttribute("hreflang",o.lang||"de");}s.addEventListener("change",sync);sync();})();</script>';
+},100);
+
+/* Final About-Me content guard: retain the concise profile and CV link, never append legacy full CV. */
+add_filter('the_content', function ($content) {
+ if (!odpc_about_2026_target() || !in_the_loop() || !is_main_query()) return $content;
+ if (strpos($content, 'class="odpc-about26"') === false) return $content;
+ if (preg_match('~(<section class="odpc-about26"\\b.*?<section id="odpc-cv"\\b.*?</section></section>)~s', $content, $m)) return $m[1];
+ return $content;
+}, 9999);

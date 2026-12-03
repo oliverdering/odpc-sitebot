@@ -24,10 +24,15 @@ def fetch_html(url):
 def check():
     token = str(time.time_ns())
     about = fetch_html("https://odpc.de/about-me/?odpc_about_qa=" + token)
-    about_required = ["odpc-about26", "odpc-cv"]
+    about_required = ["odpc-about26", "Lebenslauf &amp; Nachweise"]
     missing = [x for x in about_required if x not in about]
     if missing:
         raise RuntimeError("About page missing plugin markers: " + ", ".join(missing))
+    cv = fetch_html("https://odpc.de/lebenslauf-oliver-dering/?odpc_cv_qa=" + token)
+    if "odpc-cv-downloads-2026" not in cv or "odpc-cv-language" not in cv:
+        raise RuntimeError("CV page missing compact selector")
+    if "odpc-cv-download-grid" in cv:
+        raise RuntimeError("Old CV download grid still present")
     article = fetch_html("https://odpc.de/von-der-hardware-bis-zur-ki-it-und-digitale-assistenz-aus-einer-hand/?odpc_team_qa=" + token)
     article_required = ["odpc-complete-team-2026", "Oxana", "Claire", "Claude", "Microsoft Copilot"]
     missing = [x for x in article_required if x not in article]
