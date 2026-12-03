@@ -38,3 +38,38 @@ jobs:
           path: odpc-header-backup/
           if-no-files-found: ignore
           retention-days: 15
+  title-browser-qa:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Inspect actual title and computed styles
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json,time
+          with sync_playwright() as p:
+              b=p.chromium.launch()
+              page=b.new_page(viewport={"width":390,"height":900})
+              page.goto("https://odpc.de/?header_qa="+str(time.time()),wait_until="domcontentloaded")
+              page.wait_for_selector("#odpc-navigation .odpc-menu-bar")
+              page.wait_for_timeout(2000)
+              for mode in ["blue","green"]:
+                  if mode=="green": page.locator("#odpc-appearance-switch").click()
+                  page.wait_for_timeout(500)
+                  result=page.evaluate("""() => {
+                    const bar=document.querySelector('#odpc-navigation .odpc-menu-bar'), br=bar.getBoundingClientRect();
+                    const norm=e=>(e.textContent||'').replace(/\\s+/g,' ').trim();
+                    const list=[...document.querySelectorAll('body *')].filter(e=>{let r=e.getBoundingClientRect(),t=norm(e);return r.width>0&&r.height>0&&r.bottom<=br.bottom+5&&t.length<250&&/Oliver Dering/i.test(t)&&/Webdesign/i.test(t)});
+                    return {bar:getComputedStyle(bar).backgroundColor, candidates:list.map(e=>{const s=getComputedStyle(e);return {tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'',text:norm(e),bg:s.backgroundColor,border:s.borderWidth,shadow:s.boxShadow,html:e.outerHTML.slice(0,1200)}})};
+                  }""")
+                  print(mode,json.dumps(result,ensure_ascii=False),flush=True)
+                  page.screenshot(path="header-"+mode+".png")
+              b.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: header-visual-diagnostics
+          path: header-*.png
