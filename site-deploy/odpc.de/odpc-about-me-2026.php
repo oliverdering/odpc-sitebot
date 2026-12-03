@@ -388,3 +388,23 @@ add_filter('the_content', function ($content) {
  foreach ($root->childNodes as $child) $html .= $dom->saveHTML($child);
  return $html;
 }, 9999);
+
+/* CV-only social preview: use the same portrait as the visible CV/About Me presentation. */
+function odpc_cv_social_portrait_2026() {
+    return 'https://odpc.de/wp-content/uploads/2026/08/1786371119667.png.webp';
+}
+function odpc_cv_social_page_2026() {
+    return !is_admin() && is_page(1172);
+}
+add_filter('rank_math/opengraph/facebook/og_image', function($image) {
+    return odpc_cv_social_page_2026() ? odpc_cv_social_portrait_2026() : $image;
+}, 999);
+add_filter('rank_math/opengraph/twitter/image', function($image) {
+    return odpc_cv_social_page_2026() ? odpc_cv_social_portrait_2026() : $image;
+}, 999);
+add_filter('wpseo_opengraph_image', function($image) {
+    return odpc_cv_social_page_2026() ? odpc_cv_social_portrait_2026() : $image;
+}, 999);
+add_filter('wpseo_twitter_image', function($image) {
+    return odpc_cv_social_page_2026() ? odpc_cv_social_portrait_2026() : $image;
+}, 999);
