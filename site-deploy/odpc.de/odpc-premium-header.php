@@ -460,3 +460,36 @@ html[data-odpc-appearance=green] .entry-content :is(section,article,aside,div)[s
 html[data-odpc-appearance=green] .entry-content :is(section,article,aside,div)[style*="background-color"] :is(h1,h2,h3,h4,p,li,strong,small){color:#171b18!important}
 </style>
 <?php },1001);
+
+/* Harmonize the public header only; preserve navigation and global appearance controls. */
+add_action('wp_head', function () {
+ if (is_admin()) return;
+ ?>
+<style id="odpc-header-harmony-v1">
+html body{--odpc-header-surface:#161b24;--odpc-header-ink:#f4f3ef}
+html[data-odpc-appearance=green] body{--odpc-header-surface:#f5efdf;--odpc-header-ink:#171b18}
+html body #masthead,html body #odpc-navigation,
+html[data-odpc-appearance=green] body.home #masthead,
+html[data-odpc-appearance=green] body.home #odpc-navigation,
+html[data-odpc-appearance=green] body:not(.home) #masthead,
+html[data-odpc-appearance=green] body:not(.home) #odpc-navigation{background:var(--odpc-header-surface)!important;background-image:none!important;max-width:none!important;width:100%!important;margin:0!important;box-shadow:none!important;border:0!important;box-sizing:border-box}
+html body #masthead :is(.ast-above-header-wrap,.ast-above-header-bar,.site-above-header-wrap,.ast-builder-grid-row,.site-branding,.ast-site-title-wrap),
+html[data-odpc-appearance=green] body:not(.home) #masthead .ast-site-title-wrap{background:var(--odpc-header-surface)!important;background-image:none!important;border:0!important;box-shadow:none!important}
+html body #odpc-navigation .odpc-menu-bar,
+html[data-odpc-appearance=green] body.home #odpc-navigation .odpc-menu-bar,
+html[data-odpc-appearance=green] body:not(.home) #odpc-navigation .odpc-menu-bar{background:var(--odpc-header-surface)!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;box-sizing:border-box}
+html body #masthead :is(.site-title,.site-title a,.site-description){color:var(--odpc-header-ink)!important}
+html body.home #content>.ast-container{padding-top:0!important}
+html body.home #primary,html body.home .ast-article-single,html body.home .entry-content{margin-top:0!important;padding-top:0!important}
+html body.home #odpc-home{margin-top:0!important;padding-top:clamp(12px,2vw,24px)!important}
+html body.home #odpc-home .ob-hero{margin-top:0!important}
+@media(max-width:768px){
+ html body #masthead{padding:12px 12px 0!important}
+ html body #odpc-navigation{padding:0 12px 8px!important}
+ html body #odpc-navigation .odpc-menu-bar{min-height:48px;padding:5px 0!important}
+ html body #masthead .ast-site-title-wrap{padding:10px 12px!important}
+ html body.home #odpc-home{padding-top:12px!important}
+}
+</style>
+<?php
+}, 10000);
