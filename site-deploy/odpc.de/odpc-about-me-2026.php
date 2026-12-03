@@ -350,3 +350,11 @@ add_action('wp_footer', function () {
  if (is_admin() || !is_page(1172)) return;
  echo '<script>(function(){const s=document.getElementById("odpc-cv-language"),a=document.getElementById("odpc-cv-download-link");if(!s||!a)return;function sync(){const o=s.options[s.selectedIndex];if(!o)return;a.href=o.value;const label=o.getAttribute("data-label")||"Download CV";a.textContent="↓ "+label;a.setAttribute("aria-label",label);a.setAttribute("hreflang",o.lang||"de");}s.addEventListener("change",sync);sync();})();</script>';
 },100);
+
+/* Final About-Me content guard: retain the concise profile and CV link, never append legacy full CV. */
+add_filter('the_content', function ($content) {
+ if (!odpc_about_2026_target() || !in_the_loop() || !is_main_query()) return $content;
+ if (strpos($content, 'class="odpc-about26"') === false) return $content;
+ if (preg_match('~(<section class="odpc-about26"\\b.*?<section id="odpc-cv"\\b.*?</section></section>)~s', $content, $m)) return $m[1];
+ return $content;
+}, 9999);
