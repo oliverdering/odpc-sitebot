@@ -30,7 +30,7 @@ def site_has_marker():
     req = Request(url, headers={"User-Agent": "ODPC-Deployment-SmokeTest/1.0", "Cache-Control": "no-cache"})
     with urlopen(req, timeout=30) as response:
         html = response.read().decode("utf-8", "replace")
-    if "sonde-drol-v1" not in html or "DJI Mini 4 Pro" not in html:
+    if not all(marker in html for marker in ("sonde-drol-v1", "DJI Mini 4 Pro", "sonde-story", "sonde-journal", "equipment-visual", "sonde-map-export")):
         return False
     alpha = Request("https://odpc.de/d-r-o-l?drol_qa=" + str(int(time.time())),
                     headers={"Cache-Control": "no-cache"})
@@ -46,7 +46,7 @@ def main():
     pw = os.environ.get("ODPC_SFTP_PASSWORD", "")
     if not pw:
         raise RuntimeError("Missing ODPC_SFTP_PASSWORD GitHub secret")
-    if not SOURCE.is_file() or SOURCE.stat().st_size > 30000:
+    if not SOURCE.is_file() or SOURCE.stat().st_size > 100000:
         raise RuntimeError("Expected reviewed ODPC PHP module missing or oversized")
     transport = paramiko.Transport((HOST, 22))
     transport.start_client(timeout=20)
@@ -71,7 +71,7 @@ def main():
             existed = False
             try:
                 entry = sftp.lstat(REMOTE)
-                if not stat.S_ISREG(entry.st_mode) or entry.st_size > 30000:
+                if not stat.S_ISREG(entry.st_mode) or entry.st_size > 100000:
                     raise RuntimeError("Unexpected existing target; refusing overwrite")
                 sftp.get(REMOTE, str(previous))
                 existed = True
