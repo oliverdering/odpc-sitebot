@@ -1,0 +1,49 @@
+name: ODPC CV media read-only inventory
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/odpc-cv-media-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: python -m pip install 'paramiko>=3.4,<5'
+      - name: Inventory and verify public CV PDFs
+        env:
+          ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
+        run: |
+          python - <<'PY'
+          import os, base64, hashlib, hmac, stat, re, posixpath
+          from urllib.parse import quote
+          from urllib.request import urlopen, Request
+          import paramiko
+          root='/clickandbuilds/Dering/wp-content/uploads'
+          t=paramiko.Transport(('home119567219.1and1-data.host',22))
+          t.start_client(timeout=20)
+          try:
+              pin='SHA256:'+base64.b64encode(hashlib.sha256(t.get_remote_server_key().asbytes()).digest()).decode().rstrip('=')
+              if not hmac.compare_digest(pin,'SHA256:1gx2w8Rtv3wCgi7Jh8myf/KVd72cRQbow03UP8P095Q'): raise RuntimeError('Host key mismatch')
+              t.auth_password('acc1461323326',os.environ['ODPC_SFTP_PASSWORD'])
+              with paramiko.SFTPClient.from_transport(t) as s:
+                  for year in sorted(s.listdir_attr(root),key=lambda a:a.filename):
+                      if not stat.S_ISDIR(year.st_mode) or not re.fullmatch(r'20[0-9]{2}',year.filename): continue
+                      yp=posixpath.join(root,year.filename)
+                      for month in s.listdir_attr(yp):
+                          if not stat.S_ISDIR(month.st_mode) or not re.fullmatch(r'0[1-9]|1[0-2]',month.filename): continue
+                          mp=posixpath.join(yp,month.filename)
+                          for f in s.listdir_attr(mp):
+                              if not stat.S_ISREG(f.st_mode) or not re.fullmatch(r'(?i)(?:lebenslauf|oliver.dering.master.cv|curriculum.vitae)[a-z0-9 _().-]*\.pdf',f.filename): continue
+                              url='https://odpc.de/wp-content/uploads/'+quote(year.filename+'/'+month.filename+'/'+f.filename)
+                              try:
+                                  with urlopen(Request(url,headers={'Range':'bytes=0-4','User-Agent':'ODPC CV QA'}),timeout=15) as response:
+                                      ok=response.read(5)==b'%PDF-'
+                                  print(f'{url} | bytes={f.st_size} | mtime={f.st_mtime} | PDF={ok}')
+                              except Exception as e:
+                                  print(f'{url} | HTTP verification failed: {type(e).__name__}')
+          finally:
+              t.close()
+          PY
