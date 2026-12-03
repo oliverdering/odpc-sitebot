@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: ODPC About Me 2026
- * Description: Chronological profile with live HTML CV and original certificate links; voice dock untouched.
- * Version: 2.0.2
+ * Description: Professional profile with separate CV link; voice dock untouched.
+ * Version: 2.1.0
  */
 if (!defined('ABSPATH')) { exit; }
 function odpc_about_2026_target() {
@@ -52,21 +52,6 @@ html[data-odpc-appearance="green"] .odpc-about26 summary small,html[data-odpc-ap
 
 add_filter('the_content', function($original) {
  if (!odpc_about_2026_target() || !in_the_loop() || !is_main_query()) return $original;
- $cv=get_post(1172);
- $cv_html=($cv && $cv->post_status==='publish') ? $cv->post_content : '<p>Lebenslauf: <a href="https://odpc.de/lebenslauf-oliver-dering/">Originalseite öffnen</a></p>';
- // Wrap the original career entries without deleting their content, certificate URLs or download links.
- $cv_html=preg_replace_callback('~<div class="cv-block">(.*?)</div>~si', function($m) {
-   $label='Berufliche Station';
-   if(preg_match('~<p class="cv-date">(.*?)</p>~si',$m[1],$date)) $label=wp_strip_all_tags($date[1]);
-   if(preg_match('~<p class="cv-role">(.*?)</p>~si',$m[1],$role)) $label.=' · '.wp_strip_all_tags($role[1]);
-   // The summary already shows date and role; retain document links in the expanded body.
-   $body = preg_replace('~<p class="cv-date">.*?</p>~si', '', $m[1], 1);
-   $body = preg_replace_callback('~<p class="cv-role">(.*?)</p>~si', function($role_html) {
-     preg_match_all('~<a\\b[^>]*>.*?</a>~si', $role_html[1], $links);
-     return !empty($links[0]) ? '<p class="cv-docstack">'.implode(' ', $links[0]).'</p>' : '';
-   }, $body, 1);
-   return '<details class="oa-cv-entry"><summary>'.esc_html($label).'</summary><div class="oa-body">'.$body.'</div></details>';
- },$cv_html);
  $groups=[
  ['01 · Leistungsspektrum','Webdesign, Websites & Hosting','Individuelle Webseiten in jedem passenden Stil: von klaren Business-Websites über Gastronomie und Dienstleister bis zu interaktiven Plattformen. WordPress, responsive Gestaltung, Domains, Hosting, Wartung, SEO, Formulare, Mehrsprachigkeit und technische Betreuung.','https://odpc.de/webdesign/'],
  ['02 · Leistungsspektrum','Enterprise-IT, Infrastruktur & Support','Windows Server und Clients, VMware vSphere/ESXi/Horizon, Netzwerk, Betrieb, Fehleranalyse, IT-Sicherheit, Backup, Automatisierung und Second-/Third-Level-Support.','https://odpc.de/'],
@@ -75,9 +60,9 @@ add_filter('the_content', function($original) {
  ['05 · Projekte','D.R.O.L., SONDE & Engineering','Drohnen- und Sensorikentwicklung, Wissensplattform, GroundScan/AirScan und vernetzte technische Konzepte.','https://drol.odpc.de/'],
  ['06 · Referenzen','Websites und digitale Kundenprojekte','Individuelle Umsetzungen für unterschiedliche Branchen, etwa Gastronomie, Immobilien, Kanzleien und technische Dienstleistungen.','https://odpc.de/kunden-referenzen/']
  ];
- $html='<section class="odpc-about26" aria-label="Oliver Dering – Leistungen, Projekte und Lebenslauf"><div class="oa-intro"><img class="oa-portrait" src="https://odpc.de/wp-content/uploads/2026/08/1786371119667.png.webp" alt="Porträt Oliver Dering" width="168" height="168"><div class="oa-hero-copy"><p class="oa-kicker">ODPC · Oliver Dering</p><h2>25+ Jahre IT. Webseiten, Hosting, Infrastruktur und KI.</h2><p>Ich plane, gestalte, hoste und betreue Websites in unterschiedlichen Stilrichtungen – und verbinde das mit langjähriger Enterprise-IT-Erfahrung, Automatisierung und moderner KI-Integration. Von der ersten Idee bis zum stabilen Betrieb.</p><div class="oa-links"><a href="#odpc-stationen">Leistungen ansehen</a><a href="#odpc-cv">Lebenslauf & Downloads</a></div></div></div><h2 id="odpc-stationen" style="margin-top:34px">Was ich heute anbiete und entwickle</h2><div class="oa-grid">';
+ $html='<section class="odpc-about26" aria-label="Oliver Dering – Kompetenzen, Leistungen und Projekte"><div class="oa-intro"><img class="oa-portrait" src="https://odpc.de/wp-content/uploads/2026/08/1786371119667.png.webp" alt="Porträt Oliver Dering" width="168" height="168"><div class="oa-hero-copy"><p class="oa-kicker">ODPC · Oliver Dering</p><h2>25+ Jahre IT-Erfahrung. Infrastruktur, Digitalisierung und Applied AI.</h2><p>Ich unterstütze Unternehmen dabei, IT zuverlässig zu betreiben, digitale Prozesse zu verbessern und KI sinnvoll in bestehende Systeme zu integrieren. Als erfahrener IT-Consultant verbinde ich Enterprise-Infrastruktur, technischen Support, Webentwicklung und Automatisierung mit praktischer Umsetzung. Für Geschäftskunden und Arbeitgeber bringe ich technische Erfahrung, eigenständige Problemlösung und einen klaren Blick für betriebliche Anforderungen mit.</p><div class="oa-links"><a href="#odpc-stationen">Leistungen ansehen</a></div></div></div><h2 id="odpc-stationen" style="margin-top:34px">Was ich heute anbiete und entwickle</h2><div class="oa-grid">';
  foreach($groups as $g) $html.='<details><summary><span>'.esc_html($g[1]).'</span></summary><div class="oa-body"><p>'.esc_html($g[2]).'</p><a href="'.esc_url($g[3]).'">Details ansehen →</a></div></details>';
- $html.='</div><section class="oa-career"><h2>Berufliche Erfahrung auf einen Blick</h2><div class="oa-grid"><details><summary><span><small>Aktuell · 2024–2026</small>ODPC, Applied AI & digitale Lösungen</span></summary><div class="oa-body"><p>Eigenständige Entwicklung von Websites, Hosting- und KI-Integrationslösungen, digitalen Plattformen und Automatisierungen. IT-Verantwortung und KI-Einführung im Kanzlei- und Unternehmensumfeld.</p></div></details><details><summary><span><small>2021–2023</small>Enterprise-IT · Deutsche Telekom / VMware</span></summary><div class="oa-body"><p>Second- und Third-Level-Support für produktive VMware-, Server- und VDI-Infrastrukturen im Finanz- und Leasingumfeld.</p></div></details><details><summary><span><small>Frühere IT-Laufbahn</small>IT-Beratung, Systembetrieb & internationaler Support</span></summary><div class="oa-body"><p>Mehr als 25 Jahre Erfahrung mit IT-Infrastruktur, Kundenprojekten, Systemadministration, Support und technischer Beratung. Die vollständigen Arbeitgeber, Zeiträume und Tätigkeiten stehen im detaillierten Lebenslauf.</p></div></details></div></section><section id="odpc-cv" class="oa-footer"><h2>Vollständiger Lebenslauf & Nachweise</h2><p>Alle Stationen, Tätigkeiten, Zeugnisse, Zertifikate und Dokumente bleiben vollständig erhalten. Bei Bedarf kannst du die ausführliche Fassung öffnen.</p><p class="oa-language-links"><a href="#cv-de">Lebenslauf auf Deutsch</a> · <a href="#cv-english">Curriculum vitae in English</a></p><details class="oa-full-cv"><summary>Detaillierten Lebenslauf mit allen Stationen öffnen</summary><div class="oa-body"><p><a href="https://odpc.de/lebenslauf-oliver-dering/">Original-Lebenslauf und Downloads separat öffnen →</a></p><div class="oa-cv">'.$cv_html.'</div></div></details></section></section>';
+ $html.='</div><section class="oa-career"><h2>Berufliche Erfahrung auf einen Blick</h2><div class="oa-grid"><details><summary><span><small>Aktuell · 2024–2026</small>ODPC, Applied AI & digitale Lösungen</span></summary><div class="oa-body"><p>Eigenständige Entwicklung von Websites, Hosting- und KI-Integrationslösungen, digitalen Plattformen und Automatisierungen. IT-Verantwortung und KI-Einführung im Kanzlei- und Unternehmensumfeld.</p></div></details><details><summary><span><small>2021–2023</small>Enterprise-IT · Deutsche Telekom / VMware</span></summary><div class="oa-body"><p>Second- und Third-Level-Support für produktive VMware-, Server- und VDI-Infrastrukturen im Finanz- und Leasingumfeld.</p></div></details><details><summary><span><small>Frühere IT-Laufbahn</small>IT-Beratung, Systembetrieb & internationaler Support</span></summary><div class="oa-body"><p>Mehr als 25 Jahre Erfahrung mit IT-Infrastruktur, Kundenprojekten, Systemadministration, Support und technischer Beratung. Diese Erfahrung bildet die Grundlage für meine heutigen Beratungs- und Entwicklungsprojekte.</p></div></details></div></section><section id="odpc-cv" class="oa-footer"><p>Weitere Informationen zu meinem beruflichen Werdegang und meinen Qualifikationen: <a href="https://odpc.de/lebenslauf-oliver-dering/">Lebenslauf &amp; Nachweise</a>.</p></section></section>';
  return $html;
 }, 50);
 
@@ -92,30 +77,6 @@ html[data-odpc-appearance="green"] body.page-id-1066 .odpc-about26 .oa-grid deta
 .odpc-about26 .oa-language-links{display:flex;flex-wrap:wrap;gap:8px 14px}
 </style>';
 }, 999);
-add_action('wp_footer', function () {
-    if (!odpc_about_2026_target()) return;
-    ?>
-    <script id="odpc-about-cv-navigation">
-    (function(){
-      function openCV(hash, scroll){
-        if(hash!=='#cv-de' && hash!=='#cv-english') return;
-        var target=document.getElementById(hash.slice(1));
-        if(!target) return;
-        var node=target;
-        while(node){if(node.tagName==='DETAILS') node.open=true; node=node.parentElement;}
-        if(scroll) requestAnimationFrame(function(){target.scrollIntoView({block:'start'});});
-      }
-      document.addEventListener('click',function(event){
-        var link=event.target.closest('a[href="#cv-de"],a[href="#cv-english"]');
-        if(link) openCV(link.getAttribute('href'),true);
-      });
-      window.addEventListener('hashchange',function(){openCV(location.hash,true);});
-      openCV(location.hash,true);
-    })();
-    </script>
-    <?php
-}, 999);
-
 /**
  * Global presentation copy: one concise service statement in the branded header.
  * Leaves navigation, homepage hero content, and floating voice/language dock unchanged.
