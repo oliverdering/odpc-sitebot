@@ -6,6 +6,7 @@ import hmac
 import os
 from pathlib import Path
 import posixpath
+import re
 import stat
 import sys
 import time
@@ -25,15 +26,43 @@ REMOTE = posixpath.join(REMOTE_DIR, FILE)
 TEMP = REMOTE + ".deploying"
 
 
-def site_has_marker():
-    url = "https://odpc.de/?odpc_header_qa=" + str(int(time.time()))
+def site_has_marker(fresh=True):
+    url = "https://odpc.de/"
+    if fresh:
+        url += "?odpc_header_qa=" + str(time.time_ns())
     req = Request(url, headers={"User-Agent": "ODPC-Deployment-SmokeTest/1.0", "Cache-Control": "no-cache"})
     with urlopen(req, timeout=30) as response:
         html = response.read().decode("utf-8", "replace")
     if not ("id=\"odpc-navigation\"" in html and "id=\"odpc-nav-panel\"" in html and "odpc-premium-header-style" in html):
         return False
+    if 'id="odpc-header-harmony-v3"' not in html:
+        return False
     nav = html.split('id="odpc-nav-panel"', 1)[1].split("</nav>", 1)[0]
     return all(item in nav for item in ("Impressum", "Datenschutz", "/impressum/", "/datenschutzerklaerung/"))
+
+
+def expire_home_cache(sftp):
+    cache = posixpath.join(ROOT, "wp-content", "cache")
+    for relative in ("wpo-cache/odpc.de", "all", "wpfc-mobile-cache"):
+        directory = posixpath.join(cache, relative)
+        try:
+            if not stat.S_ISDIR(sftp.lstat(directory).st_mode):
+                raise RuntimeError("Unexpected cache directory: " + relative)
+            entries = sftp.listdir_attr(directory)
+        except FileNotFoundError:
+            continue
+        for entry in entries:
+            if not stat.S_ISREG(entry.st_mode) or not re.fullmatch(
+                r"index(?:[-_.][a-zA-Z0-9_-]+)*\.html(?:[._-](?:gz|gzip))?",
+                entry.filename,
+            ):
+                continue
+            path = posixpath.join(directory, entry.filename)
+            try:
+                sftp.remove(path)
+            except FileNotFoundError:
+                continue
+            print("EXPIRED homepage cache:", relative, entry.filename)
 
 
 def main():
@@ -101,6 +130,15 @@ def main():
                     sftp.remove(REMOTE)
                 print("ROLLBACK COMPLETE")
                 raise
+            expire_home_cache(sftp)
+            for attempt in range(3):
+                if site_has_marker(fresh=False):
+                    print("LIVE CACHE CHECK PASS: canonical homepage serves the new header")
+                    break
+                time.sleep(2)
+            else:
+                raise RuntimeError("Canonical homepage still serves stale HTML")
+
         finally:
             sftp.close()
     finally:

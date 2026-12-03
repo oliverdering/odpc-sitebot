@@ -465,7 +465,7 @@ html[data-odpc-appearance=green] .entry-content :is(section,article,aside,div)[s
 add_action('wp_head', function () {
  if (is_admin()) return;
  ?>
-<style id="odpc-header-harmony-v1">
+<style id="odpc-header-harmony-v3">
 html body{--odpc-header-surface:#161b24;--odpc-header-ink:#f4f3ef}
 html[data-odpc-appearance=green] body{--odpc-header-surface:#f5efdf;--odpc-header-ink:#171b18}
 html body #masthead,html body #odpc-navigation,
@@ -478,6 +478,15 @@ html[data-odpc-appearance=green] body:not(.home) #masthead .ast-site-title-wrap{
 html body #odpc-navigation .odpc-menu-bar,
 html[data-odpc-appearance=green] body.home #odpc-navigation .odpc-menu-bar,
 html[data-odpc-appearance=green] body:not(.home) #odpc-navigation .odpc-menu-bar{background:var(--odpc-header-surface)!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;box-sizing:border-box}
+/* WordPress homepage CSS generates the visible title on the navigation itself. */
+html body.home #odpc-navigation::before{
+ background:var(--odpc-header-surface)!important;
+ color:var(--odpc-header-ink)!important;
+ border:0!important;
+ box-shadow:none!important;
+ padding:clamp(7px,1vw,12px) 10px;
+ line-height:1.35;
+}
 html body #masthead :is(.site-title,.site-title a,.site-description){color:var(--odpc-header-ink)!important}
 html body.home #content>.ast-container{padding-top:0!important}
 html body.home #primary,html body.home .ast-article-single,html body.home .entry-content{margin-top:0!important;padding-top:0!important}
@@ -491,41 +500,5 @@ html body.home #odpc-home .ob-hero{margin-top:0!important}
  html body.home #odpc-home{padding-top:12px!important}
 }
 </style>
-<?php
-}, 10000);
-
-/* Homepage: harmonize the actual branded title block, including legacy injected markup. */
-add_action('wp_footer', function () {
- if (is_admin() || !is_front_page()) return;
- ?>
-<style id="odpc-title-harmony-v2">
-body.home .odpc-title-harmony-target{background:var(--odpc-header-surface,#161b24)!important;background-image:none!important;border-color:transparent!important;border-width:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;color:var(--odpc-header-ink,#f4f3ef)!important}
-body.home .odpc-title-harmony-target::before,body.home .odpc-title-harmony-target::after{border:0!important;box-shadow:none!important;outline:0!important}
-</style>
-<script id="odpc-title-harmony-detect">
-(function(){
- function apply(){
-   var nav=document.getElementById('odpc-navigation'), bar=nav&&nav.querySelector('.odpc-menu-bar');
-   if(!bar)return;
-   var norm=function(s){return (s||'').replace(/\s+/g,' ').trim()};
-   var candidates=Array.from(document.querySelectorAll('body *')).filter(function(el){
-     if(!/^(DIV|SECTION|HEADER|P|H1|H2|H3|SPAN|STRONG|B|A)$/.test(el.tagName)||el.closest('#odpc-home,main,article,#wpadminbar,#odpc-nav-panel'))return false;
-     var t=norm(el.textContent),r=el.getBoundingClientRect();
-     return r.width>0&&r.height>0&&t.length<200&&/Oliver Dering\s*IT.Consulting/i.test(t)&&/IT.Betreuung.*Webdesign.*KI.Integration.*Unternehmen/i.test(t)&&r.bottom<=bar.getBoundingClientRect().bottom+4;
-   });
-   if(!candidates.length)return;
-   var box=candidates.sort(function(a,b){return a.getBoundingClientRect().height-b.getBoundingClientRect().height})[0];
-   var current=box;
-   while(current&&current!==nav&&current!==document.body){
-     var r=current.getBoundingClientRect(), br=bar.getBoundingClientRect(), t=norm(current.textContent);
-     if(r.bottom>br.top+8||current.querySelector('img,button,nav')||t.length>220)break;
-     current.classList.add('odpc-title-harmony-target');
-     current=current.parentElement;
-   }
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
- window.addEventListener('load',apply);setTimeout(apply,500);setTimeout(apply,1500);
-})();
-</script>
 <?php
 }, 10000);
