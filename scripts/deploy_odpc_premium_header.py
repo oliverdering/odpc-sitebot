@@ -64,7 +64,7 @@ def expire_home_cache(sftp):
             if stat.S_ISDIR(entry.st_mode):
                 walk(path, depth + 1)
             elif stat.S_ISREG(entry.st_mode) and re.fullmatch(
-                r"index(?:[-_.][a-zA-Z0-9_-]+)*\\.html(?:[._-](?:gz|gzip))?",
+                r"index(?:[-_.][a-zA-Z0-9_-]+)*\.html(?:[._-](?:gz|gzip))?",
                 entry.filename,
             ):
                 try:
