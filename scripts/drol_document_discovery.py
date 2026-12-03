@@ -107,14 +107,19 @@ def main():
         except (URLError, OSError, ValueError) as error:
             errors.append({"index": source["url"], "error": str(error)[:200]})
     report = {"indexes": indexes, "errors": errors, "mode": "apply" if args.apply else "dry-run"}
-    if args.apply and indexes:
-        from drol_db_bridge import invoke
-        php = Path(__file__).with_name("drol_document_metadata.php").read_text()
-        result = invoke(php, {"indexes": indexes})
-        if result.get("status") != "ok":
-            raise RuntimeError("Metadata transaction rejected")
-        report["database"] = result
-    Path("drol-document-discovery.json").write_text(json.dumps(report, indent=2) + "\n")
+    try:
+        if args.apply and indexes:
+            from drol_db_bridge import invoke
+            php = Path(__file__).with_name("drol_document_metadata.php").read_text()
+            result = invoke(php, {"indexes": indexes})
+            if result.get("status") != "ok":
+                raise RuntimeError("Metadata transaction rejected")
+            report["database"] = result
+    except Exception as error:
+        report["database"] = {"status": "failed", "error_type": type(error).__name__}
+        raise
+    finally:
+        Path("drol-document-discovery.json").write_text(json.dumps(report, indent=2) + "\n")
     print("Approved indexes:", len(approved), "read:", len(indexes),
           "distinct references:", len({url for index in indexes for url in index["urls"]}))
     print("Failed indexes:", errors)
