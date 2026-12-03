@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ODPC About Me 2026
  * Description: Professional profile with separate CV link; voice dock untouched.
- * Version: 2.1.0
+ * Version: 2.2.0
  */
 if (!defined('ABSPATH')) { exit; }
 function odpc_about_2026_target() {
@@ -306,3 +306,26 @@ html[data-odpc-appearance="green"] body.postid-1093 #primary .entry-content .odt
 html[data-odpc-appearance="green"] body.postid-1093 #primary .entry-meta,html[data-odpc-appearance="green"] body.postid-1093 #primary .entry-meta :is(a,span){color:#28513d!important}
 </style>';
 }, 101);
+
+
+/* CV page only: preserve original career and certificate markup. */
+add_filter('the_content', function ($content) {
+    if (is_admin() || !is_page(1172) || !in_the_loop() || !is_main_query() || strpos($content, 'odpc-cv-downloads-2026') !== false) return $content;
+    $downloads = '<section id="odpc-cv-downloads-2026" aria-label="Lebenslauf als PDF"><h2>Lebenslauf als PDF</h2><p>Bitte wähle deine bevorzugte Sprache.</p><div class="odpc-cv-download-grid"><a href="https://odpc.de/wp-content/uploads/2026/12/Lebenslauf-Oliver-Dering-deutsch.pdf" download hreflang="de"><strong>DE</strong> Deutsch <small>PDF</small></a><a href="https://odpc.de/wp-content/uploads/2026/12/Lebenslauf_Oliver_Dering_EN.pdf" download hreflang="en"><strong>EN</strong> English <small>PDF</small></a><a href="https://odpc.de/wp-content/uploads/2026/12/Lebenslauf_Oliver_Dering_FR.pdf" download hreflang="fr"><strong>FR</strong> Français <small>PDF</small></a><a href="https://odpc.de/wp-content/uploads/2026/12/Lebenslauf_Oliver_Dering_ES1.pdf" download hreflang="es"><strong>ES</strong> Español <small>PDF</small></a><a href="https://odpc.de/wp-content/uploads/2026/12/Lebenslauf_Oliver_Dering_TR.pdf" download hreflang="tr"><strong>TR</strong> Türkçe <small>PDF</small></a><a href="https://odpc.de/wp-content/uploads/2026/12/Lebenslauf_Oliver_Dering_ZH.pdf" download hreflang="zh"><strong>ZH</strong> 中文 <small>PDF</small></a><a href="https://odpc.de/wp-content/uploads/2026/12/Lebenslauf_Oliver_Dering_AR.pdf" download hreflang="ar"><strong>AR</strong> العربية <small>PDF</small></a></div></section>';
+    return $downloads . $content;
+}, 60);
+add_action('wp_head', function () {
+    if (is_admin() || !is_page(1172)) return;
+    echo '<style id="odpc-cv-download-style">
+    #odpc-cv-downloads-2026{margin:0 auto 24px;padding:18px;border:1px solid #54738f;border-radius:12px;background:#1c3047;color:#eaf2fc;max-width:100%;box-sizing:border-box}
+    #odpc-cv-downloads-2026 h2{font-size:clamp(18px,3vw,23px);margin:0 0 6px;color:#fff}
+    #odpc-cv-downloads-2026 p{margin:0 0 12px;color:#eaf2fc}
+    #odpc-cv-downloads-2026 .odpc-cv-download-grid{display:flex;flex-wrap:wrap;gap:8px}
+    #odpc-cv-downloads-2026 a{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #54738f;border-radius:7px;color:#eaf2fc;background:#253e58;text-decoration:none;font-size:14px}
+    #odpc-cv-downloads-2026 a small{font-size:10px;opacity:.85}
+    #odpc-cv-downloads-2026 a:focus-visible{outline:3px solid #8fc7ff;outline-offset:2px}
+    html[data-odpc-appearance="green"] #odpc-cv-downloads-2026{background:#faf7ed;border-color:#91ac8b;color:#294735}
+    html[data-odpc-appearance="green"] #odpc-cv-downloads-2026 :is(h2,p){color:#294735}
+    html[data-odpc-appearance="green"] #odpc-cv-downloads-2026 a{background:#e4eadb;color:#294735;border-color:#91ac8b}
+    </style>';
+}, 100);
