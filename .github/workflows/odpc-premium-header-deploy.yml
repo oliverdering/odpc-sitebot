@@ -44,7 +44,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - run: pip install playwright && python -m playwright install --with-deps chromium
-      - name: Discover published pages and compare both designs against About
+      - name: Discover published pages and compare both designs against the homepage
         run: |
           python - <<'PY'
           from playwright.sync_api import sync_playwright
@@ -88,7 +88,7 @@ jobs:
                         const ps=getComputedStyle(nav,'::before');
                         return {marker:!!document.getElementById('odpc-header-harmony-v4'),nav:read(nav),bar:read(bar),title:{content:ps.content,background:ps.backgroundColor,border:ps.borderTopWidth,shadow:ps.boxShadow,padding:ps.padding,color:ps.color},button:read(nav.querySelector('.odpc-nav-toggle')),design:read(document.getElementById('odpc-appearance-switch')),overflow:document.documentElement.scrollWidth>innerWidth+2,logo:!!document.querySelector('#masthead img.custom-logo'),url:location.href};
                       }""")
-                  refs={mode:inspect(base+"/about-me/",mode) for mode in ("blue","green")}
+                  refs={mode:inspect(base+"/",mode) for mode in ("blue","green")}
                   page.goto(base+"/",wait_until="domcontentloaded")
                   for u in page.locator("#odpc-nav-panel a[href]").evaluate_all("(a)=>a.map(x=>x.href)"):
                       q=urllib.parse.urlsplit(u)
