@@ -379,7 +379,7 @@ add_filter('the_content', function ($content) {
  $remove = [];
  foreach ($paragraphs as $p) {
   $text = trim(preg_replace('/\\s+/u',' ', $p->textContent));
-  if (preg_match('/^Sprachfassungen\\s*:/iu', $text) && mb_strlen($text) < 550) $remove[] = $p;
+  if (preg_match('/^Sprachfassungen\\s*:/iu', $text) && strlen($text) < 1100) $remove[] = $p;
  }
  foreach ($remove as $node) if ($node->parentNode) $node->parentNode->removeChild($node);
  $root = $xp->query('//*[@id="odpc-content-root"]')->item(0);
