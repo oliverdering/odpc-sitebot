@@ -1,0 +1,74 @@
+name: ODPC CV link inventory
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/odpc-cv-link-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Crawl public sitemap and preserve target HTML
+        run: |
+          python - <<'PY'
+          import urllib.request as u, urllib.parse as p, xml.etree.ElementTree as ET, pathlib, json, re, concurrent.futures
+          from html.parser import HTMLParser
+          root='https://odpc.de'
+          out=pathlib.Path('cv-inventory');out.mkdir()
+          def get(url):
+              with u.urlopen(u.Request(url,headers={'User-Agent':'ODPC internal link audit','Cache-Control':'no-cache'}),timeout=15) as r:
+                  return r.read(8000000).decode('utf-8','replace')
+          def local(url):
+              x=p.urlsplit(url)
+              return x.scheme=='https' and x.netloc=='odpc.de'
+          class Links(HTMLParser):
+              def __init__(self): super().__init__();self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=='a':
+                      h=dict(attrs).get('href')
+                      if h:self.links.append(h)
+          targets={root+'/about-me/':'about-me',root+'/lebenslauf-oliver-dering/':'lebenslauf'}
+          urls=set(targets); seen=set(); errors=[]
+          def sitemap(url):
+              if url in seen or not local(url):return
+              seen.add(url)
+              try:
+                  tree=ET.fromstring(get(url))
+                  for node in tree:
+                      loc=node.find('{*}loc')
+                      if loc is None or not loc.text or not local(loc.text):continue
+                      if tree.tag.endswith('sitemapindex'):sitemap(loc.text)
+                      else:urls.add(loc.text)
+              except Exception as e:errors.append([url,str(e)])
+          sitemap(root+'/sitemap_index.xml')
+          if len(urls)==2:sitemap(root+'/wp-sitemap.xml')
+          def scan(url):
+              try:
+                  html=get(url); parser=Links();parser.feed(html)
+                  links=sorted(set(p.urljoin(url,h) for h in parser.links))
+                  if url in targets:
+                      (out/(targets[url]+'.html')).write_text(html)
+                      (out/(targets[url]+'-links.json')).write_text(json.dumps(links,ensure_ascii=False,indent=2))
+                  matches=[h for h in links if re.search(r'lebenslauf|curriculum.vitae|#cv-de|#cv-english|#odpc-cv',h,re.I)]
+                  return {'page':url,'matches':matches}
+              except Exception as e:return {'page':url,'error':str(e)}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(scan,sorted(urls)))
+          (out/'crawl.json').write_text(json.dumps({'sitemaps':sorted(seen),'sitemap_errors':errors,'results':results},ensure_ascii=False,indent=2))
+          print('Pages:',len(results),'Errors:',sum('error' in r for r in results))
+          for r in results:
+              if r.get('matches'):print(json.dumps(r,ensure_ascii=False))
+          for name in targets.values():
+              f=out/(name+'-links.json')
+              if f.exists():
+                  print(name,'PDF links:',json.dumps([h for h in json.loads(f.read_text()) if '.pdf' in h.lower()],ensure_ascii=False))
+          if any(not (out/(name+'.html')).exists() for name in targets.values()):raise RuntimeError('Target HTML missing')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: odpc-cv-public-link-inventory
+          path: cv-inventory/
+          retention-days: 7
