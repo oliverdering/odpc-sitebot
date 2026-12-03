@@ -1,4 +1,5 @@
 name: ODPC KI-Mediathek
+# Manual maintenance refresh requested 2026-12-03; catalogue retained and rollback protected.
 on:
   schedule:
     # GitHub Actions schedules use UTC. 05:00 UTC = 06:00 CET / 07:00 CEST.
