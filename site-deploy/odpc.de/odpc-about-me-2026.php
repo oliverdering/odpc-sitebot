@@ -318,7 +318,9 @@ add_filter('the_content', function ($content) {
  ['es','🇪🇸 Español','Descargar currículum','Lebenslauf_Oliver_Dering_ES1.pdf'],
  ['tr','🇹🇷 Türkçe','Özgeçmişi indir','Lebenslauf_Oliver_Dering_TR.pdf'],
  ['zh','🇨🇳 中文','下载简历','Lebenslauf_Oliver_Dering_ZH.pdf'],
- ['ar','🇸🇦 العربية','تنزيل السيرة الذاتية','Lebenslauf_Oliver_Dering_AR.pdf']
+ ['ar','🇸🇦 العربية','تنزيل السيرة الذاتية','Lebenslauf_Oliver_Dering_AR.pdf'],
+ ['ru','🇷🇺 Русский','Скачать резюме','Lebenslauf_Oliver_Dering_RU.pdf'],
+ ['de','🌐 Alle Sprachen','Lebenslauf in allen Sprachen herunterladen','Lebenslauf_Oliver_Dering_Alle_Sprachen.pdf']
  ];
  $options = '';
  foreach ($items as $item) {
