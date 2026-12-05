@@ -23,3 +23,9 @@ jobs:
         env:
           ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
         run: python3 scripts/odpc_cv_reference_cleanup.py
+      - name: Update KI-Orchester references
+        if: ${{ !cancelled() }}
+        env:
+          ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
+          AI_ODPC_THEME_PATH: ${{ secrets.AI_ODPC_THEME_PATH }}
+        run: python3 scripts/odpc_project_reference_cleanup.py
