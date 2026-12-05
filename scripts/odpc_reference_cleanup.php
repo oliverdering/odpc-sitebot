@@ -12,13 +12,16 @@ function odpc_reference_cleanup(string $text): string {
     $matches = '~<a\b[^>]*\bhref=["\x27]https?://(?:www\.)?(?:atrium191(?:-rb\.odpc)?|bahnhof-grenzau|guenana-bsv)\.(?:de|com)(?:/[^"\x27]*)?["\x27][^>]*>[^<]*</a>~iu';
     $text = preg_replace('~\s*·\s*(' . substr($matches, 1, -3) . ')~iu', '', $text);
     $text = preg_replace('~(' . substr($matches, 1, -3) . ')\s*·\s*~iu', '', $text);
+    $text = preg_replace('~#odpc-home\.ob\s+#ref-(?:atrium191|bahnhof-grenzau|guenana(?:-bsv)?)\s*\{[^}]*\}~i', '', $text);
     return str_ireplace([
         'Bahnhof Grenzau, ATRIUM 191, die Anwaltskanzlei Anne-Kathrin Justen und Günana BSV',
+        ', ATRIUM 191 und Campingplatz Runkel',
         'Immobilienvermarktung wie ATRIUM 191 strukturieren',
         'Für Projekte wie ATRIUM 191 entwickle ich',
         'Kanzlei Justen, Café Tante Lenchen, ATRIUM 191 und weitere Referenzen',
     ], [
         'die Anwaltskanzlei Anne-Kathrin Justen',
+        ' und Campingplatz Runkel',
         'Immobilienvermarktung strukturieren',
         'Für Immobilienprojekte entwickle ich',
         'Kanzlei Justen und Café Tante Lenchen',
@@ -45,7 +48,9 @@ function odpc_reference_apply(): array {
             if (!odpc_reference_match($before)) {
                 continue;
             }
-            $after = odpc_reference_cleanup($before);
+            $after = $post->ID === 3344 && $field === 'post_excerpt'
+                ? 'Ausgewählte Kundenprojekte von ODPC, darunter die Kanzlei Justen und Café Tante Lenchen.'
+                : odpc_reference_cleanup($before);
             if ($after !== $before) {
                 $edits[$field] = $after;
             }

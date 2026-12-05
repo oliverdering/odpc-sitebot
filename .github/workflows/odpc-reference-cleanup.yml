@@ -10,12 +10,16 @@ concurrency: odpc-reference-cleanup
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - run: php -l scripts/odpc_reference_cleanup.php
-      - run: python3 -m pip install 'paramiko>=3.4,<5'
+      - run: python3 -m pip install 'paramiko>=3.4,<5' 'PyMuPDF==1.26.6'
       - name: Update WordPress references and refresh page cache
         env:
           ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
         run: python3 scripts/deploy_odpc_reference_cleanup.py
+      - name: Replace and verify public CV PDFs
+        env:
+          ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
+        run: python3 scripts/odpc_cv_reference_cleanup.py
