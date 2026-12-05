@@ -259,7 +259,7 @@ async function refresh(){
    $('importBar').style.display='none';
   $('importBar').style.width=(ratio??0)+'%';
   $('importDetail').textContent=valid
-   ?imported+' MariaDB-Dokumentversionen · '+collected+' Artikel im Academy-Snapshot'+(imported>collected?' · Datenbank ist aktueller; keine seriöse Importquote möglich':' · Näherungswert wegen unterschiedlicher Snapshots')
+   ?imported+' MariaDB-Dokumentversionen · '+collected+' Artikel im Academy-Snapshot'+' · Unterschiedliche Zählgrößen; daraus ist kein Aktualitätsnachweis ableitbar'
    :'Für die Importquote fehlen vergleichbare Daten';
   const items=$('items');items.replaceChildren();
   const li=document.createElement('li');
