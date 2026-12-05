@@ -33,6 +33,67 @@ function odpc_reference_cleanup(string $text): string {
     ], $text);
 }
 
+function odpc_save_reference_post(array $edits) {
+    $has_kses = has_filter('content_save_pre', 'wp_filter_post_kses') !== false;
+    // The source is existing administrator-authored WordPress content.
+    // Preserve its custom CSS, SVG and block markup through the restricted release endpoint.
+    if ($has_kses) {
+        kses_remove_filters();
+    }
+    try {
+        return wp_update_post(wp_slash($edits), true);
+    } finally {
+        if ($has_kses) {
+            kses_init_filters();
+        }
+    }
+}
+
+function odpc_restore_reference_markup(): array {
+    $pages = [3085, 3344, 1610, 1185, 1172, 2571, 1066, 3053, 3056];
+    $result = ['restored' => [], 'review' => []];
+    $normalized = static function (string $content): string {
+        return trim(preg_replace('~\s+~u', ' ', wp_kses_post($content)));
+    };
+    foreach ($pages as $id) {
+        $post = get_post($id);
+        if (!$post || $post->post_status !== 'publish') {
+            continue;
+        }
+        $current = $post->post_content;
+        $existing = $normalized($current);
+        $revisions = wp_get_post_revisions($id, ['check_enabled' => false, 'posts_per_page' => 80]);
+        $found = false;
+        $diagnostics = [];
+        foreach ($revisions as $revision) {
+            $source = $revision->post_content;
+            if ($revision->post_modified_gmt >= '2026-12-05 13:40:27' || !odpc_reference_match($source)) {
+                continue;
+            }
+            $clean = odpc_reference_cleanup($source);
+            if (count($diagnostics) < 4) {
+                $diagnostics[] = [$revision->ID, strlen($source), substr_count($source, '<style'), strlen($normalized($clean))];
+            }
+            if (odpc_reference_match($clean) || $normalized($clean) !== $existing) {
+                continue;
+            }
+            $found = true;
+            if ($clean !== $current) {
+                $saved = odpc_save_reference_post(['ID' => $id, 'post_content' => $clean]);
+                if (is_wp_error($saved) || !$saved || get_post($id)->post_content !== $clean) {
+                    throw new RuntimeException('restore_failed_' . $id);
+                }
+                $result['restored'][] = [$id, $revision->ID];
+            }
+            break;
+        }
+        if (!$found) {
+            $result['review'][] = [$id, strlen($current), substr_count($current, '<style'), strlen($existing), $diagnostics];
+        }
+    }
+    return $result;
+}
+
 function odpc_reference_apply(): array {
     if (rtrim(home_url(), '/') !== 'https://odpc.de') {
         throw new RuntimeException('unexpected_site');
@@ -65,7 +126,7 @@ function odpc_reference_apply(): array {
         }
         if ($edits) {
             wp_save_post_revision($post->ID);
-            $updated = wp_update_post(wp_slash(['ID' => $post->ID] + $edits), true);
+            $updated = odpc_save_reference_post(['ID' => $post->ID] + $edits);
             if (is_wp_error($updated) || !$updated) {
                 throw new RuntimeException('post_update_failed_' . $post->ID);
             }
@@ -93,6 +154,7 @@ function odpc_reference_apply(): array {
         }
         $result['updated'][] = [$logo->ID, $logo->post_name, ['post_status']];
     }
+    $result['markup'] = odpc_restore_reference_markup();
     if (class_exists('WpFastestCache')) {
         $cache = new WpFastestCache();
         if (method_exists($cache, 'deleteCache')) {

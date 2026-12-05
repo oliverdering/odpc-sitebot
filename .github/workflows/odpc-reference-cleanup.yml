@@ -17,18 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: php -l scripts/odpc_reference_cleanup.php
       - run: python3 -m pip install 'paramiko>=3.4,<5' 'PyMuPDF==1.26.6'
-      - name: Update WordPress references and refresh page cache
+      - name: Restore WordPress formatting and refresh page cache
         env:
           ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
         run: python3 scripts/deploy_odpc_reference_cleanup.py
-      - name: Update KI-Orchester references
-        if: ${{ !cancelled() }}
-        timeout-minutes: 3
-        env:
-          ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
-          AI_ODPC_THEME_PATH: ${{ secrets.AI_ODPC_THEME_PATH }}
-        run: python3 scripts/odpc_project_reference_cleanup.py
-      - name: Verify CV PDFs and archive the retired project logo
-        env:
-          ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
-        run: python3 scripts/odpc_cv_reference_cleanup.py
