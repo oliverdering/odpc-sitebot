@@ -58,8 +58,9 @@ def publish(sftp):
         raise RuntimeError('Backup directory permissions are too broad')
     replacements = {}
     for filename in FILENAMES:
-        with sftp.open(f'{DIRECTORY}/{filename}', 'rb') as current:
-            original = current.read()
+        current = BytesIO()
+        sftp.getfo(f'{DIRECTORY}/{filename}', current, max_concurrent_prefetch_requests=32)
+        original = current.getvalue()
         cleaned = clean_pdf(original)
         if cleaned != original:
             replacements[filename] = (original, cleaned)
@@ -69,16 +70,24 @@ def publish(sftp):
         try:
             sftp.stat(backup_file)
         except FileNotFoundError:
-            with sftp.open(backup_file, 'wx') as saved:
-                saved.write(original)
-            sftp.chmod(backup_file, 0o600)
+            pending_backup = backup_file + '.' + secrets.token_hex(8) + '.upload'
+            try:
+                sftp.putfo(BytesIO(original), pending_backup, file_size=len(original), confirm=True)
+                sftp.chmod(pending_backup, 0o600)
+                sftp.rename(pending_backup, backup_file)
+            finally:
+                try:
+                    sftp.remove(pending_backup)
+                except FileNotFoundError:
+                    pass
         path = f'{DIRECTORY}/{filename}'
         temporary = path + '.' + secrets.token_hex(8) + '.upload'
         try:
             sftp.putfo(BytesIO(cleaned), temporary, file_size=len(cleaned), confirm=True)
-            with sftp.open(temporary, 'rb') as uploaded:
-                if hashlib.sha256(uploaded.read()).digest() != hashlib.sha256(cleaned).digest():
-                    raise RuntimeError(f'Upload verification failed for {filename}')
+            uploaded = BytesIO()
+            sftp.getfo(temporary, uploaded, max_concurrent_prefetch_requests=32)
+            if hashlib.sha256(uploaded.getvalue()).digest() != hashlib.sha256(cleaned).digest():
+                raise RuntimeError(f'Upload verification failed for {filename}')
             sftp.chmod(temporary, 0o644)
             sftp.posix_rename(temporary, path)
         finally:
