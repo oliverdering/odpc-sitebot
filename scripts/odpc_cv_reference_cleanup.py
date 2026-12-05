@@ -6,6 +6,7 @@ from io import BytesIO
 import os
 import re
 import secrets
+from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
@@ -53,6 +54,8 @@ def publish(sftp):
     except OSError:
         if sftp.stat(BACKUP).st_mode & 0o077:
             raise RuntimeError('Backup directory permissions are too broad')
+    if sftp.lstat(BACKUP).st_mode & 0o077:
+        raise RuntimeError('Backup directory permissions are too broad')
     replacements = {}
     for filename in FILENAMES:
         with sftp.open(f'{DIRECTORY}/{filename}', 'rb') as current:
@@ -93,6 +96,23 @@ def publish(sftp):
         print(f'Verified public PDF: {filename}')
 
 
+def archive_logo(sftp):
+    directory = '/clickandbuilds/Dering/wp-content/uploads/2026/10'
+    pattern = re.compile(r'atrium191-original-logo(?:-(?:[0-9]+x[0-9]+|scaled))?\.webp', re.I)
+    files = sorted(name for name in sftp.listdir(directory) if pattern.fullmatch(name))
+    for name in files:
+        # Keep the original media recoverable outside the public WordPress root.
+        sftp.rename(f'{directory}/{name}', f'{BACKUP}/{name}')
+    url = 'https://odpc.de/wp-content/uploads/2026/10/atrium191-original-logo.webp'
+    try:
+        with urlopen(url + '?odpc_media=' + secrets.token_hex(8), timeout=30):
+            raise RuntimeError('Project logo still publicly available')
+    except HTTPError as error:
+        if error.code not in (404, 410):
+            raise
+    print('Verified project logo is unavailable')
+
+
 def main():
     with paramiko.Transport((HOST, 22)) as transport:
         transport.start_client(timeout=25)
@@ -104,6 +124,7 @@ def main():
         transport.auth_password(USER, os.environ['ODPC_SFTP_PASSWORD'])
         with paramiko.SFTPClient.from_transport(transport) as sftp:
             publish(sftp)
+            archive_logo(sftp)
 
 
 if __name__ == '__main__':

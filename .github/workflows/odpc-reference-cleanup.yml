@@ -19,7 +19,7 @@ jobs:
         env:
           ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
         run: python3 scripts/deploy_odpc_reference_cleanup.py
-      - name: Replace and verify public CV PDFs
+      - name: Verify CV PDFs and archive the retired project logo
         env:
           ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
         run: python3 scripts/odpc_cv_reference_cleanup.py

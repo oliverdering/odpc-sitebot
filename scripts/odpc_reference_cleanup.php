@@ -80,6 +80,14 @@ function odpc_reference_apply(): array {
             $result['updated'][] = [$post->ID, $post->post_name, [$field]];
         }
     }
+    $logo = get_post(3149);
+    if ($logo && $logo->post_type === 'attachment' && $logo->post_name === 'atrium191-original-logo' && $logo->post_status !== 'private') {
+        $updated = wp_update_post(['ID' => $logo->ID, 'post_status' => 'private'], true);
+        if (is_wp_error($updated) || !$updated) {
+            throw new RuntimeException('attachment_update_failed');
+        }
+        $result['updated'][] = [$logo->ID, $logo->post_name, ['post_status']];
+    }
     if (class_exists('WpFastestCache')) {
         $cache = new WpFastestCache();
         if (method_exists($cache, 'deleteCache')) {
