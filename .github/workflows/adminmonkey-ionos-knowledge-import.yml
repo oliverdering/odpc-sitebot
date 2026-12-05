@@ -1,4 +1,4 @@
-name: AdminMonkey Master Cycle (5 min)
+name: AdminMonkey Master Cycle (daily)
 # Single scheduled owner: crawl -> evidence/tests -> MariaDB -> synchronized snapshots.
 # Operator-requested immediate verification after chunk-normalization fix on 2026-11-10; no runtime behavior change.
 # Monitor UI deployment remains an independent change-triggered workflow.
@@ -15,7 +15,8 @@ on:
       - 'adminmonkey/knowledge/build_progress.py'
   workflow_dispatch:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '30 7 * * *'
+      timezone: 'Europe/Berlin'
 permissions:
   contents: write
 concurrency:
