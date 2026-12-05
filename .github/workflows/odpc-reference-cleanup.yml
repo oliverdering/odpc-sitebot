@@ -6,7 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency: odpc-reference-cleanup
+concurrency:
+  group: odpc-reference-cleanup
+  cancel-in-progress: true
 jobs:
   publish:
     runs-on: ubuntu-latest
