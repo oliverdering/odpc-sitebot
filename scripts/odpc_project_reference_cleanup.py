@@ -2,6 +2,7 @@
 import base64
 import hashlib
 import hmac
+from io import BytesIO
 import os
 import secrets
 import stat
@@ -9,7 +10,7 @@ from urllib.request import Request, urlopen
 
 import paramiko
 
-from deploy_helpermonkey_v4 import HOST, PIN, USER, find_theme
+from deploy_helpermonkey_v4 import HOST, PIN, USER
 
 ORCHESTRA_OLD = (
     '<a href="https://bahnhof-grenzau.de/">Bahnhof Grenzau</a>, '
@@ -24,8 +25,9 @@ BACKUP = '/clickandbuilds/.odpc-cv-backup-20261205'
 def update(sftp, path, url, old, new, marker):
     if not stat.S_ISREG(sftp.lstat(path).st_mode):
         raise RuntimeError(f'Unexpected file type for {url}')
-    with sftp.open(path, 'rb') as current:
-        original = current.read()
+    current = BytesIO()
+    sftp.getfo(path, current, max_concurrent_prefetch_requests=16)
+    original = current.getvalue()
     html = original.decode('utf-8')
     if old in html:
         if html.count(old) != 1:
@@ -40,8 +42,8 @@ def update(sftp, path, url, old, new, marker):
             sftp.chmod(backup, 0o600)
         temp = path + '.' + secrets.token_hex(8) + '.upload'
         try:
-            with sftp.open(temp, 'wx') as staged:
-                staged.write(html.replace(old, new).encode('utf-8'))
+            updated = html.replace(old, new).encode('utf-8')
+            sftp.putfo(BytesIO(updated), temp, file_size=len(updated), confirm=True)
             sftp.chmod(temp, 0o644)
             sftp.posix_rename(temp, path)
         finally:
@@ -67,14 +69,15 @@ def main():
             raise RuntimeError('Unexpected host key')
         transport.auth_password(USER, os.environ['ODPC_SFTP_PASSWORD'])
         with paramiko.SFTPClient.from_transport(transport) as sftp:
+            sftp.get_channel().settimeout(25)
             try:
                 sftp.mkdir(BACKUP, mode=0o700)
             except OSError:
                 pass
             if sftp.lstat(BACKUP).st_mode & 0o077:
                 raise RuntimeError('Backup directory permissions are too broad')
-            ai_root = find_theme(sftp).split('/wp-content/themes/', 1)[0]
-            update(sftp, ai_root + '/ki-orchester/index.html', 'https://ai.odpc.de/ki-orchester/',
+            sftp.stat('/ai-odpc/wp-content/themes/helpermonkey-business-v34-child/style.css')
+            update(sftp, '/ai-odpc/ki-orchester/index.html', 'https://ai.odpc.de/ki-orchester/',
                    ORCHESTRA_OLD, ORCHESTRA_NEW, 'ki-orchester')
 
 

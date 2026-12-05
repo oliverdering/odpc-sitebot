@@ -23,6 +23,7 @@ jobs:
         run: python3 scripts/deploy_odpc_reference_cleanup.py
       - name: Update KI-Orchester references
         if: ${{ !cancelled() }}
+        timeout-minutes: 3
         env:
           ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
           AI_ODPC_THEME_PATH: ${{ secrets.AI_ODPC_THEME_PATH }}

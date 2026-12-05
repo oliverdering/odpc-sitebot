@@ -132,6 +132,7 @@ def main():
             raise RuntimeError('Unexpected host key')
         transport.auth_password(USER, os.environ['ODPC_SFTP_PASSWORD'])
         with paramiko.SFTPClient.from_transport(transport) as sftp:
+            sftp.get_channel().settimeout(35)
             publish(sftp)
             archive_logo(sftp)
 
