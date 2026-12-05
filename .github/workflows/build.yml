@@ -2,6 +2,9 @@ name: Build ODPC Index
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build.yml']
   schedule:
     - cron: "0 4 * * *"
 
