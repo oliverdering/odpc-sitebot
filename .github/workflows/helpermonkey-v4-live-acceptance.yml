@@ -35,7 +35,10 @@ jobs:
           npm install --no-save playwright@1.55.0
           npx playwright install --with-deps chromium
       - name: Verify all nine Monkey workflows on desktop and mobile
-        run: node scripts/restructure/live-qa.mjs
+        run: |
+          node --test scripts/restructure/test-guide.cjs scripts/test_helpermonkey_voice_runtime.mjs
+          node scripts/restructure/test-modal-scroll.mjs
+          node scripts/restructure/live-qa.mjs
       - name: Preserve public browser evidence
         if: always()
         uses: actions/upload-artifact@v4

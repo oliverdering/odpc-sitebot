@@ -67,7 +67,7 @@ add_action('wp_footer', function () {
  const guide=window.MonkeyGuide;
  if(!guide){status.textContent='Einrichtungsdialog konnte nicht geladen werden. Bitte neu laden oder Oliver über WhatsApp fragen.';return;}
  const inlineMount=$('hm-connector-mount');
- let modalOpen=false,inertBefore=[],pagePosition={x:0,y:0};
+ let modalOpen=false,inertBefore=[],pagePosition={x:0,y:0},pageInlineTop=null;
  const backdrop=document.createElement('div');backdrop.id='hm-connector-backdrop';backdrop.hidden=true;document.body.append(backdrop);
  let flow=guide.state(),history=[],lastPrompt='',restoredLanguage=false;
  try{const saved=JSON.parse(sessionStorage.getItem('hm-guide-v1')||'null');flow=guide.restore(saved);restoredLanguage=['de','en','es','fr','it','pt','pl','tr'].includes(saved?.language)}catch(e){}
@@ -214,18 +214,32 @@ add_action('wp_footer', function () {
   if(result.accepted&&!result.help){status.textContent=tx('guideStatus');history.push(JSON.parse(JSON.stringify(flow)));flow=result.state;persist()}
   input.value='';append('Monkey',result.text);lastPrompt=result.text;controls();if(result.accepted&&!result.help){panel.focus({preventScroll:true});revealStep()}say(result.text);
  }
+ // The existing translation rule uses body{top:0!important}; preserve its
+ // previous inline value and override it only while the modal owns scrolling.
+ function lockPagePosition(){
+  pagePosition={x:window.scrollX,y:window.scrollY};
+  const style=document.body.style;
+  pageInlineTop={value:style.getPropertyValue('top'),priority:style.getPropertyPriority('top')};
+  style.setProperty('--hm-page-y',-pagePosition.y+'px');style.setProperty('--hm-page-x',-pagePosition.x+'px');
+  style.setProperty('top',-pagePosition.y+'px','important');
+ }
+ function releasePagePosition(){
+  const style=document.body.style;
+  if(pageInlineTop?.value)style.setProperty('top',pageInlineTop.value,pageInlineTop.priority);else style.removeProperty('top');
+  pageInlineTop=null;style.removeProperty('--hm-page-y');style.removeProperty('--hm-page-x');
+ }
  function openConnector(){
   returnFocus=document.activeElement;const mode=$('odpc-voice-open').dataset.startMode||'text';delete $('odpc-voice-open').dataset.startMode;
   $('odpc-voice-audio').checked=mode==='voice';if(mode!=='voice')stopAudio();
   if(inlineMount&&!modalOpen)inlineMount.style.minHeight=panel.offsetHeight+'px';
-  if(!modalOpen){pagePosition={x:window.scrollX,y:window.scrollY};document.body.style.setProperty('--hm-page-y',-pagePosition.y+'px');document.body.style.setProperty('--hm-page-x',-pagePosition.x+'px');inertBefore=Array.from(document.querySelectorAll('main,header.hm-header,footer.hm-footer')).map(el=>[el,el.inert]);inertBefore.forEach(([el])=>el.inert=true)}
+  if(!modalOpen){lockPagePosition();inertBefore=Array.from(document.querySelectorAll('main,header.hm-header,footer.hm-footer')).map(el=>[el,el.inert]);inertBefore.forEach(([el])=>el.inert=true)}
   modalOpen=true;document.body.append(panel);panel.classList.remove('hm-inline-connector');panel.classList.add('hm-modal-connector');panel.tabIndex=-1;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.hidden=false;
   backdrop.hidden=false;document.documentElement.classList.add('hm-connector-modal-open');document.body.classList.add('hm-connector-modal-open');sizeViewport();$('odpc-voice-topclose').hidden=false;$('odpc-voice-close').hidden=false;$('odpc-voice-open').setAttribute('aria-expanded','true');
   if(!active){active=true;ask()}else if(mode==='voice')say(lastPrompt);
   panel.scrollTop=0;panel.focus({preventScroll:true});refreshVoices();
  }
  function closeConnector(){
-  stopAudio();modalOpen=false;backdrop.hidden=true;document.documentElement.classList.remove('hm-connector-modal-open');document.body.classList.remove('hm-connector-modal-open');document.body.style.removeProperty('--hm-page-y');document.body.style.removeProperty('--hm-page-x');inertBefore.forEach(([el,value])=>el.inert=value);inertBefore=[];panel.classList.remove('hm-modal-connector');
+  stopAudio();modalOpen=false;backdrop.hidden=true;document.documentElement.classList.remove('hm-connector-modal-open');document.body.classList.remove('hm-connector-modal-open');releasePagePosition();inertBefore.forEach(([el,value])=>el.inert=value);inertBefore=[];panel.classList.remove('hm-modal-connector');
   if(inlineMount){inlineMount.style.minHeight='';inlineMount.append(panel);panel.classList.add('hm-inline-connector');panel.setAttribute('role','region');panel.removeAttribute('aria-modal');panel.hidden=false;$('odpc-voice-topclose').hidden=true;$('odpc-voice-close').hidden=true}else panel.hidden=true;
   window.scrollTo({left:pagePosition.x,top:pagePosition.y,behavior:'instant'});
   $('odpc-voice-open').setAttribute('aria-expanded','false');(returnFocus&&returnFocus.isConnected?returnFocus:$('odpc-voice-open')).focus({preventScroll:true});

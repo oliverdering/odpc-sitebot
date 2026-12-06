@@ -37,3 +37,19 @@ test('missing device voices give localized help for the actual device',()=>{
   if(device==='computer')assert(!s.status.textContent.includes('Samsung'));
  }
 });
+
+test('modal scroll lock overrides the translation rule and restores prior inline top and priority',()=>{
+ const helpers=script.slice(script.indexOf(' function lockPagePosition(){'),script.indexOf(' function openConnector(){'));
+ for(const prior of [{value:'',priority:''},{value:'12px',priority:''},{value:'40px',priority:'important'}]){
+  const values=new Map([['top',{...prior}]]);
+  const style={getPropertyValue:k=>values.get(k)?.value||'',getPropertyPriority:k=>values.get(k)?.priority||'',setProperty:(k,value,priority='')=>values.set(k,{value,priority}),removeProperty:k=>values.delete(k)};
+  const ctx=vm.createContext({document:{body:{style}},window:{scrollX:0,scrollY:1872}});
+  vm.runInContext('let pagePosition={x:0,y:0},pageInlineTop=null;'+helpers,ctx);
+  vm.runInContext('lockPagePosition()',ctx);
+  assert.deepEqual(values.get('top'),{value:'-1872px',priority:'important'});
+  assert.equal(values.get('--hm-page-y').value,'-1872px');
+  vm.runInContext('releasePagePosition()',ctx);
+  assert.equal(style.getPropertyValue('top'),prior.value);assert.equal(style.getPropertyPriority('top'),prior.priority);
+  assert.equal(values.has('--hm-page-y'),false);assert.equal(values.has('--hm-page-x'),false);
+ }
+});
