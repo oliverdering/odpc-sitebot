@@ -239,7 +239,7 @@ for(const [name,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{wid
   assert.match(await page.locator('#om-premium').innerText(),/Kostenpflichtige persönliche Leistung/);
   const cards=page.locator('#om-premium .om-card:visible');assert((await cards.count())>=1,url);
   await cards.first().scrollIntoViewIfNeeded();await page.waitForFunction(()=>{const image=document.querySelector('#om-premium .om-card img');return image.complete&&image.naturalWidth>0});
-  assert.match(await cards.first().locator('img').evaluate(e=>getComputedStyle(e).filter),/om-blue-accents/);
+  assert.match(await cards.first().locator('img.om-blue-monkey').evaluate(e=>getComputedStyle(e).filter),/om-blue-accents/);
   assert.equal(await page.locator('#om-blue-accents').count(),1);
   for(const card of await cards.all()){const box=await card.boundingBox();assert(box.x>=0&&box.x+box.width<=viewport.width+1,url+' premium card fits viewport');}
   assert.equal(await page.locator('#om-premium .om-links a[href="https://ai.odpc.de/start/#monkeys"]').count(),1,url+' free return link');

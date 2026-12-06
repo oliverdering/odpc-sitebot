@@ -6,6 +6,7 @@ on:
       - 'scripts/helpermonkey_v4_browser_qa.mjs'
       - 'scripts/restructure/live-qa.mjs'
       - 'scripts/restructure/scroll-qa.mjs'
+      - 'scripts/restructure/task-scenarios-qa.mjs'
       - '.github/workflows/helpermonkey-v4-live-acceptance.yml'
   workflow_dispatch:
 permissions:
@@ -38,6 +39,7 @@ jobs:
         run: |
           node --test scripts/restructure/test-guide.cjs scripts/test_helpermonkey_voice_runtime.mjs
           node scripts/restructure/test-modal-scroll.mjs
+          node scripts/restructure/task-scenarios-qa.mjs
           node scripts/restructure/live-qa.mjs
       - name: Preserve public browser evidence
         if: always()
