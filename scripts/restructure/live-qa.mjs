@@ -6,6 +6,7 @@ const out='qa-helpermonkey-experience';await mkdir(out,{recursive:true});
 const browser=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
 const report={time:new Date().toISOString(),checks:[],limitations:['No physical microphone recording or acoustic listening test on Samsung S24 Ultra or iPhone.','Account authorization and account-reading tests require the visitor’s own session.','Synthetic recognition test verifies handler and dialog; it does not verify the browser vendor recognition service.']};
 function pass(name,details){report.checks.push({name,status:'pass',...details});console.log('PASS',name)}
+function fail(name,error){const message=String(error?.stack||error);report.checks.push({name,status:'fail',error:message});console.error('FAIL',name,message)}
 try{
 const linkContext=await browser.newContext();
 const pagesResponse=await linkContext.request.get('https://ai.odpc.de/wp-json/wp/v2/pages?per_page=100&status=publish');assert.equal(pagesResponse.status(),200);
@@ -22,6 +23,7 @@ assert(downloadLinks>=9,'preserved language downloads must remain available on o
 pass('all published pages keep repository links internal and downloads on our domain',{pages:paths.length,localDownloadLinks:downloadLinks});await linkContext.close();
 for(const [name,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{width:390,height:844}]]){
  const context=await browser.newContext({viewport,isMobile:name==='mobile',hasTouch:name==='mobile'});await context.grantPermissions(['clipboard-read','clipboard-write'],{origin:'https://ai.odpc.de'});await context.addInitScript(()=>{window.__hmMicStarts=0;window.SpeechRecognition=class{start(){window.__hmMicStarts++}abort(){}}});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ try{
  const start=Date.now();const res=await page.goto('https://ai.odpc.de/?hm_qa='+Date.now(),{waitUntil:'networkidle'});assert.equal(res.status(),200);assert.equal(await page.locator('h1').count(),1);
  assert.equal(await page.locator('.hm-header img').evaluate(e=>e.complete&&e.naturalWidth>0),true);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
@@ -42,7 +44,18 @@ for(const [name,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{wid
  await page.evaluate(()=>window.scrollTo(0,1000));await page.waitForFunction(()=>window.scrollY>500);
  const sticky=await page.locator('.hm-header').boundingBox(),logo=await page.locator('.hm-header img').boundingBox();assert(sticky.y>=0&&sticky.y<25,name+' header remains pinned');assert(logo.y>=sticky.y&&logo.y+logo.height<=sticky.y+sticky.height+1,name+' logo stays visible');
  await page.screenshot({path:out+'/'+name+'-sticky-header.png'});pass(name+' floating logo header remains visible after scrolling');await page.evaluate(()=>window.scrollTo(0,0));await page.waitForFunction(()=>window.scrollY===0);
- await verifyScrolling(page,context,name,viewport,out,pass);
+ // A scroll failure must remain red without hiding the independent task checks.
+ const scrollContext=await browser.newContext({viewport,isMobile:name==='mobile',hasTouch:name==='mobile'});
+ const scrollPage=await scrollContext.newPage();
+ try{
+  await scrollPage.goto('https://ai.odpc.de/',{waitUntil:'networkidle'});
+  await verifyScrolling(scrollPage,scrollContext,name,viewport,out,pass);
+ }catch(error){
+  fail(name+' scrolling',error);
+  console.error('SCROLL_DIAGNOSTIC',JSON.stringify(await scrollPage.evaluate(()=>({y:scrollY,top:getComputedStyle(document.body).top,position:getComputedStyle(document.body).position,savedY:document.body.style.getPropertyValue('--hm-page-y')}))));
+  await scrollPage.screenshot({path:out+'/'+name+'-scroll-failure.png',fullPage:true});
+ }finally{await scrollContext.close()}
+
  await page.getByRole('link',{name:'Connector jetzt einrichten →',exact:true}).click();assert.equal(await page.evaluate(()=>document.activeElement.id),'odpc-voice');assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'dialog');assert.equal(await page.locator('#hm-connector-backdrop').isVisible(),true);await page.locator('#odpc-voice-topclose').click();assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'region');
  await page.locator('.hm-header').getByRole('link',{name:'Connector',exact:true}).click();assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'dialog');await page.locator('#odpc-voice-topclose').click();
  assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'region');assert.equal(await page.locator('#odpc-voice').isVisible(),true);assert.equal(await page.locator('#odpc-voice-audio').isChecked(),false);
@@ -304,7 +317,9 @@ for(const [name,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{wid
  }
  await page.screenshot({path:out+'/'+name+'-single-service-recovery.png',fullPage:true});
  pass(name+' failed group recovery selects Gmail alone, preserves task and other reports across reload, and copies the narrowed test');
- assert.equal(errors.length,0,JSON.stringify(errors));pass(name+' agent overview and no page errors');await context.close();
+ assert.equal(errors.length,0,JSON.stringify(errors));pass(name+' agent overview and no page errors');
+ }catch(error){fail(name+' workflows',error);await page.screenshot({path:out+'/'+name+'-workflow-failure.png',fullPage:true})}
+ finally{await context.close()}
 }
 const audioContext=await browser.newContext();const audio=await audioContext.newPage();await audio.goto('https://ai.odpc.de/connector-einrichten/',{waitUntil:'networkidle'});await audio.getByRole('button',{name:'Mit Sprache einrichten',exact:true}).click();
 assert.equal(await audio.locator('#odpc-voice-gender').inputValue(),'female');
@@ -332,4 +347,5 @@ const syntheticVoiceContext=await browser.newContext();await syntheticVoiceConte
 const syntheticVoice=await syntheticVoiceContext.newPage();await syntheticVoice.goto('https://ai.odpc.de/',{waitUntil:'networkidle'});await syntheticVoice.getByRole('button',{name:'Mit Sprache einrichten',exact:true}).click();await syntheticVoice.waitForFunction(()=>window.__testSpeech?.name==='Microsoft Katja Online (Natural)');
 const selected=await syntheticVoice.evaluate(()=>window.__testSpeech);assert.equal(selected.rate,1.12);assert.equal(selected.pitch,1);pass('synthetic device catalog selects natural female at updated speed',{voice:selected.name,synthetic:true});await syntheticVoiceContext.close();
 const micContext=await browser.newContext();await micContext.addInitScript(()=>{window.SpeechRecognition=class{start(){queueMicrotask(()=>this.onresult({results:[[{transcript:'Gmail ChatGPT Samsung'}]]}))}abort(){}}});const mic=await micContext.newPage();await mic.goto('https://ai.odpc.de/',{waitUntil:'networkidle'});await mic.locator('#odpc-voice-open').click();await mic.locator('#odpc-voice-settings summary').click();await mic.locator('#odpc-voice-audio').uncheck();await mic.locator('#odpc-voice-mic').click();await mic.waitForFunction(()=>document.querySelector('#odpc-voice').dataset.phase==='setup');pass('synthetic speech recognition result advances dialog');await micContext.close();
+assert.equal(report.checks.filter(c=>c.status==='fail').length,0,'Public acceptance contains failed checks; inspect report.json');
 }finally{await writeFile(out+'/report.json',JSON.stringify(report,null,2));await browser.close()}
