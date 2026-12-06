@@ -230,17 +230,21 @@ for(const [name,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{wid
   assert.equal(await page.locator('#om-blue-accents').count(),1);
   for(const card of await cards.all()){const box=await card.boundingBox();assert(box.x>=0&&box.x+box.width<=viewport.width+1,url+' premium card fits viewport');}
   assert.equal(await page.locator('#om-premium .om-links a[href="https://ai.odpc.de/start/#monkeys"]').count(),1,url+' free return link');
-  assert.equal(await cards.count(),7,url+' complete portfolio');
+  assert.equal(await cards.count(),8,url+' complete portfolio including AdminMonkey');
+  const adminCard=page.locator('#om-premium [data-product="adminmonkey"]');
+  assert.equal(await adminCard.count(),1);
+  assert.equal(await adminCard.locator('a').getAttribute('href'),'https://ai.odpc.de/adminmonkey/');
+  assert.match(await adminCard.locator('[data-adminmonkey-certification-status]').innerText(),/erst nach verifiziertem Nachweis/);
  }
  await page.goto('https://ai.odpc.de/start/',{waitUntil:'networkidle'});
- assert.equal(await page.locator('#monkeys .hm-agent').count(),10);assert.equal(await page.locator('#om-premium .om-card').count(),7);
+ assert.equal(await page.locator('#monkeys .hm-agent').count(),10);assert.equal(await page.locator('#om-premium .om-card').count(),8);
  assert.match(await page.locator('#monkeys').innerText(),/GRÜN.*KOSTENLOS/s);
  await page.locator('#om-premium').screenshot({path:out+'/'+name+'-premium-blue.png'});
  await page.locator('#om-wege').screenshot({path:out+'/'+name+'-green-blue-paths.png'});
  assert.equal(await page.locator('#om-premium [data-product="praelex-ai"] a').getAttribute('href'),'https://odpc.de/praelex-ai');
  await page.locator('#om-premium .om-links a[href="https://ai.odpc.de/start/#monkeys"]').click();await page.waitForURL(u=>u.hostname==='ai.odpc.de'&&u.pathname==='/start/'&&u.hash==='#monkeys');
  assert.equal(await page.locator('#monkeys .hm-agent').count(),10);
- pass(name+' green self-service and seven blue paid offers expose the correct ODPC targets; education, original logo and mobile cards verified without leaving ai.odpc.de');
+ pass(name+' green self-service and eight blue paid offers including AdminMonkey expose the correct ODPC targets; education, original logo and mobile cards verified without leaving ai.odpc.de');
  for(const outcome of ['unavailable','failed']){
   await page.goto('https://ai.odpc.de/connector-einrichten/',{waitUntil:'networkidle'});
   if(!await page.locator('#odpc-voice-settings').evaluate(e=>e.open))await page.locator('#odpc-voice-settings summary').click();

@@ -4,6 +4,8 @@ on:
     paths:
       - 'scripts/qa_helpermonkey_v4_live.py'
       - 'scripts/helpermonkey_v4_browser_qa.mjs'
+      - 'scripts/restructure/live-qa.mjs'
+      - 'scripts/restructure/scroll-qa.mjs'
       - '.github/workflows/helpermonkey-v4-live-acceptance.yml'
   workflow_dispatch:
 permissions:
@@ -17,8 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify all public V4 pages, SEO and safe navigation
-        run: python scripts/qa_helpermonkey_v4_live.py
+      - name: Verify current public pages, FAQ and downloads
+        run: python scripts/qa_helpermonkey_v41_products.py
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 11
@@ -31,5 +33,13 @@ jobs:
         run: |
           npm install --no-save playwright@1.55.0
           npx playwright install --with-deps chromium
-      - name: Perform mobile interactive acceptance tests
-        run: node scripts/helpermonkey_v4_browser_qa.mjs
+      - name: Verify all nine Monkey workflows on desktop and mobile
+        run: node scripts/restructure/live-qa.mjs
+      - name: Preserve public browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: helpermonkey-public-browser-evidence
+          path: qa-helpermonkey-experience/
+          if-no-files-found: warn
+          retention-days: 7
