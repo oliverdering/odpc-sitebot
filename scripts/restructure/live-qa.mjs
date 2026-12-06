@@ -231,7 +231,7 @@ for(const [name,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{wid
   assert.equal(await page.locator('#odpc-voice-answer').inputValue(),'');
  }
  pass(name+' credential disclosures in eight languages never enter task prompt, history or saved progress');
- const offerPages=['https://ai.odpc.de/start/'];
+ const offerPages=['https://ai.odpc.de/','https://ai.odpc.de/start/'];
  for(const url of offerPages){
   const response=await page.goto(url,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200,url);
   assert.equal(await page.locator('#om-premium').count(),1,url);assert.equal(await page.locator('#om-wege').count(),1,url);
@@ -246,6 +246,8 @@ for(const [name,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{wid
   assert.equal(await cards.count(),8,url+' complete portfolio including AdminMonkey');
   const adminCard=page.locator('#om-premium [data-product="adminmonkey"]');
   assert.equal(await adminCard.count(),1);
+  assert.equal(await cards.first().getAttribute('data-product'),'adminmonkey',url+' AdminMonkey must lead the existing grid');
+  for(const slug of ['praelex-ai','praetax','praedium','initiq','webdesign','ki-gestuetzte-dienstleistungen-automatisierung','praedoc'])assert.equal(await page.locator('#om-premium [data-product="'+slug+'"] a').getAttribute('href'),'https://odpc.de/'+slug,url+' '+slug+' product target');
   assert.equal(await adminCard.locator('a').getAttribute('href'),'https://ai.odpc.de/adminmonkey/');
   assert.match(await adminCard.locator('[data-adminmonkey-certification-status]').innerText(),/erst nach verifiziertem Nachweis/);
  }
