@@ -7,7 +7,15 @@ const browser=await chromium.launch({args:['--autoplay-policy=no-user-gesture-re
 const report={time:new Date().toISOString(),checks:[],limitations:['No physical microphone recording or acoustic listening test on Samsung S24 Ultra or iPhone.','Account authorization and account-reading tests require the visitor’s own session.','Synthetic recognition test verifies handler and dialog; it does not verify the browser vendor recognition service.']};
 function pass(name,details){report.checks.push({name,status:'pass',...details});console.log('PASS',name)}
 function fail(name,error){const message=String(error?.stack||error);report.checks.push({name,status:'fail',error:message});console.error('FAIL',name,message)}
-async function openConnector(page){const floating=page.locator('#odpc-voice-open');if(await floating.isVisible())await floating.click();else await page.locator('.hm-header a[data-monkey-open]').click()}
+const blockedOpeners=new WeakSet();
+async function openConnector(page){
+ const floating=page.locator('#odpc-voice-open');
+ if(!blockedOpeners.has(page)&&await floating.isVisible()){
+  try{await floating.click({timeout:2500});return}
+  catch(error){fail('mobile floating Connector is covered by the utility dock',error);blockedOpeners.add(page)}
+ }
+ await page.locator('.hm-header a[data-monkey-open]').click();
+}
 try{
 const linkContext=await browser.newContext();
 const pagesResponse=await linkContext.request.get('https://ai.odpc.de/wp-json/wp/v2/pages?per_page=100&status=publish');assert.equal(pagesResponse.status(),200);
