@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:10:25.928077+00:00",
+  "generated_at": "2026-12-06T15:54:25.273521+00:00",
   "product": "AdminMonkey Academy",
   "certification_expansion": {
     "candidate_exam_codes": 42,
@@ -45,25 +45,25 @@
   "certification_issuer": "ODPC",
   "official_microsoft_certification": false,
   "knowledge": {
-    "documents_collected": 4184,
-    "manufacturer_verified": 4184,
+    "documents_collected": 4220,
+    "manufacturer_verified": 4220,
     "review": {
       "unreviewed": 0,
-      "approved": 4184,
+      "approved": 4220,
       "rejected": 0
     },
     "last_batch": {
       "attempted": 36,
-      "documents_total": 4184,
+      "documents_total": 4220,
       "new_documents": 36,
       "quarantined": 0,
-      "queued": 2474,
+      "queued": 2441,
       "failures": []
     }
   },
   "retrieval_staging": {
-    "chunked_documents": 4184,
-    "chunks_prepared": 23058,
+    "chunked_documents": 4220,
+    "chunks_prepared": 23098,
     "retrieval_quality_verified": false,
     "agent_answers_verified": 0,
     "note": "Ephemeral, provenance-checked chunk preparation; no searchable production index yet."

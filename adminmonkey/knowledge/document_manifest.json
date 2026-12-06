@@ -37996,6 +37996,294 @@
       "depth": 2,
       "review_status": "manufacturer_verified",
       "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bdehdcfg-target",
+      "sha256": "78af87739b1d9a08c838ab6dd37e1b317f9be3c03f976d859fe89780e6f47b08",
+      "captured_at": "2026-12-06T15:54:04.775392+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/begin-backup",
+      "sha256": "3cd4b260093c2acd7e5452e474f267de7c317468bf3b12d4c6dc22f12cc65903",
+      "captured_at": "2026-12-06T15:54:04.938025+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/begin-restore",
+      "sha256": "1b158a5ce8d6f2a277a2c1e6cf9771c1aaf8b7e252dc512952f0ccdcdd96ec12",
+      "captured_at": "2026-12-06T15:54:05.087549+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin",
+      "sha256": "54613b23a9db93a999644ac1a7a056fea7476d3353fb088d04e39f359130f9c3",
+      "captured_at": "2026-12-06T15:54:05.308668+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-addfile",
+      "sha256": "6996ef346a869c3a65aff8f0e037e7b1fcb9a528c7be6d8f7a4c7e1cf5d24554",
+      "captured_at": "2026-12-06T15:54:05.521412+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-addfileset",
+      "sha256": "075820417428969dc70c2e08b45a247ee67ff8c0f21b5b940acddedafc0227b7",
+      "captured_at": "2026-12-06T15:54:05.798634+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-addfilewithranges",
+      "sha256": "435e0d6c254381b3cace9a540b0356fdd810a2b7f45c6a7c65806fa80f744bb9",
+      "captured_at": "2026-12-06T15:54:06.017398+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache",
+      "sha256": "d6855505322e8d2503e1ba7f25e197fed7b5ffd8da690619a0d71777e427f4c5",
+      "captured_at": "2026-12-06T15:54:06.260323+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-delete",
+      "sha256": "af48e4594a23c387f5d6c51647dc66df1d5cd2951c8b1e2fec19b59ce6f7d1f9",
+      "captured_at": "2026-12-06T15:54:06.452454+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-deleteurl",
+      "sha256": "3fce0bfaedeea5e5663f2e480f89922b77568e1ddae744a8e173aaa6d6edb5c6",
+      "captured_at": "2026-12-06T15:54:06.772828+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-getexpirationtime",
+      "sha256": "01f7384950fc0f1e4c51057d0065bc8fe7bfddfd075fa4a15ae1ccb31b474091",
+      "captured_at": "2026-12-06T15:54:06.973823+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-getlimit",
+      "sha256": "b2fac491cbdf8e45a51c92856d9c35878667ebbd390b516716ac66ce7b0e72eb",
+      "captured_at": "2026-12-06T15:54:07.136789+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-help",
+      "sha256": "5a7746c91936422b0b9f915bcaf68c0898d90e0a6e838fef5af45e81f6f34ca7",
+      "captured_at": "2026-12-06T15:54:07.416045+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-info",
+      "sha256": "c0edaff28d3f13081988e8303c9926f74b831e854b875157c8da5a284e34fa67",
+      "captured_at": "2026-12-06T15:54:07.657669+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-list",
+      "sha256": "94974b9485b679b1b412d732d8816ea0ceb4de76a3af0ad2fb521295c8ff42c0",
+      "captured_at": "2026-12-06T15:54:08.041440+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-setexpirationtime",
+      "sha256": "6743806fb705a625d173a38b8a2f98d9bd06c2bb94c0937af3008ea1ff057450",
+      "captured_at": "2026-12-06T15:54:08.206331+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-setlimit",
+      "sha256": "ff479290166be3ad66c818abefe75aaf0d6426fbbbe9a91ec6a541148be2e341",
+      "captured_at": "2026-12-06T15:54:08.400378+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-clear",
+      "sha256": "6b13e345df92aaa1c01da273057268da4e9b0def70684d57b19f4c07297e480e",
+      "captured_at": "2026-12-06T15:54:08.700964+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cancel",
+      "sha256": "356a3736e654cb1e21793ca736c6cedc9aedbf32b3a4c572f1b81f7f996bd47c",
+      "captured_at": "2026-12-06T15:54:09.008030+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-complete",
+      "sha256": "3a0dc336cb84f8aba4ec22cbd4ea9afe52d661e60d0e03c17ba53dfba2be69b2",
+      "captured_at": "2026-12-06T15:54:09.165298+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-create",
+      "sha256": "ba31c0aadd3862cb9a5cecb4c748903a379ab58af648689bf57a70b3e6f6f23d",
+      "captured_at": "2026-12-06T15:54:09.492734+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-examples",
+      "sha256": "e6202089cc54143f2327dd98635ac65dfea8f383ce8918c1f14708abc375c0d9",
+      "captured_at": "2026-12-06T15:54:09.741402+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getaclflags",
+      "sha256": "1b320a3fe16342ecf4296dfb28765a5b1f658498da6e18b5fedb61320a72ebd5",
+      "captured_at": "2026-12-06T15:54:10.204075+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getbytestotal",
+      "sha256": "92685c6c5555cac33f61bc7c7557a6ab0d7e6adee60d6250535479ba6bd5ac03",
+      "captured_at": "2026-12-06T15:54:10.417025+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getbytestransferred",
+      "sha256": "2054e17a965afa121ff55639d9e85357b999d7b775b378355344da65881e7782",
+      "captured_at": "2026-12-06T15:54:10.631811+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getclientcertificate",
+      "sha256": "d125203d93fd5c95c9db9f8c327cffcb1b582b5c687bd5d4af981072f2586590",
+      "captured_at": "2026-12-06T15:54:10.828118+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getcompletiontime",
+      "sha256": "56010b989e698da07177f56f30ee63eb5c763eeddad3f23c0a4e7288b601ca2f",
+      "captured_at": "2026-12-06T15:54:11.010538+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getcreationtime",
+      "sha256": "0a5996ba046ec5ad5f6390926f746a645f21d780b80bcf575c72ce63bc6c96ae",
+      "captured_at": "2026-12-06T15:54:11.309747+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getcustomheaders",
+      "sha256": "6443906acce3e4cd1fab2b4c034c7f504e6cc5d483dadba5496eef3210a0bb65",
+      "captured_at": "2026-12-06T15:54:11.633604+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getdescription",
+      "sha256": "5dceb17cb009e5e78443295fbacac9c4d49ce7ed4b0490de665de67b02fa4e43",
+      "captured_at": "2026-12-06T15:54:11.865882+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getdisplayname",
+      "sha256": "0cb00987e43c97d7a03eb7d17b0b7cf8c6e2b1aaa573dcb462201583059ec038",
+      "captured_at": "2026-12-06T15:54:12.054100+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-geterror",
+      "sha256": "4e86b040818ec480b1f2ec1087931058df471f796694a5ab9c8d2098a81e06c6",
+      "captured_at": "2026-12-06T15:54:12.323705+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-geterrorcount",
+      "sha256": "d07406ef76f26d14b493dfc373e8db15a8f022e4ed77909bba295eaf84cc53da",
+      "captured_at": "2026-12-06T15:54:12.507159+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getfilestotal",
+      "sha256": "e1338c722e38a4f803b830c1628a06722c9c8e8f31059f5b7dbd9f61cc06cd1e",
+      "captured_at": "2026-12-06T15:54:12.904452+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getfilestransferred",
+      "sha256": "5cecb04492f82ae5e03084bc209128ad01b9c76fa3d7b8d2b5e43f4b53ea3844",
+      "captured_at": "2026-12-06T15:54:13.093081+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-gethelpertokenflags",
+      "sha256": "77c0417ac079c436ebdb9da879fda0caf2af7469c438a75cbb7aa169a2983801",
+      "captured_at": "2026-12-06T15:54:13.366753+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
     }
   ],
   "seen": [
@@ -42133,6 +42421,42 @@
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bdehdcfg-quiet",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bdehdcfg-restart",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bdehdcfg-size",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bdehdcfg-target",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/begin-backup",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/begin-restore",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-addfile",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-addfileset",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-addfilewithranges",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-delete",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-deleteurl",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-getexpirationtime",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-getlimit",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-help",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-info",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-list",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-setexpirationtime",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-setlimit",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-clear",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cancel",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-complete",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-create",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-examples",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getaclflags",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getbytestotal",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getbytestransferred",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getclientcertificate",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getcompletiontime",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getcreationtime",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getcustomheaders",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getdescription",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getdisplayname",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-geterror",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-geterrorcount",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getfilestotal",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getfilestransferred",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-gethelpertokenflags",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cscript",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wscript",
@@ -42185,150 +42509,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bdehdcfg-target",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/begin-backup",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/begin-restore",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-addfile",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-addfileset",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-addfilewithranges",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-delete",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-deleteurl",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-getexpirationtime",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-getlimit",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-help",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-info",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-list",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-setexpirationtime",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-and-setlimit",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cache-clear",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-cancel",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-complete",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-create",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-examples",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getaclflags",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getbytestotal",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getbytestransferred",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getclientcertificate",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getcompletiontime",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getcreationtime",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getcustomheaders",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getdescription",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getdisplayname",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-geterror",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-geterrorcount",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getfilestotal",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-getfilestransferred",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-gethelpertokenflags",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin-gethelpertokensid",
       "depth": 2
@@ -52080,14 +52260,26 @@
     {
       "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/bcd-boot-options-reference",
       "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/vss/overview-of-preparing-for-restore",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/bits/bits-interfaces",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/bits/helper-tokens-for-bits-transfer-jobs",
+      "depth": 3
     }
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 4184,
+    "documents_total": 4220,
     "new_documents": 36,
     "quarantined": 0,
-    "queued": 2474,
+    "queued": 2441,
     "failures": []
   }
 }
