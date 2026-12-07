@@ -6,6 +6,16 @@ const out='qa-helpermonkey-experience';await mkdir(out,{recursive:true});
 const browser=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
 const report={time:new Date().toISOString(),checks:[],limitations:['No physical microphone recording or acoustic listening test on Samsung S24 Ultra or iPhone.','Account authorization and account-reading tests require the visitor’s own session.','Synthetic recognition test verifies handler and dialog; it does not verify the browser vendor recognition service.']};
 function pass(name,details){report.checks.push({name,status:'pass',...details});console.log('PASS',name)}
+function fail(name,error){const message=String(error?.stack||error);report.checks.push({name,status:'fail',error:message});console.error('FAIL',name,message)}
+const blockedOpeners=new WeakSet();
+async function openConnector(page){
+ const floating=page.locator('#odpc-voice-open');
+ if(!blockedOpeners.has(page)&&await floating.isVisible()){
+  try{await floating.click({timeout:2500});return}
+  catch(error){fail('mobile floating Connector is covered by the utility dock',error);blockedOpeners.add(page)}
+ }
+ await page.locator('.hm-header a[data-monkey-open]').click();
+}
 try{
 const linkContext=await browser.newContext();
 const pagesResponse=await linkContext.request.get('https://ai.odpc.de/wp-json/wp/v2/pages?per_page=100&status=publish');assert.equal(pagesResponse.status(),200);
@@ -22,6 +32,7 @@ assert(downloadLinks>=9,'preserved language downloads must remain available on o
 pass('all published pages keep repository links internal and downloads on our domain',{pages:paths.length,localDownloadLinks:downloadLinks});await linkContext.close();
 for(const [name,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{width:390,height:844}]]){
  const context=await browser.newContext({viewport,isMobile:name==='mobile',hasTouch:name==='mobile'});await context.grantPermissions(['clipboard-read','clipboard-write'],{origin:'https://ai.odpc.de'});await context.addInitScript(()=>{window.__hmMicStarts=0;window.SpeechRecognition=class{start(){window.__hmMicStarts++}abort(){}}});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ try{
  const start=Date.now();const res=await page.goto('https://ai.odpc.de/?hm_qa='+Date.now(),{waitUntil:'networkidle'});assert.equal(res.status(),200);assert.equal(await page.locator('h1').count(),1);
  assert.equal(await page.locator('.hm-header img').evaluate(e=>e.complete&&e.naturalWidth>0),true);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
@@ -42,7 +53,18 @@ for(const [name,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{wid
  await page.evaluate(()=>window.scrollTo(0,1000));await page.waitForFunction(()=>window.scrollY>500);
  const sticky=await page.locator('.hm-header').boundingBox(),logo=await page.locator('.hm-header img').boundingBox();assert(sticky.y>=0&&sticky.y<25,name+' header remains pinned');assert(logo.y>=sticky.y&&logo.y+logo.height<=sticky.y+sticky.height+1,name+' logo stays visible');
  await page.screenshot({path:out+'/'+name+'-sticky-header.png'});pass(name+' floating logo header remains visible after scrolling');await page.evaluate(()=>window.scrollTo(0,0));await page.waitForFunction(()=>window.scrollY===0);
- await verifyScrolling(page,context,name,viewport,out,pass);
+ // A scroll failure must remain red without hiding the independent task checks.
+ const scrollContext=await browser.newContext({viewport,isMobile:name==='mobile',hasTouch:name==='mobile'});
+ const scrollPage=await scrollContext.newPage();
+ try{
+  await scrollPage.goto('https://ai.odpc.de/',{waitUntil:'networkidle'});
+  await verifyScrolling(scrollPage,scrollContext,name,viewport,out,pass);
+ }catch(error){
+  fail(name+' scrolling',error);
+  console.error('SCROLL_DIAGNOSTIC',JSON.stringify(await scrollPage.evaluate(()=>({y:scrollY,top:getComputedStyle(document.body).top,position:getComputedStyle(document.body).position,savedY:document.body.style.getPropertyValue('--hm-page-y')}))));
+  await scrollPage.screenshot({path:out+'/'+name+'-scroll-failure.png',fullPage:true});
+ }finally{await scrollContext.close()}
+
  await page.getByRole('link',{name:'Connector jetzt einrichten →',exact:true}).click();assert.equal(await page.evaluate(()=>document.activeElement.id),'odpc-voice');assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'dialog');assert.equal(await page.locator('#hm-connector-backdrop').isVisible(),true);await page.locator('#odpc-voice-topclose').click();assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'region');
  await page.locator('.hm-header').getByRole('link',{name:'Connector',exact:true}).click();assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'dialog');await page.locator('#odpc-voice-topclose').click();
  assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'region');assert.equal(await page.locator('#odpc-voice').isVisible(),true);assert.equal(await page.locator('#odpc-voice-audio').isChecked(),false);
@@ -53,8 +75,8 @@ for(const [name,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{wid
  await page.locator('[data-choice="Aufgabe:mail"]').click();assert.equal(await page.locator('#odpc-voice').getAttribute('data-phase'),'work');assert.match(await page.locator('#hm-guide-work-prompt').inputValue(),/Gmail/);assert.equal(await page.locator('#hm-guide-work-open').getAttribute('href'),'https://chatgpt.com/');await page.locator('#hm-guide-work-copy').click();const firstHandoff=page.locator('#hm-guide-work-handoff');await firstHandoff.waitFor({state:'visible'});assert.match(await firstHandoff.innerText(),/ChatGPT/);if(name==='mobile'){const box=await firstHandoff.boundingBox();assert(box&&box.y>=0&&box.y+box.height<=viewport.height,'mobile copy confirmation remains in the viewport')}if(!(await page.locator('#hm-guide-work-preview').evaluate(e=>e.open)))await page.locator('#hm-guide-work-preview summary').click();await page.waitForFunction(()=>{const e=document.querySelector('#hm-guide-work-prompt');return e.scrollHeight<=e.clientHeight+2});await page.locator('#hm-guide-work-preview summary').click();await page.screenshot({path:out+'/'+name+'-task-handoff.png'});
  await page.locator('[data-choice="andere Aufgabe"]').click();await page.locator('[data-choice="KI einrichten"]').click();assert.equal(await page.locator('#odpc-voice').getAttribute('data-phase'),'service');await page.locator('[data-choice="Google Kalender"]').click();await page.locator('[data-choice="verbunden"]').click();await page.locator('[data-choice="Test erfolgreich"]').click();await page.locator('[data-choice="Aufgabe:calendar"]').click();assert.match(await page.locator('#hm-guide-work-prompt').inputValue(),/Gmail, Google Kalender/);await page.reload({waitUntil:'networkidle'});assert.equal(await page.locator('#odpc-voice').getAttribute('data-phase'),'work');assert.match(await page.locator('#hm-guide-work-prompt').inputValue(),/Gmail, Google Kalender/);await page.locator('[data-choice="andere Aufgabe"]').click();pass(name+' setup continues to task selection, copying and AI handoff; multiple services and reload retain context');
  await page.screenshot({path:out+'/'+name+'-click-connector.png'});await page.locator('#odpc-voice-settings summary').click();await page.locator('#odpc-voice-reset').click();await page.locator('#odpc-voice-settings summary').click();
- await page.locator('#odpc-voice-open').click();assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'dialog');assert.equal(await page.locator('main').evaluate(e=>e.inert),true);await page.locator('[data-choice="E-Mails organisieren"]').click();assert.equal(await page.locator('#odpc-voice').getAttribute('data-phase'),'platform');await page.locator('#odpc-voice-topclose').click();assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'region');assert.equal(await page.locator('#odpc-voice').getAttribute('data-phase'),'platform');assert.equal(await page.locator('main').evaluate(e=>e.inert),false);await page.locator('#odpc-voice-back').click();
- await page.locator('#odpc-voice-open').click();await page.keyboard.press('Escape');assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'region');await page.locator('#odpc-voice-open').click();assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'dialog');await page.screenshot({path:out+'/'+name+'-connector-open.png'});pass(name+' floating Connector button opens a real dialog; close, Escape and progress restoration work');await page.locator('#odpc-voice-settings summary').click();await page.locator('#odpc-voice-audio').uncheck();await page.locator('#odpc-voice-settings summary').click();await page.locator('#odpc-voice-stop').click();
+ await openConnector(page);assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'dialog');assert.equal(await page.locator('main').evaluate(e=>e.inert),true);await page.locator('[data-choice="E-Mails organisieren"]').click();assert.equal(await page.locator('#odpc-voice').getAttribute('data-phase'),'platform');await page.locator('#odpc-voice-topclose').click();assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'region');assert.equal(await page.locator('#odpc-voice').getAttribute('data-phase'),'platform');assert.equal(await page.locator('main').evaluate(e=>e.inert),false);await page.locator('#odpc-voice-back').click();
+ await openConnector(page);await page.keyboard.press('Escape');assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'region');await openConnector(page);assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'dialog');await page.screenshot({path:out+'/'+name+'-connector-open.png'});pass(name+' visible Connector entry opens a real dialog; close, Escape and progress restoration work');await page.locator('#odpc-voice-settings summary').click();await page.locator('#odpc-voice-audio').uncheck();await page.locator('#odpc-voice-settings summary').click();await page.locator('#odpc-voice-stop').click();
  async function answer(t){await page.locator('#odpc-voice-answer').fill(t);await page.locator('#odpc-voice-send').click()}
  await answer('Ich möchte E-Mails organisieren');await answer('ChatGPT');await answer('Samsung mit Gmail Kalender und Drive');
  assert.equal(await page.locator('#odpc-voice').getAttribute('data-phase'),'setup');
@@ -85,7 +107,7 @@ for(const [name,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{wid
  await page.locator('#odpc-voice-settings summary').click();
  await page.locator('#odpc-voice-settings summary').click();await page.locator('#odpc-voice-reset').click();await answer('Passwort: private-secret');assert.equal((await page.locator('#odpc-voice-log').innerText()).includes('private-secret'),false);assert.equal(await page.evaluate(()=>sessionStorage.getItem('hm-guide-v1').includes('private-secret')),false);
  await page.locator('#odpc-voice-topclose').click();await page.goto('https://ai.odpc.de/start/',{waitUntil:'networkidle'});assert.equal(await page.locator('.hm-agent').count(),10);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);await page.screenshot({path:out+'/'+name+'-agents.png',fullPage:true});
- await page.locator('#odpc-voice-open').click();assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'dialog');await page.locator('#odpc-voice-topclose').click();assert.equal(await page.locator('#odpc-voice').isVisible(),false);assert.equal(await page.locator('main').evaluate(e=>e.inert),false);
+ await openConnector(page);assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'dialog');await page.locator('#odpc-voice-topclose').click();assert.equal(await page.locator('#odpc-voice').isVisible(),false);assert.equal(await page.locator('main').evaluate(e=>e.inert),false);
  const agentLinks=await page.locator('.hm-agent a').evaluateAll(nodes=>nodes.map(a=>({name:a.getAttribute('aria-label'),url:a.href})));
  assert.equal(agentLinks.length,10);assert.equal(agentLinks.filter(a=>new URL(a.url).searchParams.has('agent')).length,9);
  const examples={application:'Ich heiße Oliver und brauche ein Anschreiben für eine IT-Stelle. Tatsächlich fünf Jahre Support, maximal 120 Wörter.',mail:'Beispieldaten: Nachricht vom Musterbetrieb vom 20. Oktober, Betreff Rückfrage, Antwort bis Freitag. Nur Antwortentwurf.',documents:'Erstelle aus diesen Beispieldaten eine Besprechungsnotiz: Projekt Alpha, zwei offene Fragen, Verantwortliche noch unbekannt.',web:'Beispielseite https://example.org: Bereite einen sachlichen Startseitentext mit maximal 100 Wörtern als Entwurf vor.',marketing:'Schreibe einen Beitrag über WhatsApp für unser Beispielcafé. Zielgruppe Nachbarn, keine erfundenen Preise.',interview:'Übe mit mir für eine IT-Support-Stelle. Drei Jahre tatsächliche Supporterfahrung. Eine Frage je Runde.',report:'Ausbildung Fachinformatik, Tagesbericht 20. Oktober: zwei Stunden Netzwerktechnik und vier Stunden Support. Keine weiteren Stunden ergänzen.',car:'Beispielfahrzeug Baujahr 2012, Diesel. Leerlauf unruhig, keine Fehlercodes. Bitte für die Werkstatt ordnen.',legal:'Anonymisiertes Beispiel: Partei A erhielt am 20. Oktober ein Schreiben von Partei B. Erstelle eine Chronologie; Rechtsfragen bleiben offen.'};
@@ -218,7 +240,7 @@ for(const [name,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{wid
   assert.equal(await page.locator('#odpc-voice-answer').inputValue(),'');
  }
  pass(name+' credential disclosures in eight languages never enter task prompt, history or saved progress');
- const offerPages=['https://ai.odpc.de/start/'];
+ const offerPages=['https://ai.odpc.de/','https://ai.odpc.de/start/'];
  for(const url of offerPages){
   const response=await page.goto(url,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200,url);
   assert.equal(await page.locator('#om-premium').count(),1,url);assert.equal(await page.locator('#om-wege').count(),1,url);
@@ -226,21 +248,27 @@ for(const [name,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{wid
   assert.match(await page.locator('#om-premium').innerText(),/Kostenpflichtige persönliche Leistung/);
   const cards=page.locator('#om-premium .om-card:visible');assert((await cards.count())>=1,url);
   await cards.first().scrollIntoViewIfNeeded();await page.waitForFunction(()=>{const image=document.querySelector('#om-premium .om-card img');return image.complete&&image.naturalWidth>0});
-  assert.match(await cards.first().locator('img').evaluate(e=>getComputedStyle(e).filter),/om-blue-accents/);
+  assert.match(await cards.first().locator('img.om-blue-monkey').evaluate(e=>getComputedStyle(e).filter),/om-blue-accents/);
   assert.equal(await page.locator('#om-blue-accents').count(),1);
   for(const card of await cards.all()){const box=await card.boundingBox();assert(box.x>=0&&box.x+box.width<=viewport.width+1,url+' premium card fits viewport');}
   assert.equal(await page.locator('#om-premium .om-links a[href="https://ai.odpc.de/start/#monkeys"]').count(),1,url+' free return link');
-  assert.equal(await cards.count(),7,url+' complete portfolio');
+  assert.equal(await cards.count(),8,url+' complete portfolio including AdminMonkey');
+  const adminCard=page.locator('#om-premium [data-product="adminmonkey"]');
+  assert.equal(await adminCard.count(),1);
+  assert.equal(await cards.first().getAttribute('data-product'),'adminmonkey',url+' AdminMonkey must lead the existing grid');
+  for(const slug of ['praelex-ai','praetax','praedium','initiq','webdesign','ki-gestuetzte-dienstleistungen-automatisierung','praedoc'])assert.equal(await page.locator('#om-premium [data-product="'+slug+'"] a').getAttribute('href'),'https://odpc.de/'+slug,url+' '+slug+' product target');
+  assert.equal(await adminCard.locator('a').getAttribute('href'),'https://ai.odpc.de/adminmonkey/');
+  assert.match(await adminCard.locator('[data-adminmonkey-certification-status]').innerText(),/erst nach verifiziertem Nachweis/);
  }
  await page.goto('https://ai.odpc.de/start/',{waitUntil:'networkidle'});
- assert.equal(await page.locator('#monkeys .hm-agent').count(),10);assert.equal(await page.locator('#om-premium .om-card').count(),7);
+ assert.equal(await page.locator('#monkeys .hm-agent').count(),10);assert.equal(await page.locator('#om-premium .om-card').count(),8);
  assert.match(await page.locator('#monkeys').innerText(),/GRÜN.*KOSTENLOS/s);
  await page.locator('#om-premium').screenshot({path:out+'/'+name+'-premium-blue.png'});
  await page.locator('#om-wege').screenshot({path:out+'/'+name+'-green-blue-paths.png'});
  assert.equal(await page.locator('#om-premium [data-product="praelex-ai"] a').getAttribute('href'),'https://odpc.de/praelex-ai');
  await page.locator('#om-premium .om-links a[href="https://ai.odpc.de/start/#monkeys"]').click();await page.waitForURL(u=>u.hostname==='ai.odpc.de'&&u.pathname==='/start/'&&u.hash==='#monkeys');
  assert.equal(await page.locator('#monkeys .hm-agent').count(),10);
- pass(name+' green self-service and seven blue paid offers expose the correct ODPC targets; education, original logo and mobile cards verified without leaving ai.odpc.de');
+ pass(name+' green self-service and eight blue paid offers including AdminMonkey expose the correct ODPC targets; education, original logo and mobile cards verified without leaving ai.odpc.de');
  for(const outcome of ['unavailable','failed']){
   await page.goto('https://ai.odpc.de/connector-einrichten/',{waitUntil:'networkidle'});
   if(!await page.locator('#odpc-voice-settings').evaluate(e=>e.open))await page.locator('#odpc-voice-settings summary').click();
@@ -300,7 +328,9 @@ for(const [name,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{wid
  }
  await page.screenshot({path:out+'/'+name+'-single-service-recovery.png',fullPage:true});
  pass(name+' failed group recovery selects Gmail alone, preserves task and other reports across reload, and copies the narrowed test');
- assert.equal(errors.length,0,JSON.stringify(errors));pass(name+' agent overview and no page errors');await context.close();
+ assert.equal(errors.length,0,JSON.stringify(errors));pass(name+' agent overview and no page errors');
+ }catch(error){fail(name+' workflows',error);await page.screenshot({path:out+'/'+name+'-workflow-failure.png',fullPage:true})}
+ finally{await context.close()}
 }
 const audioContext=await browser.newContext();const audio=await audioContext.newPage();await audio.goto('https://ai.odpc.de/connector-einrichten/',{waitUntil:'networkidle'});await audio.getByRole('button',{name:'Mit Sprache einrichten',exact:true}).click();
 assert.equal(await audio.locator('#odpc-voice-gender').inputValue(),'female');
@@ -328,4 +358,5 @@ const syntheticVoiceContext=await browser.newContext();await syntheticVoiceConte
 const syntheticVoice=await syntheticVoiceContext.newPage();await syntheticVoice.goto('https://ai.odpc.de/',{waitUntil:'networkidle'});await syntheticVoice.getByRole('button',{name:'Mit Sprache einrichten',exact:true}).click();await syntheticVoice.waitForFunction(()=>window.__testSpeech?.name==='Microsoft Katja Online (Natural)');
 const selected=await syntheticVoice.evaluate(()=>window.__testSpeech);assert.equal(selected.rate,1.12);assert.equal(selected.pitch,1);pass('synthetic device catalog selects natural female at updated speed',{voice:selected.name,synthetic:true});await syntheticVoiceContext.close();
 const micContext=await browser.newContext();await micContext.addInitScript(()=>{window.SpeechRecognition=class{start(){queueMicrotask(()=>this.onresult({results:[[{transcript:'Gmail ChatGPT Samsung'}]]}))}abort(){}}});const mic=await micContext.newPage();await mic.goto('https://ai.odpc.de/',{waitUntil:'networkidle'});await mic.locator('#odpc-voice-open').click();await mic.locator('#odpc-voice-settings summary').click();await mic.locator('#odpc-voice-audio').uncheck();await mic.locator('#odpc-voice-mic').click();await mic.waitForFunction(()=>document.querySelector('#odpc-voice').dataset.phase==='setup');pass('synthetic speech recognition result advances dialog');await micContext.close();
+assert.equal(report.checks.filter(c=>c.status==='fail').length,0,'Public acceptance contains failed checks; inspect report.json');
 }finally{await writeFile(out+'/report.json',JSON.stringify(report,null,2));await browser.close()}

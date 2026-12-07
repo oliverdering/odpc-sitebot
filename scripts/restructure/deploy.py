@@ -5,6 +5,9 @@ from urllib.request import Request,urlopen
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import paramiko
 from deploy_helpermonkey_v4 import HOST,USER,PIN,find_theme
+from release_scope import release_files, verify_voice_baseline, VOICE_FILE
+VOICE_ONLY='--voice-only' in sys.argv
+EXPECTED_VOICE_SHA=os.environ.get('HM_EXPECTED_VOICE_SHA256','')
 SOURCE=Path('site-deploy/ai.odpc.de')
 AI_ONLY='--include-odpc-offers' not in sys.argv
 FILES={
@@ -21,6 +24,7 @@ FILES={
 DOWNLOADS=['helpermonkey-connector-multilingual-v3.1.zip','helpermonkey-lebenslauf-multilingual-v3.1.zip','helpermonkey-bewerbung-multilingual-v3.1.zip','helpermonkey-postfach-multilingual-v3.1.zip','helpermonkey-gespraechsuebersetzer-multilingual-v1.0.zip','helpermonkey-gespraechsuebersetzer-v1.0.txt','helpermonkey-sprachmodul-v1.0.txt']
 FILES.update({'odpc-monkey-experience/downloads/'+name:Path('downloads')/name for name in DOWNLOADS})
 if AI_ONLY:FILES.pop('odpc-dachseite/odpc-monkey-offers.php')
+FILES=release_files(FILES,voice_only=VOICE_ONLY,ai_only=AI_ONLY,expected_sha=EXPECTED_VOICE_SHA)
 def get(url):
  with urlopen(Request(url,headers={'Cache-Control':'no-cache','User-Agent':'HelperMonkey-Release-QA/1'}),timeout=35) as f:return f.status,f.read()
 ODPC_PATHS=['/','/struktur-portfolio','/praelex-ai','/praetax','/praedium','/initiq','/webdesign','/ki-gestuetzte-dienstleistungen-automatisierung','/praedoc','/prompt-engineering-digitale-mitarbeiter-ki-sinnvoll-nutzen','/einsatz-von-ki-je-nach-branche']
@@ -69,14 +73,15 @@ def main():
   except FileNotFoundError:theme=find_theme(s)
   root=theme.split('/wp-content/themes/')[0];folder=root+'/wp-content/mu-plugins';s.stat(root+'/wp-config.php')
   if not stat.S_ISDIR(s.lstat(folder).st_mode):raise RuntimeError('Unexpected plugin directory')
-  dest=folder+'/odpc-monkey-experience'
-  try:
-   if not stat.S_ISDIR(s.lstat(dest).st_mode):raise RuntimeError('Unsafe asset directory')
-  except FileNotFoundError:s.mkdir(dest)
-  downloads=dest+'/downloads'
-  try:
-   if not stat.S_ISDIR(s.lstat(downloads).st_mode):raise RuntimeError('Unsafe downloads directory')
-  except FileNotFoundError:s.mkdir(downloads)
+  if not VOICE_ONLY:
+   dest=folder+'/odpc-monkey-experience'
+   try:
+    if not stat.S_ISDIR(s.lstat(dest).st_mode):raise RuntimeError('Unsafe asset directory')
+   except FileNotFoundError:s.mkdir(dest)
+   downloads=dest+'/downloads'
+   try:
+    if not stat.S_ISDIR(s.lstat(downloads).st_mode):raise RuntimeError('Unsafe downloads directory')
+   except FileNotFoundError:s.mkdir(downloads)
   corporate='/clickandbuilds/Dering/wp-content/mu-plugins'
   if not AI_ONLY:
    s.stat('/clickandbuilds/Dering/wp-config.php')
@@ -93,9 +98,15 @@ def main():
     with s.open(target,'rb') as f:previous[name]=f.read()
     local=rollback/name;local.parent.mkdir(exist_ok=True,parents=True);local.write_bytes(previous[name])
    except FileNotFoundError:previous[name]=None
+  if VOICE_ONLY:
+   report['scope']='voice-only'
+   report['verified_baseline_sha256']=verify_voice_baseline(previous[VOICE_FILE],EXPECTED_VOICE_SHA)
   (rollback/'manifest.json').write_text(json.dumps({n:('restore' if b is not None else 'remove-new-file') for n,b in previous.items()},indent=2))
+  expected_version=re.search(r'data-version="([^"]+)"',(SOURCE/VOICE_FILE).read_text()).group(1)
   try:
    for name,source in FILES.items():
+    if VOICE_ONLY:
+     with s.open(targets[name],'rb') as current:verify_voice_baseline(current.read(),EXPECTED_VOICE_SHA)
     target=targets[name];s.put(str(source),target+'.uploading',confirm=True);s.posix_rename(target+'.uploading',target);written.append(name)
     with s.open(target,'rb') as f:remote=f.read()
     digest=hashlib.sha256(source.read_bytes()).hexdigest()
@@ -106,7 +117,10 @@ def main():
     for attempt in range(3):
      code,body=get('https://ai.odpc.de'+path+'?hm_release=1.0.0-'+str(int(time.time())))
      html=body.decode('utf-8','replace')
-     if code==200 and 'hm-experience-page' in html and 'data-version="0.14.12"' in html and 'data-faq-version="2026-10-30"' in html and 'hm-guide-help' in html:
+     if VOICE_ONLY:
+      expected_script=(SOURCE/VOICE_FILE).read_text().split('<script>',1)[1].split('</script>',1)[0].strip()
+      if expected_script not in html:raise RuntimeError('Exact voice script absent '+path)
+     if code==200 and 'hm-experience-page' in html and ('data-version="'+expected_version+'"') in html and 'data-faq-version="2026-10-30"' in html and 'hm-guide-help' in html:
       good=True;break
      time.sleep(2)
     if not good:raise RuntimeError('Live release absent '+path)
