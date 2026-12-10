@@ -2,11 +2,11 @@
 /**
  * Plugin Name: ODPC one.control
  * Description: Public product demonstration dashboard, initial HTTP monitoring.
- * Version: 0.4.5
+ * Version: 0.4.6
  */
 namespace ODPC\OneControl\Release;
 defined('ABSPATH') || exit;
-const ODPC_OC_VERSION = '0.4.5';
+const ODPC_OC_VERSION = '0.4.6';
 function odpc_oc_targets() {
  return ['odpc.de','ai.odpc.de','drol.odpc.de','ra-justen.de','tante-lenchen.odpc.de'];
 }
@@ -353,6 +353,7 @@ add_filter('the_content',function($content){
    echo '<a href="'.esc_url(home_url('/one-control')).'">Öffentliche Übersicht</a> · ';
    echo '<a href="'.esc_url(admin_url('tools.php?page=odpc-oc-integrations')).'">Kontingente und Schnittstellen</a> · ';
    echo '<a href="'.esc_url(admin_url('tools.php?page=odpc-oc-chatgpt-tasks')).'">ChatGPT-Aufgaben</a></nav>';
+   echo '<h2>ODPC Career &amp; Business</h2><p><a href="'.esc_url('https://github.com/oliverdering/odpc-mail-monitor/issues/13').'">Privates Betriebsprotokoll öffnen</a></p>';
    echo '<h2>Backup-Monitoring</h2><p>UpdraftPlus: '.esc_html($config['pluginLoaded']?'Aktiv':'Nicht erkannt').'</p>';
    echo '<p>Letzter gemeldeter Lauf: '.esc_html($backup['observed']?wp_date('d.m.Y H:i',$backup['observed']):'Kein Lauf nachgewiesen').'</p>';
    echo '<p>Backup-Status: '.esc_html($labels[$backup['state']]).' · Wiederherstellungsprüfung: ausstehend</p>';
