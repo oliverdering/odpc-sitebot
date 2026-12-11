@@ -39436,6 +39436,294 @@
       "depth": 2,
       "review_status": "manufacturer_verified",
       "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/delete-shadows",
+      "sha256": "53e711133a7e9d71769c01e8c9cea42f793b8e10076e3090c85c43761bb99c73",
+      "captured_at": "2026-12-11T23:50:49.800599+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/delete-volume",
+      "sha256": "fa1796103b9e75d4538c716bec8d54bc1d5e4c0acfefad6bfcc713ae1fab71a1",
+      "captured_at": "2026-12-11T23:50:50.025008+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detach-vdisk",
+      "sha256": "027649887036eacdb78b0c9cc5406ac446c7a4c97b77eb2e3503c970f175c1e2",
+      "captured_at": "2026-12-11T23:50:50.176440+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detail",
+      "sha256": "8924fc3cce91b2ef3baf80a912788cac99fc1ba355535ab94e4f8753cfefdb8a",
+      "captured_at": "2026-12-11T23:50:50.492848+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detail-disk",
+      "sha256": "0e5e0cc08370ea65e03073f33fbb90cdf596c4cacc61c235c3f18dde34e3e3c8",
+      "captured_at": "2026-12-11T23:50:50.698459+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detail-partition",
+      "sha256": "49fb09b3e140a29c9aa466b1cc40807c9c14816cc8e5da3a5c760753bf12b480",
+      "captured_at": "2026-12-11T23:50:50.805177+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detail-vdisk",
+      "sha256": "4d043d5b34d4cf5067159e96a8972bd014ddfd9f4bfd469c5ba1573a6274f5a7",
+      "captured_at": "2026-12-11T23:50:51.011977+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detail-volume",
+      "sha256": "ab856494ec39e95005b78819dadb653d652ac40ea3a65d2fb40ba8988f0a7ae5",
+      "captured_at": "2026-12-11T23:50:51.180492+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag",
+      "sha256": "9337b5235b8093e9782626a5f4f26792690a647e211461827ec97011e3d1a803",
+      "captured_at": "2026-12-11T23:50:51.401627+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag-testdcs",
+      "sha256": "5ea838848227c509e23e49d86ad77c0276526266c56c3e89f23e922f43598e69",
+      "captured_at": "2026-12-11T23:50:52.368455+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag-testdfsconfig",
+      "sha256": "10e74a5baa4462d7160bf4fd27421e98c7d9b1df9e5b0323671b46c3596e63ce",
+      "captured_at": "2026-12-11T23:50:52.563612+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag-testdfsintegrity",
+      "sha256": "b284cdc03b12ac929aa0bdd6b92c523fc091d1b2b1c8f58618ff2e291cec88b4",
+      "captured_at": "2026-12-11T23:50:52.853642+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag-testreferral",
+      "sha256": "26acb5d36d2d6d6a6e1e652ddcdc9dcc9779fb6e04b880c0e2b18769804c83a0",
+      "captured_at": "2026-12-11T23:50:53.019928+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag-testsites",
+      "sha256": "a29dc3feb3f1fc01ba10288a004d7de7339e5d9f51c1ee4d177d8ab522cd99d6",
+      "captured_at": "2026-12-11T23:50:53.510641+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsrmig",
+      "sha256": "591d5487f46463479168cf9afbf774967f285f7120b3ac9d715d446b92f6c804",
+      "captured_at": "2026-12-11T23:50:53.680685+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diantz",
+      "sha256": "78e407475a4a4b30deca15d8abf012d6fd86969fa7f6d00bee78b3fe128900d4",
+      "captured_at": "2026-12-11T23:50:53.847746+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dir",
+      "sha256": "680e7fccc41ce6502b818041b1f36988d94b52e272ed9ade0e2dd586e1e2e91a",
+      "captured_at": "2026-12-11T23:50:53.963158+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskcomp",
+      "sha256": "525a5cfd3f94814611fbd126e74ec3fceb9ab82fcac9c74842812e3ecc9e566a",
+      "captured_at": "2026-12-11T23:50:54.098718+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskcopy",
+      "sha256": "4e3589fa5fa8438ddad4cfa875d58aedf8f03446bf0e66ad86c2ce88dea03c32",
+      "captured_at": "2026-12-11T23:50:54.365436+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskpart",
+      "sha256": "5d1d060116ad8fa88178cf3bfda063845af52485b819c34454cda8c4f519456a",
+      "captured_at": "2026-12-11T23:50:54.481457+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskperf",
+      "sha256": "a164e0131b8855f098c5b863b99e704b02b2403988b8093c49f1ada508c47bad",
+      "captured_at": "2026-12-11T23:50:54.912770+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskraid",
+      "sha256": "d57009d5e241a9bc15a43c38d3a4f48ca6bba0600c841e34935d8841998cc88f",
+      "captured_at": "2026-12-11T23:50:55.182671+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskshadow",
+      "sha256": "ad95959cf8025224e4f14d0bb1f1c3171a138c916463281033427579ddbdcd1c",
+      "captured_at": "2026-12-11T23:50:55.743582+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dispdiag",
+      "sha256": "9f8a36df1f5f0924a369d1a4648671fee9b7749a73485bfa20e34c27b5b681a6",
+      "captured_at": "2026-12-11T23:50:55.881660+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dnscmd",
+      "sha256": "b5de7ecce8ff3d64d06441eada51726d725a1c2da507d1b2c16b340da3969f14",
+      "captured_at": "2026-12-11T23:50:56.182603+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/doskey",
+      "sha256": "90ee5154920ba3a32272dbcf5763a47aaeac75b7b09d60c4ecf36541be25e758",
+      "captured_at": "2026-12-11T23:50:56.487180+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/driverquery",
+      "sha256": "50efa7f29cf307bc528cf5055ebedc83763980520204b004fe41e81d0f6d9193",
+      "captured_at": "2026-12-11T23:50:56.673088+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dtrace",
+      "sha256": "22074e4eb6956311e845b67c539d3e99a8d026cea1d51d4318c8f4dc0758cf1c",
+      "captured_at": "2026-12-11T23:50:56.831261+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/echo",
+      "sha256": "104902aa911346ab6b51e69af4e23490a5cb50ebf5fcc631501ac21818f8f44f",
+      "captured_at": "2026-12-11T23:50:56.940357+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/edit",
+      "sha256": "de56b82a7686d76f52ddd7e66f074b4a16481cbe05202e15684dda2860303e18",
+      "captured_at": "2026-12-11T23:50:57.065725+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/endlocal",
+      "sha256": "8aecac5c3d93f2367780e8c5c020cad4f357e6fb2bae8549dcf61798d37ec3ef",
+      "captured_at": "2026-12-11T23:50:57.427611+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/end-restore",
+      "sha256": "7bac679c5084b3777634ebe71f2fd45a90629d6bad84ec98fde6d2cc566a2f09",
+      "captured_at": "2026-12-11T23:50:57.601561+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/erase",
+      "sha256": "d27e0e85ffd30070fd09d15d49a58c9550a04555dc7ca5c7d3ca869e9f2e344f",
+      "captured_at": "2026-12-11T23:50:57.988342+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/eventcreate",
+      "sha256": "e2c24f167d1e61fd7a575d5d2170dbfaad828e4a339cbea4a21a3803c43124c5",
+      "captured_at": "2026-12-11T23:50:58.097422+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/evntcmd",
+      "sha256": "e2250510dc03a936670801c31a7bc2226f41856a5f4867dd09b2122d94373942",
+      "captured_at": "2026-12-11T23:50:58.558972+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/exec",
+      "sha256": "94c3016f2c040a3f8bccfd202a0c44ba9531d691097d55c073cee4a2fbb4f888",
+      "captured_at": "2026-12-11T23:50:58.798877+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
     }
   ],
   "seen": [
@@ -43754,6 +44042,42 @@
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/delete",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/delete-disk",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/delete-partition",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/delete-shadows",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/delete-volume",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detach-vdisk",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detail",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detail-disk",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detail-partition",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detail-vdisk",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detail-volume",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag-testdcs",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag-testdfsconfig",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag-testdfsintegrity",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag-testreferral",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag-testsites",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsrmig",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diantz",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dir",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskcomp",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskcopy",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskpart",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskperf",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskraid",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskshadow",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dispdiag",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dnscmd",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/doskey",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/driverquery",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dtrace",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/echo",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/edit",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/end-restore",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/endlocal",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/erase",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/eventcreate",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/evntcmd",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/exec",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wscript",
     "https://learn.microsoft.com/en-us/windows-server/get-started/extended-security-updates-deploy",
@@ -43805,150 +44129,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/delete-shadows",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/delete-volume",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detach-vdisk",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detail",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detail-disk",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detail-partition",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detail-vdisk",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detail-volume",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag-testdcs",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag-testdfsconfig",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag-testdfsintegrity",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag-testreferral",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsdiag-testsites",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dfsrmig",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diantz",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dir",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskcomp",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskcopy",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskpart",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskperf",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskraid",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskshadow",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dispdiag",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dnscmd",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/doskey",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/driverquery",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dtrace",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/echo",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/edit",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/endlocal",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/end-restore",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/erase",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/eventcreate",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/evntcmd",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/exec",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/exit",
       "depth": 2
@@ -53208,14 +53388,70 @@
     {
       "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/cc753029(v=ws.11)",
       "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/cc771080(v=ws.11)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/bb417343(v=msdn.10)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc753770(v=ws.11)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/end-backup",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mask",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/break_2",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc784399(v=ws.10)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/dtrace",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/debug/symbol-paths",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/dtrace-programming",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/dtrace-code-samples",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/dtrace-etw",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/dtrace-live-dump",
+      "depth": 3
     }
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 4364,
+    "documents_total": 4400,
     "new_documents": 36,
     "quarantined": 0,
-    "queued": 2351,
+    "queued": 2329,
     "failures": []
   }
 }
