@@ -40876,6 +40876,294 @@
       "depth": 2,
       "review_status": "manufacturer_verified",
       "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-api",
+      "sha256": "6f441f3de712d234450ef03c3ba145eb3c5bbc6710b1117510ea0b1cac738644",
+      "captured_at": "2026-12-16T17:29:46.887568+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-cfg",
+      "sha256": "bf4cc3f2cb2539489931dfee0dc8919115dd577fa74d049bfbe401cabf283dde",
+      "captured_at": "2026-12-16T17:29:47.342347+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-counter",
+      "sha256": "161220cc29ce860c465a5695407dcc296d26d08d33b6d10f6a4f64e93431a9c1",
+      "captured_at": "2026-12-16T17:29:47.835410+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-trace",
+      "sha256": "81ef7b56729a1d01c6dce40682d658e99990af436d843f47b291185297f69230",
+      "captured_at": "2026-12-16T17:29:48.185052+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logoff",
+      "sha256": "b1889376475e1c928b40bdc23fd1cdca1f319917f371b45d11895f8baefcdcab",
+      "captured_at": "2026-12-16T17:29:48.510648+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/lpq",
+      "sha256": "fd646f4593044188d4e64d0d4ad90b1bc7109c873cc3a1b7b096c8de2cda5d86",
+      "captured_at": "2026-12-16T17:29:48.867757+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/lpr",
+      "sha256": "4f1f31c4cf201d18a9c6a85d622473c845a1a43f6a87f9ca17acdadc25a77cfa",
+      "captured_at": "2026-12-16T17:29:49.183221+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/macfile",
+      "sha256": "c1a1f95319307141329f16c9656fb5e4cb7b9ab028f768e3ceb4be0ce9f3306d",
+      "captured_at": "2026-12-16T17:29:49.630715+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/makecab",
+      "sha256": "094a146baa58350917287ea08a48fce893b2e7eb690c6ccfcf6ce4190a95c15a",
+      "captured_at": "2026-12-16T17:29:49.956229+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde",
+      "sha256": "3efd5d101151526eef9ffd5d46beaa63e1b5223d48b8846d78062d8a48e7e07e",
+      "captured_at": "2026-12-16T17:29:50.310244+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-status",
+      "sha256": "d7ab5a600d79c7c570a82f215c3d808d77605a8a571bb52d1a05595abe26422d",
+      "captured_at": "2026-12-16T17:29:50.838075+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-on",
+      "sha256": "d63abecb63be70e1073ac6474f48c6f899de606e22b555a8e893af1e31420794",
+      "captured_at": "2026-12-16T17:29:51.276123+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-off",
+      "sha256": "4b439e727d46c876198948dc14e77a937e5d623bcc1734b6a7ea24bcdab5b7e0",
+      "captured_at": "2026-12-16T17:29:51.765228+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-pause",
+      "sha256": "54d894db17ffa8f43dbcc4e22b19b7032a557c7741ad2107ba06ac110bfd2e7e",
+      "captured_at": "2026-12-16T17:29:52.389270+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-resume",
+      "sha256": "a2baa026862a8c75a702d9c9e4834ddd5caad0d62bad62b133cc85d02a9144b1",
+      "captured_at": "2026-12-16T17:29:52.728613+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-lock",
+      "sha256": "d82b2fe813c94ec745078bf247dda9e12773f3102d0ee1845f71e82d0e772a2f",
+      "captured_at": "2026-12-16T17:29:53.064534+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-unlock",
+      "sha256": "cee60f3b5a6b04f4051cca9dabeacccd3644b1c96995f193170d3043d564350c",
+      "captured_at": "2026-12-16T17:29:53.518137+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-autounlock",
+      "sha256": "9c1132206175fd16a9412dbffd6cf69d29fe53b68afdd30ae74ca1401539f4b3",
+      "captured_at": "2026-12-16T17:29:53.844256+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-protectors",
+      "sha256": "df8b55ec69d99f6e504be456336314511fb0cadafde56d468daac0ba59033ada",
+      "captured_at": "2026-12-16T17:29:54.365762+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-tpm",
+      "sha256": "a8572d8aaed84c3adce6b22541d2a204f27fbbbf3ef8059bc3865fc2366cf783",
+      "captured_at": "2026-12-16T17:29:54.769734+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-setidentifier",
+      "sha256": "5a716e83d9a0a10cab049b0fe50c913f33a7c30a05c3081af939354a0e0f347e",
+      "captured_at": "2026-12-16T17:29:55.169467+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-forcerecovery",
+      "sha256": "c3d89699d14cd12858db760136f7d51bb1760c5f0173ea328c26abd1488dc339",
+      "captured_at": "2026-12-16T17:29:55.626992+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-changepassword",
+      "sha256": "fcd9f1d9cdd0081467a47aeeb746bcd0ff3c3c0c8f1d07845c6254d90f88717c",
+      "captured_at": "2026-12-16T17:29:56.005221+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-changepin",
+      "sha256": "92cbf54178fd9bb473261a546a89d984a3c39a278908e16abaf047dbb03e81a3",
+      "captured_at": "2026-12-16T17:29:56.425257+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-changekey",
+      "sha256": "d1150aba0101fdaaf0d56557d10aa7ce644bbc8213997a2cabd50351b3142d64",
+      "captured_at": "2026-12-16T17:29:56.872883+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-keypackage",
+      "sha256": "567bc090d2a6344cad65458298a314298945b19b60c4d468fcc9d3326db49357",
+      "captured_at": "2026-12-16T17:29:57.286417+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-upgrade",
+      "sha256": "0f26d081c8d37e47d3f731a09704aa5c835324aebcd0086f70dfaad7c824fc1c",
+      "captured_at": "2026-12-16T17:29:57.727891+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-wipefreespace",
+      "sha256": "b756d15d8dc6a48190ef0ec83fc55ed5dc483324c1445987f6edfb66df885b93",
+      "captured_at": "2026-12-16T17:29:58.647430+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mapadmin",
+      "sha256": "a2ffceb9551599e3bda2a3f1e7a3a1ead62e97eff40e5d63ae800cba40fd3521",
+      "captured_at": "2026-12-16T17:29:59.181270+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/md",
+      "sha256": "3aa7b23ad4794463db2f6b2eaa1602b6947cfa78ef893d92782b520c4a0a834f",
+      "captured_at": "2026-12-16T17:29:59.968082+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/merge-vdisk",
+      "sha256": "8d24bc1395c9169e1929b16d75110579354ecb56f78d1cc233b6c5f476d082f6",
+      "captured_at": "2026-12-16T17:30:00.471403+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mkdir",
+      "sha256": "0608b5a02f7d29381dd37fbfef148c9565b96c2b8457953528ea39f711a18b0f",
+      "captured_at": "2026-12-16T17:30:00.886577+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mklink",
+      "sha256": "254d0e4877f5a5c68e96753b8182313c1167746f0ba8136d1a8e25cd637d8f43",
+      "captured_at": "2026-12-16T17:30:01.265557+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mmc",
+      "sha256": "1fd0386d3a08de08d397b050ecaf666b7ac3aac9bcf3c861a9ab86901d9af52f",
+      "captured_at": "2026-12-16T17:30:02.214822+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mode",
+      "sha256": "028a50494aedae012254ad4e1ddf122f5f499b7d4d46490a7ce6f4bd0144e239",
+      "captured_at": "2026-12-16T17:30:02.560912+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/more",
+      "sha256": "476fd6cba2cee59f66cfa6a37649a72fb892740cfca1f306bbfc70299d10ddc6",
+      "captured_at": "2026-12-16T17:30:03.168320+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
     }
   ],
   "seen": [
@@ -45374,6 +45662,42 @@
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-start-stop",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-alert",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-api",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-cfg",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-counter",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-trace",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logoff",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/lpq",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/lpr",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/macfile",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/makecab",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-autounlock",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-changekey",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-changepassword",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-changepin",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-forcerecovery",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-keypackage",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-lock",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-off",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-on",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-pause",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-protectors",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-resume",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-setidentifier",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-status",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-tpm",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-unlock",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-upgrade",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-wipefreespace",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mapadmin",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/md",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/merge-vdisk",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mkdir",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mklink",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mmc",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mode",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/more",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wscript",
     "https://learn.microsoft.com/en-us/windows-server/get-started/extended-security-updates-deploy",
@@ -45425,150 +45749,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-api",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-cfg",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-counter",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-trace",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logoff",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/lpq",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/lpr",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/macfile",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/makecab",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-status",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-on",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-off",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-pause",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-resume",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-lock",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-unlock",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-autounlock",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-protectors",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-tpm",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-setidentifier",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-forcerecovery",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-changepassword",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-changepin",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-changekey",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-keypackage",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-upgrade",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-wipefreespace",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mapadmin",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/md",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/merge-vdisk",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mkdir",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mklink",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mmc",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mode",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/more",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mount",
       "depth": 2
@@ -54216,14 +54396,30 @@
     {
       "url": "https://learn.microsoft.com/en-us/windows/client-management/advanced-troubleshooting-boot-problems",
       "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/print-command-reference",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-7/dd894351(v=ws.10)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/security/information-protection/bitlocker/bitlocker-recovery-guide-plan",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-item",
+      "depth": 3
     }
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 4544,
+    "documents_total": 4580,
     "new_documents": 36,
     "quarantined": 0,
-    "queued": 2198,
+    "queued": 2166,
     "failures": []
   }
 }
