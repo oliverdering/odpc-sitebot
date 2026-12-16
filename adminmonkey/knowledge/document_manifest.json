@@ -40588,6 +40588,294 @@
       "depth": 2,
       "review_status": "manufacturer_verified",
       "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-delkdc",
+      "sha256": "f4d27e98cfb68f36e30a2c6bef8302cb983d1d67f76d166e7cae4d2ea5ddb7bd",
+      "captured_at": "2026-12-16T02:32:47.304007+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-delkpasswd",
+      "sha256": "a516396b9c5b3797d13c3fae92778127e4c6bee819772c0aabee8f908d19766e",
+      "captured_at": "2026-12-16T02:32:47.600620+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-delrealmflags",
+      "sha256": "11928132ad7a2a861db2d0e4d72c73925df44055e6541fcf8936ccbb19f9fcc9",
+      "captured_at": "2026-12-16T02:32:47.757884+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-domain",
+      "sha256": "c9bbc4981e82f8c1ce1521adfef44edf6e2ec56f35698adfba23fa14644b1a74",
+      "captured_at": "2026-12-16T02:32:48.129230+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-dumpstate",
+      "sha256": "571d4db79b8e119c6961a65df051bc949d764ced4a0b1af993a0284d0ffbfb99",
+      "captured_at": "2026-12-16T02:32:48.273914+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-getenctypeattr",
+      "sha256": "f02eb83febfd9cc798be49a55790237b7f8c7ed4f0be86010b5d44c0718c3595",
+      "captured_at": "2026-12-16T02:32:48.400588+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-listrealmflags",
+      "sha256": "ca7737f12e3316cc4a6c12ca488077613b0475a2092dd2fde4abb4eb3ec5e4cb",
+      "captured_at": "2026-12-16T02:32:48.526506+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-mapuser",
+      "sha256": "01e637b674e52eeb54cd52ef73ac79ea2d1212630c6e7f8e365468f675cffeff",
+      "captured_at": "2026-12-16T02:32:48.733178+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-removerealm",
+      "sha256": "368d50587b5164d85eebf6cea8467fe0096b59fc2f481ee867cd8f8eb48a8d10",
+      "captured_at": "2026-12-16T02:32:48.836860+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-server",
+      "sha256": "1c6ca4b6030eddf9eee9eed784407d0bad5e5bd700f71c764e34b47174ac6999",
+      "captured_at": "2026-12-16T02:32:49.128974+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-setcomputerpassword",
+      "sha256": "63986a188efee265caee3aa3a0ffac08b41849b6e8ba3b1b73936d6e457a9f9e",
+      "captured_at": "2026-12-16T02:32:49.447807+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-setenctypeattr",
+      "sha256": "0b8a47a7a9e231befeb41abc7716aa28b28c16af625309d62eef2c92d7d81550",
+      "captured_at": "2026-12-16T02:32:49.627069+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-setrealm",
+      "sha256": "5693790625b2570db02a001810d7dbfed48fd180bf94642c276525bd8b17382c",
+      "captured_at": "2026-12-16T02:32:49.801943+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-setrealmflags",
+      "sha256": "57d05f175f9e7221760b10e92211aec10fc58e1904e496aa79e7c20aa0cf7dea",
+      "captured_at": "2026-12-16T02:32:50.251945+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ktmutil",
+      "sha256": "339e619136a24641a534882590b75b9377d84d735467a21f38f4c012b07e2fcd",
+      "captured_at": "2026-12-16T02:32:50.427327+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ktpass",
+      "sha256": "5e7882a9ebd31b22bf8ef3895ae057a914e1e81977cf067a6989753dea474fab",
+      "captured_at": "2026-12-16T02:32:50.580531+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/label",
+      "sha256": "a7cd7a81938ccc7a5dbe8b98fc7ead274125d4fbcf00ae28c8f0e65d06e73d81",
+      "captured_at": "2026-12-16T02:32:50.706692+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/list",
+      "sha256": "9ee62a0ebec85555ce7a0a83e331474c810f34a09c19cb92f9b574fe0a47bf84",
+      "captured_at": "2026-12-16T02:32:50.904729+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/list-providers",
+      "sha256": "fee47b5cae51d470806ca4e3addd5d5163286ec50d0a861d04e943b7f3de0dd4",
+      "captured_at": "2026-12-16T02:32:51.015215+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/list-shadows",
+      "sha256": "add0d2f43579b7604bc6c34dbc0fd552ae20b40f82400d926cf17032934ffa90",
+      "captured_at": "2026-12-16T02:32:51.147776+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/list-writers",
+      "sha256": "bc945c104dc49a90627af242472a3305379597d053514afd3e3a7a112756a3f0",
+      "captured_at": "2026-12-16T02:32:51.437436+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/load-metadata",
+      "sha256": "ad154e0d7804bb9872feb3517e1a6af2fee04c182383c4e9cc7995195fee2606",
+      "captured_at": "2026-12-16T02:32:51.744012+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/lodctr",
+      "sha256": "1e69e7e37c8fab8d4c0559fbb9d44d194bbad5f373153a321415888c953f295f",
+      "captured_at": "2026-12-16T02:32:51.943081+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman",
+      "sha256": "92afa0ce5afa0d73ffcb7303cac161e30f7301fe6bab6a2659395148edf270fb",
+      "captured_at": "2026-12-16T02:32:52.162494+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create",
+      "sha256": "7fa7918560a819dc65293f07d88911714ef81961bc07ea30f2b409a915f74288",
+      "captured_at": "2026-12-16T02:32:52.330411+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create-alert",
+      "sha256": "1dbabac9d005ac62689c2391f766837bea7d2f21f494f68cdf3791c954273bb7",
+      "captured_at": "2026-12-16T02:32:52.857191+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create-api",
+      "sha256": "662383680c4dc8fddb766ac03a96cc7ad187808a5005473db36879df6dff8dcd",
+      "captured_at": "2026-12-16T02:32:53.269505+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create-cfg",
+      "sha256": "77a8367729e09d98335516c64bd9ad1feab96f1eb11e51113b3638ed64aed796",
+      "captured_at": "2026-12-16T02:32:53.498987+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create-counter",
+      "sha256": "0afab0c6011224162529fe54ebb3a345804d772f74561caf18e96b42a33cf53e",
+      "captured_at": "2026-12-16T02:32:53.936602+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create-trace",
+      "sha256": "c146c284f8d72c576e2ea6b1c4641cc495689afbad4e85b8bf9f5f2a83d6f74d",
+      "captured_at": "2026-12-16T02:32:54.201482+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-delete",
+      "sha256": "0eea9972363828dad8562cde8465b4134e7404a712e581f4b6fb4abc776d165b",
+      "captured_at": "2026-12-16T02:32:54.799683+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-import-export",
+      "sha256": "6a74c8f7af79d48ecb8da6990fdb309cd9893101b83b4fef0ea9877dee15cc4b",
+      "captured_at": "2026-12-16T02:32:55.356607+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-query",
+      "sha256": "8029c70e92adfebe486b8dbc58a16ad4361601c7fe21aadc735fdc1dcdf02da4",
+      "captured_at": "2026-12-16T02:32:55.986189+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-start-stop",
+      "sha256": "7ab080701245763b25780db761f29f43ace805eef50bb89a576e45ce437291f9",
+      "captured_at": "2026-12-16T02:32:56.143175+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update",
+      "sha256": "01ee1c2341e35d01b034bd8f6a0c810371f46cdf8a8ed8edf4264707c319135f",
+      "captured_at": "2026-12-16T02:32:56.852155+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-alert",
+      "sha256": "8e53bea23e88070b75dd95af172e42e31221a4ac68799bc9b854f75a1c1d8a84",
+      "captured_at": "2026-12-16T02:32:57.266710+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
     }
   ],
   "seen": [
@@ -45050,6 +45338,42 @@
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-changepassword",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-delenctypeattr",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-delhosttorealmmap",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-delkdc",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-delkpasswd",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-delrealmflags",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-domain",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-dumpstate",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-getenctypeattr",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-listrealmflags",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-mapuser",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-removerealm",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-server",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-setcomputerpassword",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-setenctypeattr",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-setrealm",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-setrealmflags",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ktmutil",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ktpass",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/label",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/list",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/list-providers",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/list-shadows",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/list-writers",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/load-metadata",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/lodctr",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create-alert",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create-api",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create-cfg",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create-counter",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create-trace",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-delete",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-import-export",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-query",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-start-stop",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-alert",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wscript",
     "https://learn.microsoft.com/en-us/windows-server/get-started/extended-security-updates-deploy",
@@ -45101,150 +45425,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-delkdc",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-delkpasswd",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-delrealmflags",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-domain",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-dumpstate",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-getenctypeattr",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-listrealmflags",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-mapuser",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-removerealm",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-server",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-setcomputerpassword",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-setenctypeattr",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-setrealm",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ksetup-setrealmflags",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ktmutil",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ktpass",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/label",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/list",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/list-providers",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/list-shadows",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/list-writers",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/load-metadata",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/lodctr",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create-alert",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create-api",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create-cfg",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create-counter",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-create-trace",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-delete",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-import-export",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-query",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-start-stop",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-alert",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/logman-update-api",
       "depth": 2
@@ -54040,10 +54220,10 @@
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 4508,
+    "documents_total": 4544,
     "new_documents": 36,
     "quarantined": 0,
-    "queued": 2234,
+    "queued": 2198,
     "failures": []
   }
 }
