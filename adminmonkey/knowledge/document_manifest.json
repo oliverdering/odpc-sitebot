@@ -41164,6 +41164,294 @@
       "depth": 2,
       "review_status": "manufacturer_verified",
       "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mount",
+      "sha256": "22400eef69eb232dde70a3d0075cc21f683464692dd3a45a1c809f675467ecf5",
+      "captured_at": "2026-12-17T13:39:06.595141+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mountvol",
+      "sha256": "018ac8195aa8db94ae6d7b3c56f77fca0dbc17f975371ba21d7a4f63c83c3762",
+      "captured_at": "2026-12-17T13:39:07.084980+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/move",
+      "sha256": "6e66d51b882c2df422af8bfa55ed1bdb1878f5319010deb10f51dc94d017a042",
+      "captured_at": "2026-12-17T13:39:07.388650+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mqbkup",
+      "sha256": "e9a02081f46b8c2153dbb0796b2b288ca0f911a7797354a43ab20ad03723a271",
+      "captured_at": "2026-12-17T13:39:07.669960+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mqsvc",
+      "sha256": "44fbd89643286eb194fea8993fddf89d339b3c4eb93552bca83d1e8801d69108",
+      "captured_at": "2026-12-17T13:39:08.021748+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mqtgsvc",
+      "sha256": "a71a70f1294127c89dcc731607b6496c91b62de44a1805842fc58f0b21caa155",
+      "captured_at": "2026-12-17T13:39:08.455834+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msdt",
+      "sha256": "9b7187e4c095eca5309d65a5c7690e2b51cb1015e98014e7e8bf2bd3a1e29827",
+      "captured_at": "2026-12-17T13:39:08.776911+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msg",
+      "sha256": "632ab0985686206fb1b4ab2032c03898ee5ddf40e18709bc1b3642ef78fe37de",
+      "captured_at": "2026-12-17T13:39:08.982406+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msiexec",
+      "sha256": "3caec4c71f3dcdeba2db52b04278fbee686f516563c7f0c994b708af7d0a5bd0",
+      "captured_at": "2026-12-17T13:39:09.279860+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msinfo32",
+      "sha256": "fbf2eb4eb6789e84cb240767e704e82fe419c094fbd927db632139b7501258da",
+      "captured_at": "2026-12-17T13:39:09.502313+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc",
+      "sha256": "1a22221a69741ce66f7779a6f83d16643af0f28d86b4b8a6499d14802bb25856",
+      "captured_at": "2026-12-17T13:39:09.737163+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nbtstat",
+      "sha256": "c7832e778e7a0a0f8536ba015849820afc33abf4232f86160af1492c80df4f4f",
+      "captured_at": "2026-12-17T13:39:09.996912+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netcfg",
+      "sha256": "d8616bd985c41da76f9fd3bc40bc4fbc7a6a2f927abd64994895abc7f9aead7f",
+      "captured_at": "2026-12-17T13:39:10.171084+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom",
+      "sha256": "67055b3162fc63e7ac82aa2d25b0864b4815bb898cdaa1977c053f3880de8f5a",
+      "captured_at": "2026-12-17T13:39:10.356728+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-add",
+      "sha256": "83b9dc69470120c4bf906d0c6886737c30d7485064607ab2fd3b64291acb486b",
+      "captured_at": "2026-12-17T13:39:10.577314+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-computername",
+      "sha256": "7ab4a5b70d67eda76178b3ef9c49544c159d567527d9a515822ac95925cc3765",
+      "captured_at": "2026-12-17T13:39:10.777515+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-join",
+      "sha256": "1641d85fef44eed806e8689479b74b7b72e40c72521f3ca7de6509e627af327b",
+      "captured_at": "2026-12-17T13:39:10.992428+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-move",
+      "sha256": "a565c4ce40e7ae46292d17a45db5572a1ff648892e749bf9e4571a4c7ad8ebe2",
+      "captured_at": "2026-12-17T13:39:11.226230+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-movent4bdc",
+      "sha256": "f32d8109454c4bd881ed3a78f0ed9a9c379ebe4871d2826ad6afe9bbf8a4afcc",
+      "captured_at": "2026-12-17T13:39:11.555118+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-query",
+      "sha256": "4c0c748518d91c33d5ca58f8fa02998ed7d89f1e5f7c05d75d3154fc0de4a532",
+      "captured_at": "2026-12-17T13:39:11.746127+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-remove",
+      "sha256": "85e2eb65f91cfdb295c52f83bd31d0172ff1b6167e35426e0ad588522cfaa333",
+      "captured_at": "2026-12-17T13:39:12.001603+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-renamecomputer",
+      "sha256": "17c5a44237d19016692b61b6a23e34863b06b73cfef0d7bcd1c5a1b6e8b24f93",
+      "captured_at": "2026-12-17T13:39:12.235491+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-reset",
+      "sha256": "de035870611a58430efb0dd299bd46fc36cb715b622c324c96d6b76deb88ebb9",
+      "captured_at": "2026-12-17T13:39:12.664859+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-resetpwd",
+      "sha256": "f3d08a5652732b80fcc7b0aa7cab09cb2b2742288d3f304216560c6d6673c9ac",
+      "captured_at": "2026-12-17T13:39:12.886289+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-trust",
+      "sha256": "2b20f592d42456841bd9abe74c9ccee0ccb4d450ed6ef8173870a0709182b457",
+      "captured_at": "2026-12-17T13:39:13.138035+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-verify",
+      "sha256": "c077772cb2ea84d0fcf18f8ac72d16c7f8ddfe2efcde9004a96ad0d9da6c7fb5",
+      "captured_at": "2026-12-17T13:39:13.452162+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/net-print",
+      "sha256": "bfdbbbd6b0c93784848fe6e500568d918672ebb4d7ad87138ff7cd3a73de7511",
+      "captured_at": "2026-12-17T13:39:13.733907+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/net-user",
+      "sha256": "805cfeed28790bc7b8141375185f924a2f588e7fa8e07e66d66ecb47dece2a57",
+      "captured_at": "2026-12-17T13:39:13.942992+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh",
+      "sha256": "89e993e465d4bdb23f56d556ec0971da8c2ec8fde4d8dff6f13f1b3fa33e1a9f",
+      "captured_at": "2026-12-17T13:39:14.153706+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-add",
+      "sha256": "b11c4f44ea963387aaf67fcb82469fa7dca0fff540e19735f26012a42d3c5144",
+      "captured_at": "2026-12-17T13:39:14.414145+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-advfirewall",
+      "sha256": "27d0f154474d6bd4cd26d3c5703e7dffce907a41db767fc434dda05d1ff8fd86",
+      "captured_at": "2026-12-17T13:39:14.733206+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-branchcache",
+      "sha256": "cf72f1e9d97640aca64dcb2c95c0cbe57f72b0c6f586a4912ed8089c47f905c1",
+      "captured_at": "2026-12-17T13:39:15.281720+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-bridge",
+      "sha256": "90250b53b98ed855f8679375ce1f0b04c8c3542c630fca155bb846b25e21536c",
+      "captured_at": "2026-12-17T13:39:15.533251+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-delete",
+      "sha256": "df56c9341ca7e06d3a5aaa7b5d69dec4c814a8d35007bf310bf1d182358e9258",
+      "captured_at": "2026-12-17T13:39:15.834708+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-dhcpclient",
+      "sha256": "61be8e7cd6eb6ff60e1664c2cbc6e47d15f568b44cba675894aa69d16e408b0a",
+      "captured_at": "2026-12-17T13:39:16.164896+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-dnsclient",
+      "sha256": "7cf00379c7e480fb5a64a7907c9e73f393960caf1634e7ca069c1619502b9f72",
+      "captured_at": "2026-12-17T13:39:16.502898+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
     }
   ],
   "seen": [
@@ -45698,6 +45986,42 @@
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mmc",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mode",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/more",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mount",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mountvol",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/move",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mqbkup",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mqsvc",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mqtgsvc",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msdt",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msg",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msiexec",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msinfo32",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nbtstat",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/net-print",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/net-user",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netcfg",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-add",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-computername",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-join",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-move",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-movent4bdc",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-query",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-remove",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-renamecomputer",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-reset",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-resetpwd",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-trust",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-verify",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-add",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-advfirewall",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-branchcache",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-bridge",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-delete",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-dhcpclient",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-dnsclient",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wscript",
     "https://learn.microsoft.com/en-us/windows-server/get-started/extended-security-updates-deploy",
@@ -45749,150 +46073,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mount",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mountvol",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/move",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mqbkup",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mqsvc",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mqtgsvc",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msdt",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msg",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msiexec",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msinfo32",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nbtstat",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netcfg",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-add",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-computername",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-join",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-move",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-movent4bdc",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-query",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-remove",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-renamecomputer",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-reset",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-resetpwd",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-trust",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netdom-verify",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/net-print",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/net-user",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-add",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-advfirewall",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-branchcache",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-bridge",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-delete",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-dhcpclient",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-dnsclient",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-dump",
       "depth": 2
@@ -54412,14 +54592,62 @@
     {
       "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-item",
       "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ms711472(v=vs.85)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ms703197(v=vs.85)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/ee424379(v=ws.11)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/wintt/windows-troubleshooting-toolkit-portal",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/msi/public-properties",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/msi/command-line-options",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/msi/standard-installer-command-line-options",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc783305(v=ws.10)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ee649281(v=ws.10)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/wmisdk/wmi-start-page",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/networking/branchcache/branchcache",
+      "depth": 3
     }
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 4580,
+    "documents_total": 4616,
     "new_documents": 36,
     "quarantined": 0,
-    "queued": 2166,
+    "queued": 2142,
     "failures": []
   }
 }
