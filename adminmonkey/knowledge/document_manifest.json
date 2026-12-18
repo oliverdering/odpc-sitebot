@@ -41452,6 +41452,294 @@
       "depth": 2,
       "review_status": "manufacturer_verified",
       "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-dump",
+      "sha256": "d96e1be2fff1757b93d787c7c44ad18955c66310d745c336304a61c732154d0a",
+      "captured_at": "2026-12-18T13:13:02.862416+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-exec",
+      "sha256": "5cd80294c7bb83eff6edbb2a2def16b398f4516cbe92d71cb522a70b4da87a96",
+      "captured_at": "2026-12-18T13:13:03.026342+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-http",
+      "sha256": "2988b14ec9d32034f4617967679cb26be81804484fbdcb53695321a2e355701a",
+      "captured_at": "2026-12-18T13:13:03.210135+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface",
+      "sha256": "84e6a6667b18923de2804e483b7ad774c2f2f2067219ebbba13b00a5f1b551f0",
+      "captured_at": "2026-12-18T13:13:03.393695+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-ipsec",
+      "sha256": "af2ddf8de91155909fafba31e98b3e05c5d60ff0f14cc030aa787c7baff12fee",
+      "captured_at": "2026-12-18T13:13:03.615531+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-lan",
+      "sha256": "de1f51f58c3d1ff6c7fdd1770a711b781bf479e056881399ce544ef44d74c7d1",
+      "captured_at": "2026-12-18T13:13:03.856994+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-mbn",
+      "sha256": "41055322c2350b96567794c24ebf268bb3f5420136f8f17636f8dc4fb47ed17b",
+      "captured_at": "2026-12-18T13:13:04.011183+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-namespace",
+      "sha256": "11824bc23f4a1fd4ca7a1b053a63b3134b29d80bb6836646b4abc8bb1859af0f",
+      "captured_at": "2026-12-18T13:13:04.198479+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-netio",
+      "sha256": "6301fea9cf9f5f4f1398faed941d787e6145eb518f3c7ad2d55e9f52c39b7d8e",
+      "captured_at": "2026-12-18T13:13:04.374481+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-nlm",
+      "sha256": "7d93b5bdc877747c8bddb904fda25a1b5a3769964e506367e3b676be4e449321",
+      "captured_at": "2026-12-18T13:13:04.549749+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-ras",
+      "sha256": "474ac7f0abb059a0ce2a9d2f7c6be4dd7a9a564e126dec5a062f4d9ac341395d",
+      "captured_at": "2026-12-18T13:13:04.710153+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-rpc",
+      "sha256": "837380cc18579a74081ca3cd8ef56c843fc3c2d54e069107d4976f5fa8e053fa",
+      "captured_at": "2026-12-18T13:13:04.839845+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-set",
+      "sha256": "5a410974471437f3cf5e2248f4a6267aefc4b4e21053f82274b55f74a7ed02ef",
+      "captured_at": "2026-12-18T13:13:05.207484+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-show",
+      "sha256": "c802a9a845f2c9bd3d91bc977bdb3c93b1fdb9bcd7a9a9005949c5fec9ad012f",
+      "captured_at": "2026-12-18T13:13:05.415052+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-trace",
+      "sha256": "050106eebb47678069a704d0f057083281b733399a32d774ba1ec350615ffc0d",
+      "captured_at": "2026-12-18T13:13:05.850330+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-wcn",
+      "sha256": "d94f831ddb086173a000dfd3dc35dc8d15b17306543d003314348fecff633d0a",
+      "captured_at": "2026-12-18T13:13:06.338950+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-wfp",
+      "sha256": "8422bbaf07a125f9a3990615a19afcdd6041f0d21e7c1abfa485067f3ee9c60e",
+      "captured_at": "2026-12-18T13:13:06.617608+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-winhttp",
+      "sha256": "56a7525ff76746080a298bd15a1203c59f7518c4bd09b4220f69c3f3c74c9ddb",
+      "captured_at": "2026-12-18T13:13:06.696782+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-winsock",
+      "sha256": "6e97cd687710b9c6341ee0784287b771abc70ef1ac7e1ab4093811a5985307ba",
+      "captured_at": "2026-12-18T13:13:06.905907+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-wlan",
+      "sha256": "02ef0119694eaaee40540f69124c5698b0f7c9ce86bf23821b3e20ae68a9c3c9",
+      "captured_at": "2026-12-18T13:13:07.228954+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat",
+      "sha256": "727cc8865d0ce2d5dd0ee9151f05d90e35a746488eacb08ba78b093624921f97",
+      "captured_at": "2026-12-18T13:13:07.371470+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nfsadmin",
+      "sha256": "c9c03d98f7454bb82a19e166934b7c2a4154e3e1ab19a54ea155fcae573d4876",
+      "captured_at": "2026-12-18T13:13:07.547008+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nfsshare",
+      "sha256": "3fd6d94a3ea500162efe88490fc489e0a73fcc88b5626084c74c1da255626767",
+      "captured_at": "2026-12-18T13:13:07.838777+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nfsstat",
+      "sha256": "01922315577deac29bc428e82d3db6cb919963fc622abf807f49ff790834ad66",
+      "captured_at": "2026-12-18T13:13:07.978435+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nlbmgr",
+      "sha256": "91c236a19807b7d575890db9df0d7f58eb29420dfb3caad08e535495525f11f9",
+      "captured_at": "2026-12-18T13:13:08.213639+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc731935(v=ws.11)",
+      "sha256": "82060fe4f74d24d0ee105d3147cc9ce3d60cc573f9cfe4da1e8f345a0480b78f",
+      "captured_at": "2026-12-18T13:13:08.457253+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup",
+      "sha256": "5cdda639762ff0a88acf1d6f44d26b9b04d49c7bfe8a2b92fba6f27e16dfd75a",
+      "captured_at": "2026-12-18T13:13:08.559181+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-exit-command",
+      "sha256": "0ce18912c7162f52481e37c68dbf8ffc44cd38360c1c998f1bd29c5a50da4680",
+      "captured_at": "2026-12-18T13:13:08.746191+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-finger-command",
+      "sha256": "ce18e068089cee8e68a6b76fa22aba8dc968fba7e61251b8f317199b1a21a881",
+      "captured_at": "2026-12-18T13:13:09.044219+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-help",
+      "sha256": "e16d90ab6a8937b82b0bd4f9a2a3b1ef4157b8fce693a556377bb82c5e288911",
+      "captured_at": "2026-12-18T13:13:09.840592+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-ls",
+      "sha256": "0fc3cc38de937e38acb50ef63518ba101d38944d1ecca747cf6c6a09bce9b10e",
+      "captured_at": "2026-12-18T13:13:10.372807+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-lserver",
+      "sha256": "740a1e920f1bcb69566617d8a27ab5c0e152eb45ad1ad4e72eb830ca763ef22d",
+      "captured_at": "2026-12-18T13:13:10.575651+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-root",
+      "sha256": "a521076047f026eec68637cc9a00079341854a395952affe73d4bb1ca3896157",
+      "captured_at": "2026-12-18T13:13:10.779718+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-server",
+      "sha256": "d77e41c1b507a56cde065be8b7c4e350fd73f223ac7f9cb285e33ebf5bfc7447",
+      "captured_at": "2026-12-18T13:13:10.941083+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-set",
+      "sha256": "29ab89adcfc8d45bd2c49fbbb057af46618bfa73ccc38e7cecf06ba3c2479e10",
+      "captured_at": "2026-12-18T13:13:13.437598+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-set-all",
+      "sha256": "13e48820c08b54e0482ee2807ac529ad84374985ae4c38ca35e4eb07d8068501",
+      "captured_at": "2026-12-18T13:13:13.754420+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
     }
   ],
   "seen": [
@@ -45219,6 +45507,7 @@
     "https://learn.microsoft.com/en-us/previous-versions/visualstudio/",
     "https://learn.microsoft.com/en-us/previous-versions/windows/",
     "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10",
+    "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc731935(v=ws.11)",
     "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-xp/bb490982(v=technet.10)",
     "https://learn.microsoft.com/en-us/previous-versions/xamarin/",
     "https://learn.microsoft.com/en-us/previous-versions/xamarin/get-started/installation/",
@@ -46022,6 +46311,41 @@
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-delete",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-dhcpclient",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-dnsclient",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-dump",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-exec",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-http",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-ipsec",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-lan",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-mbn",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-namespace",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-netio",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-nlm",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-ras",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-rpc",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-set",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-show",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-trace",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-wcn",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-wfp",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-winhttp",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-winsock",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-wlan",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nfsadmin",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nfsshare",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nfsstat",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nlbmgr",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-exit-command",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-finger-command",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-help",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-ls",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-lserver",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-root",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-server",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-set",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-set-all",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wscript",
     "https://learn.microsoft.com/en-us/windows-server/get-started/extended-security-updates-deploy",
@@ -46073,150 +46397,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-dump",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-exec",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-http",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-ipsec",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-lan",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-mbn",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-namespace",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-netio",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-nlm",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-ras",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-rpc",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-set",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-show",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-trace",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-wcn",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-wfp",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-winhttp",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-winsock",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-wlan",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nfsadmin",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nfsshare",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nfsstat",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nlbmgr",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc731935(v=ws.11)",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-exit-command",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-finger-command",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-help",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-ls",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-lserver",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-root",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-server",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-set",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-set-all",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup-set-class",
       "depth": 2
@@ -54640,14 +54820,22 @@
     {
       "url": "https://learn.microsoft.com/en-us/windows-server/networking/branchcache/branchcache",
       "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/services-for-network-file-system-command-reference",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc771080(v=ws.11)",
+      "depth": 3
     }
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 4616,
+    "documents_total": 4652,
     "new_documents": 36,
     "quarantined": 0,
-    "queued": 2142,
+    "queued": 2108,
     "failures": []
   }
 }
