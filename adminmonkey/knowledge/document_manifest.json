@@ -42316,6 +42316,294 @@
       "depth": 2,
       "review_status": "manufacturer_verified",
       "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/refsutil-streamsnapshot",
+      "sha256": "9935bba7204478cfa2125c12caa05d6745c72a3612b8953b21c469812bddcae4",
+      "captured_at": "2026-12-21T15:58:01.992886+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/refsutil-triage",
+      "sha256": "d6dd926bbe3e9695c81c7dc8fb132f9b219dc0855a127022bf00da141b3f379a",
+      "captured_at": "2026-12-21T15:58:02.215908+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg",
+      "sha256": "02cb19bf676aed4d1c73563b7d4725292c8226124d8350b4e60616eb9d2d28e4",
+      "captured_at": "2026-12-21T15:58:02.436287+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-add",
+      "sha256": "fa046e261c50318d1f99d1cafb2e90d21a8e153ec0f89dcfec611e01fd68d4ab",
+      "captured_at": "2026-12-21T15:58:02.791353+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-compare",
+      "sha256": "b22132c3137b7056fe479cb356dc98f0edb8741de1e2d90663874b716ee7ba99",
+      "captured_at": "2026-12-21T15:58:03.100146+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-copy",
+      "sha256": "5f20f59dc4f97979ab1f524ad19c86005b174a13a557770afb4eb175a3a62b71",
+      "captured_at": "2026-12-21T15:58:03.368695+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-delete",
+      "sha256": "46cd21f9185931b08c4d3c9e0392597ccac2a3fe0e615eb885007b3c1960bab6",
+      "captured_at": "2026-12-21T15:58:03.639370+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-export",
+      "sha256": "c61b5d9d62799408230bfa0214d6cacc8e44c25adcef41efe5293d55c8e03cc3",
+      "captured_at": "2026-12-21T15:58:03.813977+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-import",
+      "sha256": "9816069f6cea68e18e54d33320d3e509ec0b083bfd68a92ef53094bb8458dd43",
+      "captured_at": "2026-12-21T15:58:04.057744+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-load",
+      "sha256": "10f02b8d3e85bd9af47373566c7f8bcea5f0d481f011f52dd701952574ba1463",
+      "captured_at": "2026-12-21T15:58:04.370468+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-query",
+      "sha256": "a82d5965172a09f95d7669fb2ef7bd12186b38ec7df6d431004447f4970fdaf9",
+      "captured_at": "2026-12-21T15:58:04.599448+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-restore",
+      "sha256": "029be71d3dbacd9b250d2dd6aed5b753e79baaf26b6d9d9ddf0e39b28b673467",
+      "captured_at": "2026-12-21T15:58:04.854636+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-save",
+      "sha256": "b78a80e341a1e9123a93e88a602066c65da91940f000754dd7ee8dfb810921c7",
+      "captured_at": "2026-12-21T15:58:05.187543+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-unload",
+      "sha256": "06cef58bd785538fa0b3a90e79c8417d7675ac71665bbf73fcb81dc633250ad6",
+      "captured_at": "2026-12-21T15:58:05.470643+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/regini",
+      "sha256": "f45cfbd811e7928c0f4764d213c06f9721e829f9ad2669d207a44f39485cb9bd",
+      "captured_at": "2026-12-21T15:58:05.911991+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/regsvr32",
+      "sha256": "1a2ba0b3387e91235a002bbaa61935d837d5ed836bbf711b94bddf2d022f2660",
+      "captured_at": "2026-12-21T15:58:06.099810+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/relog",
+      "sha256": "d6592de94d8a6bdb89456db61365de8fee09f70991be178efdf34f271e4eb3b5",
+      "captured_at": "2026-12-21T15:58:06.315008+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rem",
+      "sha256": "df1d190a944a193412e715912da3ef2cd586b08c80429c3a38e8d33772d72d42",
+      "captured_at": "2026-12-21T15:58:06.492174+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/remove",
+      "sha256": "40d9882a81aab8958d38c746b1cfd1896c75b2720827ae2f6d2472a1996f3419",
+      "captured_at": "2026-12-21T15:58:06.687718+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ren",
+      "sha256": "a9bb6e45a6833722f55758e7f9d2828a72ffb80dc9c2cd662fffe13c791946ac",
+      "captured_at": "2026-12-21T15:58:06.923828+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rename",
+      "sha256": "bbba4071f8d06ec6a2a0f0ce4d103363111bc6ce19554e3ac4d96a0a68746356",
+      "captured_at": "2026-12-21T15:58:07.100329+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc770963(v=ws.11)",
+      "sha256": "631c921583f56040bce8f5717ac721427d35785ce969ed8415e3ee5c69ecee9f",
+      "captured_at": "2026-12-21T15:58:07.272586+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/repair",
+      "sha256": "8b0a5e4179ac90d09c3b221a9c7ff4797734a431dfc9f7140d544a4b45dcf0f6",
+      "captured_at": "2026-12-21T15:58:07.531055+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/repair-bde",
+      "sha256": "6a09d36189bd7fc7c329b9a6c80d40868271073c4b7b2569d58df34bcabac0e0",
+      "captured_at": "2026-12-21T15:58:07.889496+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/replace",
+      "sha256": "1c9efc2663e69daeba4c4dff1e57bf0ed5e98564d228b5fc23f3d63b0d361f2b",
+      "captured_at": "2026-12-21T15:58:08.057780+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rescan",
+      "sha256": "a92777f6fa0d1f42fa630747c9c36e6baae651c3e2f85eb6d2b2a30bf04f5395",
+      "captured_at": "2026-12-21T15:58:08.216032+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reset",
+      "sha256": "ec963a25f54c9c93443521cc62f2c4bcfbbb70217fe0d4423272c35471f97133",
+      "captured_at": "2026-12-21T15:58:08.407137+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reset-session",
+      "sha256": "9b90d30883be19785f7794f26a83d61b833169457c5942db25fe2e9e66184133",
+      "captured_at": "2026-12-21T15:58:08.803475+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/retain",
+      "sha256": "73f5e970ae505589f8389a240c45b5b6ca3a91c6cf040975f859adba179aa3b5",
+      "captured_at": "2026-12-21T15:58:09.160215+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/revert",
+      "sha256": "2d0d6cfb73c0d02782d93152e2aa99059ce4b83945060fde7f0dc5612b7a0939",
+      "captured_at": "2026-12-21T15:58:09.480106+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rexec",
+      "sha256": "f8647f79919d61f7639a459f7af31665ac2b95f8b123f11c646abfc4547877cd",
+      "captured_at": "2026-12-21T15:58:09.772141+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/risetup",
+      "sha256": "12bfe7526614e5c9ae6efba184925b79a46f2aef0e5ae6940931c83f5a2eedf2",
+      "captured_at": "2026-12-21T15:58:09.946087+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rmdir",
+      "sha256": "860923c79c1a60200f426a6c18e06c3b28efa3d3839f3540e2fcf1406f9ad344",
+      "captured_at": "2026-12-21T15:58:10.377473+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy",
+      "sha256": "2dad2585169bf98980790a47ea9f413a3278b4fb500bcedc37e54c2976725777",
+      "captured_at": "2026-12-21T15:58:10.593300+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/route_ws2008",
+      "sha256": "c7c7785c95e38804db045b377f9b70cbc02ff2d4156ca4ae292691768bf7a4d8",
+      "captured_at": "2026-12-21T15:58:11.132447+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rpcinfo",
+      "sha256": "30148074452d1950c416622dd688922e468d4964bc48f6289b1d1e23906634af",
+      "captured_at": "2026-12-21T15:58:11.529804+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
     }
   ],
   "seen": [
@@ -46085,6 +46373,7 @@
     "https://learn.microsoft.com/en-us/previous-versions/windows/",
     "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10",
     "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc731935(v=ws.11)",
+    "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc770963(v=ws.11)",
     "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-xp/bb490982(v=technet.10)",
     "https://learn.microsoft.com/en-us/previous-versions/xamarin/",
     "https://learn.microsoft.com/en-us/previous-versions/xamarin/get-started/installation/",
@@ -46994,6 +47283,41 @@
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/refsutil-iometrics",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/refsutil-leak",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/refsutil-salvage",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/refsutil-streamsnapshot",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/refsutil-triage",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-add",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-compare",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-copy",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-delete",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-export",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-import",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-load",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-query",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-restore",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-save",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-unload",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/regini",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/regsvr32",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/relog",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rem",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/remove",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ren",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rename",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/repair",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/repair-bde",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/replace",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rescan",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reset",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reset-session",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/retain",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/revert",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rexec",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/risetup",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rmdir",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/route_ws2008",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rpcinfo",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wscript",
     "https://learn.microsoft.com/en-us/windows-server/get-started/extended-security-updates-deploy",
@@ -47045,150 +47369,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/refsutil-streamsnapshot",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/refsutil-triage",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-add",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-compare",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-copy",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-delete",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-export",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-import",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-load",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-query",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-restore",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-save",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-unload",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/regini",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/regsvr32",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/relog",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rem",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/remove",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ren",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rename",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc770963(v=ws.11)",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/repair",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/repair-bde",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/replace",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rescan",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reset",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reset-session",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/retain",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/revert",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rexec",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/risetup",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rmdir",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/route_ws2008",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rpcinfo",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rpcping",
       "depth": 2
@@ -55296,14 +55476,66 @@
     {
       "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-string",
       "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc742173(v=ws.11)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc835090(v=ws.11)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc742012(v=ws.11)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc742152(v=ws.11)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc742123(v=ws.11)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc835092(v=ws.11)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc742095(v=ws.11)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc742051(v=ws.11)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc742104(v=ws.11)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc742066(v=ws.11)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc742023(v=ws.11)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc835086(v=ws.11)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/bitlocker-recovery-password-viewer-tool",
+      "depth": 3
     }
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 4724,
+    "documents_total": 4760,
     "new_documents": 36,
     "quarantined": 0,
-    "queued": 2063,
+    "queued": 2040,
     "failures": []
   }
 }
