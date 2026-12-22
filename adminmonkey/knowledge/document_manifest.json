@@ -42604,6 +42604,294 @@
       "depth": 2,
       "review_status": "manufacturer_verified",
       "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rpcping",
+      "sha256": "46e0eef373814dcfc9b6909e964a9f96e0017a746e5a4ab9ee29687c9e360b0e",
+      "captured_at": "2026-12-22T14:29:31.547512+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rsh",
+      "sha256": "491bc5fb7631d6037ccfef1ae9e3c8d36ecc5b1ead39646873a208001ebd3d47",
+      "captured_at": "2026-12-22T14:29:31.829342+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rundll32",
+      "sha256": "067b82270a6bd2ed2db1685c4f5f38468bef9849805596b25155e64e3d1700e2",
+      "captured_at": "2026-12-22T14:29:32.078909+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rundll32-printui",
+      "sha256": "3473b210ec1b43e1b594b59a992568ed1bbeca06cb0f47a265dfa0856804e28c",
+      "captured_at": "2026-12-22T14:29:32.544914+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rwinsta",
+      "sha256": "1c586887e2b47d098f5def914f68dc2da74b2e0a109e28e1e352777d69343a46",
+      "captured_at": "2026-12-22T14:29:32.865056+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/san",
+      "sha256": "a0d778b9528e9670aad3a351c34de2792fa22115b5427a8194fed353d86d898b",
+      "captured_at": "2026-12-22T14:29:33.375797+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-config",
+      "sha256": "7148a1206b5cca0f7aa3e1947978ec4ba5f0218557075b15b81b9abedcfa5386",
+      "captured_at": "2026-12-22T14:29:33.587243+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-create",
+      "sha256": "8723fd10bb670ccb8994c9f5394766c399b533d6d39b7b060208e24e45c5a603",
+      "captured_at": "2026-12-22T14:29:33.795597+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-delete",
+      "sha256": "a16d3cbef70a1460df409129d9889191ff01fd796b902cbcb2ee9b6bca33e9fc",
+      "captured_at": "2026-12-22T14:29:33.968080+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-query",
+      "sha256": "9ffe1c89a8ef9ac8dda1be1ed7f9ea38e865344982d64ce959a0a476626b1be6",
+      "captured_at": "2026-12-22T14:29:34.189802+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks",
+      "sha256": "ecef59aa84b16bffaf601dcf8dad2eaba8f1c174d32e2bcdae72610aa1e435c7",
+      "captured_at": "2026-12-22T14:29:34.575925+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd",
+      "sha256": "12f5b4b8eefb19353dd280ff31183d39fbcead3aa43c241b076f1a3b131e9e54",
+      "captured_at": "2026-12-22T14:29:34.768762+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-analyze",
+      "sha256": "aeae92628d2d5a938275da10ddfeff98b512c459056cd19854820a13e9c4a0fc",
+      "captured_at": "2026-12-22T14:29:35.030094+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-configure",
+      "sha256": "81857785082a8fb575b2507915073706eae1f474346bad67509d97ccda5ea74c",
+      "captured_at": "2026-12-22T14:29:35.528437+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-register",
+      "sha256": "0aa339d21637d1c24e334d727b2410c059472f57f26a299d8f2b8d88771b118c",
+      "captured_at": "2026-12-22T14:29:35.755298+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-rollback",
+      "sha256": "d9d1b9c4bf4649f4d37dba2b6af6aaf303900c5a31badf4011e4f43cd32cb716",
+      "captured_at": "2026-12-22T14:29:35.991274+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-transform",
+      "sha256": "9979bfefd48d098b034978281cde6b55d469dbf167499e3543646bd5344714cc",
+      "captured_at": "2026-12-22T14:29:36.204515+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-view",
+      "sha256": "83b333e516b4e08b1f4da4bddefba6c932c0b37e5b4bf02bf725eb5541970e96",
+      "captured_at": "2026-12-22T14:29:36.428600+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit",
+      "sha256": "67c73445ca3088248364a035c5d3fc99c25fa439ca8fe85418b75dc89a9bc7c8",
+      "captured_at": "2026-12-22T14:29:36.645187+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-analyze",
+      "sha256": "d51607aca2f32da30bcf490d331773c6b1419adb30d958792109dbd46de53401",
+      "captured_at": "2026-12-22T14:29:36.845045+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-configure",
+      "sha256": "e38aee7ea0f85bbdc1dfcb511557a43ef3b36aa4f5fa9d0604644aa26294694f",
+      "captured_at": "2026-12-22T14:29:37.128124+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-export",
+      "sha256": "50438c4b8218462efb132c36c2c213aeb47f4f923888e6ae5d94d0ca7b997f65",
+      "captured_at": "2026-12-22T14:29:37.350958+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-generaterollback",
+      "sha256": "3b60b6e1496d2e4583150f90bfcfaa9bf5afe994f3f755071345e1160314b1ec",
+      "captured_at": "2026-12-22T14:29:38.688304+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-import",
+      "sha256": "7114571627e1f1f33959f57ff22c6a31589f43429370c7ebdb6602bc4de553b4",
+      "captured_at": "2026-12-22T14:29:39.047994+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-validate",
+      "sha256": "15a1c602971049addd872abb796760a84aff03cc76f031b32b68b17110ee0e03",
+      "captured_at": "2026-12-22T14:29:39.233237+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/select",
+      "sha256": "b92a52db84b2d26ea88dcb1e8a28edd756735ce7e7af7da6bc675c481869601d",
+      "captured_at": "2026-12-22T14:29:39.431969+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/select-disk",
+      "sha256": "dc6d2018af9120efd8dedd83939c6527c8fdf9816a79264c5afd86716cba0c99",
+      "captured_at": "2026-12-22T14:29:39.757985+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/select-partition",
+      "sha256": "e1af24f2fa7ad1c97a509a2ba08fc7b2d8941faef55950b8447b1e9d479a29d1",
+      "captured_at": "2026-12-22T14:29:40.051457+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/select-vdisk",
+      "sha256": "ccf38c5e81dbc3fb7c065cbf1df05e904b3eb43e3099de8cdf1d8d07b95c3929",
+      "captured_at": "2026-12-22T14:29:40.288189+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/select-volume",
+      "sha256": "51be03e9576f3054031cb6b6866e1833a6c845fc391306222250d93b5bf2e1be",
+      "captured_at": "2026-12-22T14:29:40.511418+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/serverceipoptin",
+      "sha256": "b177ab37bf9c244cf2cfd88858871b6edc4e2372e8d05fbde1dd4c9e75a60320",
+      "captured_at": "2026-12-22T14:29:40.967122+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/servermanagercmd",
+      "sha256": "f15424b87704cd6ec561f7e404905d97b64c59fcaaafea099e5e0751c0866648",
+      "captured_at": "2026-12-22T14:29:41.174848+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/serverweroptin",
+      "sha256": "1ef0a557de78617e83cee5a62129ffd9c1582a3d97b5a789c38f26925f995568",
+      "captured_at": "2026-12-22T14:29:41.342235+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set_1",
+      "sha256": "0b1a262028e78a716f201871909020495ed320681ca417f61b30c80338eea79f",
+      "captured_at": "2026-12-22T14:29:41.642610+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set",
+      "sha256": "8062f0b5e192708622a3f28be89028d9542be8c8be2e1db575d07eb221994e9a",
+      "captured_at": "2026-12-22T14:29:41.835994+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set-context",
+      "sha256": "ffbe189d1d1a80f1bfff4c3d9f905c266460a3389aa1fd0be2154468b52d80b0",
+      "captured_at": "2026-12-22T14:29:42.049337+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
     }
   ],
   "seen": [
@@ -47318,6 +47606,42 @@
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/route_ws2008",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rpcinfo",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rpcping",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rsh",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rundll32",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rundll32-printui",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rwinsta",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/san",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-config",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-create",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-delete",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-query",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-analyze",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-configure",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-register",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-rollback",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-transform",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-view",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-analyze",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-configure",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-export",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-generaterollback",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-import",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-validate",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/select",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/select-disk",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/select-partition",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/select-vdisk",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/select-volume",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/serverceipoptin",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/servermanagercmd",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/serverweroptin",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set-context",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set_1",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wscript",
     "https://learn.microsoft.com/en-us/windows-server/get-started/extended-security-updates-deploy",
@@ -47369,150 +47693,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rpcping",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rsh",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rundll32",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rundll32-printui",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rwinsta",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/san",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-config",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-create",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-delete",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-query",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-analyze",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-configure",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-register",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-rollback",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-transform",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/scwcmd-view",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-analyze",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-configure",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-export",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-generaterollback",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-import",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-validate",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/select",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/select-disk",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/select-partition",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/select-vdisk",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/select-volume",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/serverceipoptin",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/servermanagercmd",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/serverweroptin",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set_1",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set-context",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set-id",
       "depth": 2
@@ -55528,14 +55708,58 @@
     {
       "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/bitlocker-recovery-password-viewer-tool",
       "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/vds/ne-vds-vds_san_policy",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/debugging-using-cdb-and-ntsd",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc754599(v=ws.11)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/server-manager/install-or-uninstall-roles-role-services-or-features",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-change",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-delete",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-end",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-query",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-run",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/list-volume",
+      "depth": 3
     }
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 4760,
+    "documents_total": 4796,
     "new_documents": 36,
     "quarantined": 0,
-    "queued": 2040,
+    "queued": 2015,
     "failures": []
   }
 }
