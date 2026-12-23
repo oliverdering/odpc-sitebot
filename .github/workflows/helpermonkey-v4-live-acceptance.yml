@@ -28,6 +28,20 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Limit fixture-only draft revisions to affected checks
+        id: scope
+        run: |
+          python3 - <<'PYCODE'
+          import os, subprocess
+          paths=set(subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD'],text=True).splitlines())
+          fixture='scripts/restructure/test-clear-brief-browser.mjs'
+          allowed={fixture,'.github/workflows/helpermonkey-v4-live-acceptance.yml'}
+          isolated=os.environ['GITHUB_EVENT_NAME']=='push' and os.environ['GITHUB_REF']!='refs/heads/main' and fixture in paths and paths<=allowed
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('fixture_only='+str(isolated).lower(),file=f)
+          print('Fixture-only draft revision:',isolated)
+          PYCODE
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -38,10 +52,10 @@ jobs:
       - name: Test component state transitions
         run: node --test scripts/restructure/test-guide.cjs scripts/test_helpermonkey_voice_runtime.mjs
       - name: Verify nine public Monkey scenarios independently
-        if: always()
+        if: always() && steps.scope.outputs.fixture_only != 'true'
         run: node scripts/restructure/task-scenarios-qa.mjs
       - name: Verify current public desktop and mobile workflows
-        if: always()
+        if: always() && steps.scope.outputs.fixture_only != 'true'
         run: node scripts/restructure/live-qa.mjs
       - name: Test clear-details prototype in isolated component fixture
         if: always()

@@ -8,14 +8,14 @@ const markup=php.split(' ?>')[1].split('<script>')[0];
 const script=php.split('<script>')[1].split('</script>')[0];
 const dict=await readFile('site-deploy/ai.odpc.de/experience/dialog-copy.js','utf8');
 const core=await readFile('site-deploy/ai.odpc.de/experience/guide-core.js','utf8');
-const html='<meta name="viewport" content="width=device-width,initial-scale=1"><main><div id="hm-connector-mount"></div></main>'+markup+'<script>'+dict+'</script><script>'+core+'</script><script>'+script+'</script>';
+const html='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><main><div id="hm-connector-mount"></div></main>'+markup+'<script>'+dict+'</script><script>'+core+'</script><script>'+script+'</script>';
 const out='qa-helpermonkey-experience';await mkdir(out,{recursive:true});
 const browser=await chromium.launch();const checks=[];
 try{
  for(const [device,viewport] of [['desktop',{width:1440,height:1000}],['mobile',{width:390,height:844}]])for(const lang of ['de','en','es','fr','it','pt','pl','tr']){
   const context=await browser.newContext({viewport,isMobile:device==='mobile',hasTouch:device==='mobile'});
   await context.grantPermissions(['clipboard-read','clipboard-write'],{origin:'https://helper-monkey.test'});
-  const page=await context.newPage();await page.route('https://helper-monkey.test/**',route=>route.fulfill({contentType:'text/html',body:html}));
+  const page=await context.newPage();await page.route('https://helper-monkey.test/**',route=>route.fulfill({contentType:'text/html; charset=utf-8',body:html}));
   await page.goto('https://helper-monkey.test/?agent=application');
   await page.locator('#odpc-voice-settings summary').click();
   await page.locator('#odpc-voice-language').selectOption({label:({de:'Deutsch',en:'English',es:'Español',fr:'Français',it:'Italiano',pt:'Português',pl:'Polski',tr:'Türkçe'})[lang]});
