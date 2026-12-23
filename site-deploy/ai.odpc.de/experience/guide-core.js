@@ -81,6 +81,10 @@ function retractCurrentReports(s){s.reportedServices=(s.reportedServices||[]).fi
 function reply(current,inputText,lang='de'){
  const s=JSON.parse(JSON.stringify(current)),w=words[lang]||words.en,t=String(inputText||'').trim().slice(0,600);if(!t)return {state:s,text:message(s,lang),accepted:false};
  if(secret(t))return {state:s,text:w.secret,accepted:false,sensitive:true};
+ if(s.phase==='work'&&t.toLocaleLowerCase()===text(lang,'clearBriefCommand').toLocaleLowerCase()){
+  s.brief={task:s.task,entries:[]};
+  return {state:s,text:text(lang,'briefCleared'),accepted:true,clearBrief:true};
+ }
  if(['setup','test'].includes(s.phase)&&['failed','unavailable'].includes(s.result)&&(t==='Dienste neu wählen'||t===text(lang,'chooseServices'))){
   s.services=[];
   s.result='open';
