@@ -1,0 +1,19 @@
+{
+  "source_base": "1c7c7b497ab727e9a0a9752aa4a198bef3863374",
+  "feature_commit": "ee9115655a1c2c0f1a33aa74bbb29e25faf5a436",
+  "fixture_fix_commit": "6ed3a758836c0b30fd6b220d1090b928bb036d1f",
+  "public_run": 51282061261,
+  "isolated_follow_up_run": 51284224849,
+  "deployed": false,
+  "public_dialog_version": "0.14.12",
+  "artifact_digests": {
+    "public": "sha256:a0b7d81eb3ccce111a9084b3079172e69705cc191e78bb753e9e73ad139aecdb",
+    "isolated": "sha256:b5c85aaa60ec79b7e1289c52d6cea4f0c05f12e468882dab7773d5f318313990"
+  },
+  "evidence_sha256": {
+    "clear-details-isolated.json": "7179b8a25d5a0fd30601f7283679f0a40e231aeeebd13be1737c379827daf695",
+    "clear-details-isolated-initial.json": "3064d4f32aa22ed6ac298ebca37843c3db6edb0c146e2c01e65cdb2ab06208ae",
+    "report.json": "d059fde64be2d77ec6dc646051482896f3092b6ac19c990940ab8c92ea190da8",
+    "task-scenarios.json": "18d1a64c7c6f109a7e1a3c07fc54594eca769eb2fdb5128a3baab3113975b95c"
+  }
+}
