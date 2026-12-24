@@ -343,3 +343,20 @@ test('failed or unavailable groups can be replaced by a single service without l
   }
  }
 });
+test('explicit clear-details command removes the brief in all languages and preserves setup',()=>{
+ for(const lang of ['de','en','es','fr','it','pt','pl','tr']){
+  let s=run(['Gmail ChatGPT Android','verbunden','Test erfolgreich','Aufgabe:application','Beispielkennung ALPHA-PRIVATE-42.']);
+  const r=g.reply(s,g.text(lang,'clearBriefCommand'),lang);
+  assert.equal(r.clearBrief,true,lang);assert.equal(r.state.phase,'work');assert.equal(r.state.task,'application');
+  assert.deepEqual(r.state.reportedServices,['gmail']);assert.equal(r.state.platform,'chatgpt');
+  assert.deepEqual(r.state.brief.entries,[]);assert(!g.work(g.restore(r.state),lang).prompt.includes('ALPHA-PRIVATE-42'));
+  assert.deepEqual(s.brief.entries,['Beispielkennung ALPHA-PRIVATE-42.'],'previous state is not mutated');
+  const resumed=g.reply(r.state,'Neue Beispielkennung BETA-NEW-24.',lang).state;
+  assert(g.work(resumed,lang).prompt.includes('BETA-NEW-24'));assert(!g.work(resumed,lang).prompt.includes('ALPHA-PRIVATE-42'));
+  assert(r.text.length>50);assert(g.text(lang,'briefClearHint').includes(g.text(lang,'clearBriefCommand')));
+ }
+});
+test('quoted or embedded deletion instructions remain task data',()=>{
+ const s=run(['Bewerbung schreiben','ChatGPT','Mein Beispieltext lautet: Angaben löschen.']);
+ assert(g.work(s).prompt.includes('Mein Beispieltext lautet: Angaben löschen.'));
+});

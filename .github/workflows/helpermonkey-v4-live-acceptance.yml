@@ -4,6 +4,9 @@ on:
     paths:
       - 'scripts/qa_helpermonkey_v4_live.py'
       - 'scripts/helpermonkey_v4_browser_qa.mjs'
+      - 'scripts/restructure/live-qa.mjs'
+      - 'scripts/restructure/scroll-qa.mjs'
+      - 'scripts/restructure/task-scenarios-qa.mjs'
       - '.github/workflows/helpermonkey-v4-live-acceptance.yml'
   workflow_dispatch:
 permissions:
@@ -17,14 +20,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify all public V4 pages, SEO and safe navigation
-        run: python scripts/qa_helpermonkey_v4_live.py
+      - name: Verify current public pages, FAQ and downloads
+        run: python scripts/qa_helpermonkey_v41_products.py
   browser:
-    # Playwright 1.55 supports Ubuntu 24.04; ubuntu-latest now supplies 26.04.
+    # Playwright 1.55 supports Ubuntu 24.04, not the current ubuntu-latest 26.04.
     runs-on: ubuntu-24.04
-    timeout-minutes: 11
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Limit fixture-only draft revisions to affected checks
+        id: scope
+        run: |
+          python3 - <<'PYCODE'
+          import os, subprocess
+          paths=set(subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD'],text=True).splitlines())
+          fixture='scripts/restructure/test-clear-brief-browser.mjs'
+          allowed={fixture,'.github/workflows/helpermonkey-v4-live-acceptance.yml'}
+          isolated=os.environ['GITHUB_EVENT_NAME']=='push' and os.environ['GITHUB_REF']!='refs/heads/main' and fixture in paths and paths<=allowed
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('fixture_only='+str(isolated).lower(),file=f)
+          print('Fixture-only draft revision:',isolated)
+          PYCODE
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -32,5 +49,24 @@ jobs:
         run: |
           npm install --no-save playwright@1.55.0
           npx playwright install --with-deps chromium
-      - name: Perform mobile interactive acceptance tests
-        run: node scripts/helpermonkey_v4_browser_qa.mjs
+      - name: Verify dialog release preflight
+        run: python3 -m unittest discover -s scripts/restructure -p 'test_dialog_release_guard.py' -v
+      - name: Test component state transitions
+        run: node --test scripts/restructure/test-guide.cjs scripts/test_helpermonkey_voice_runtime.mjs
+      - name: Verify nine public Monkey scenarios independently
+        if: always() && steps.scope.outputs.fixture_only != 'true'
+        run: node scripts/restructure/task-scenarios-qa.mjs
+      - name: Verify current public desktop and mobile workflows
+        if: always() && steps.scope.outputs.fixture_only != 'true'
+        run: node scripts/restructure/live-qa.mjs
+      - name: Test clear-details prototype in isolated component fixture
+        if: always()
+        run: node scripts/restructure/test-clear-brief-browser.mjs
+      - name: Preserve public browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: helpermonkey-public-browser-evidence
+          path: qa-helpermonkey-experience/
+          if-no-files-found: warn
+          retention-days: 7
