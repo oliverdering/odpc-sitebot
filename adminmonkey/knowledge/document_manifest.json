@@ -43180,6 +43180,294 @@
       "depth": 2,
       "review_status": "manufacturer_verified",
       "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tapicfg",
+      "sha256": "a4b512fc4f86bbf27ee9cb561db67fb12f9794af37f5eff68be8932b82185818",
+      "captured_at": "2026-12-24T14:14:58.544360+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/taskkill",
+      "sha256": "3154a527abf2cd3f4ce1c96a2ca602be84879eb88642f8b1570da50a553dddcc",
+      "captured_at": "2026-12-24T14:14:58.741210+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tasklist",
+      "sha256": "c0359b062080df586a5e3d01c78e494e9a1bc8e17b5f0ec03ff13307f2f3c935",
+      "captured_at": "2026-12-24T14:14:58.949822+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tcmsetup",
+      "sha256": "eb61a2f9d34aad6417ed7bc85ca0b68b1c3782b1084483498dff14017de15990",
+      "captured_at": "2026-12-24T14:14:59.172003+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet",
+      "sha256": "3d19a79f2169ea1dac051e118ee218469222f18a89e61de1f5575c30f2adaa99",
+      "captured_at": "2026-12-24T14:14:59.379998+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-close",
+      "sha256": "022bd05238e7353c4582bed5a03214a192ee5710ecce742318854e2808cd1d28",
+      "captured_at": "2026-12-24T14:14:59.597781+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-display",
+      "sha256": "bc01e9a38f47e3af0f41b6565cb1a9485e0abb9c46f25cca7ccb4c6a10342e14",
+      "captured_at": "2026-12-24T14:14:59.841584+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-open",
+      "sha256": "5d37683baf1378c2a161b14dcdbb18727803d383ec84bf2be733463a7aab7c1e",
+      "captured_at": "2026-12-24T14:15:00.011301+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-quit",
+      "sha256": "4e469ed690f176cb32a9e54c04225f2ba5616c1de1860ffc6324614819b13f54",
+      "captured_at": "2026-12-24T14:15:00.250531+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-send",
+      "sha256": "f04e401649ffc84adeb621289f5071de977268a9aef9f0fe5e53bc3243a0fe45",
+      "captured_at": "2026-12-24T14:15:00.453647+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-set",
+      "sha256": "7e79c41c14bd5a421a9f72dc3284f1686c24e750f115ff767f0d3f9ead84d7a3",
+      "captured_at": "2026-12-24T14:15:00.653967+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-status",
+      "sha256": "370e9d943adfa2a8cb05112937c4066b5dc20c440cb6e74e60c600470a73fab3",
+      "captured_at": "2026-12-24T14:15:00.866646+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-unset",
+      "sha256": "3d0f0ed83f9f043d624963022129baf472eeae30b610402da4dfd26dda6e75a2",
+      "captured_at": "2026-12-24T14:15:01.061916+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tftp",
+      "sha256": "8708e8ee63eef7eb0b1f44b06d9a526cd8d7a88d9fbb4f6c444070eef7a69776",
+      "captured_at": "2026-12-24T14:15:01.254153+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/time",
+      "sha256": "50876821fc2f8025f4747bc60732f2b5fba8b0a0e05fdec23f9557b17a179dcd",
+      "captured_at": "2026-12-24T14:15:01.500499+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/timeout",
+      "sha256": "d5edbe822d79662893e3c189802dc01b1db258d62743ec04fb6cdbdc82441a14",
+      "captured_at": "2026-12-24T14:15:01.873324+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/title",
+      "sha256": "c185be3ae96bb81e03f50ae5ce72c4c652bcd9abdcabdf99093fe7ea2b63da94",
+      "captured_at": "2026-12-24T14:15:02.157400+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tlntadmn",
+      "sha256": "9197eb2efe5dba096ebd3ac8fddbe8ee33b650e313d62a56118c97518a8951e9",
+      "captured_at": "2026-12-24T14:15:02.373889+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tpmtool",
+      "sha256": "bd0fc1cfdfe64596d09ef7c90b896868f0f516085f245bd333e3c2e5a77ca537",
+      "captured_at": "2026-12-24T14:15:02.723512+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tpmvscmgr",
+      "sha256": "0b9061e38addcb4219e32f17ed8b2f47b071b16f8471abbf8a6365be68b5553e",
+      "captured_at": "2026-12-24T14:15:02.938766+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracerpt",
+      "sha256": "6bc28c3c5e4c7eeb857ace7d3eba7d2fc4a8f71c711a9d204abc03886851b3c3",
+      "captured_at": "2026-12-24T14:15:03.250169+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert",
+      "sha256": "8308aa40a9e6bf663b236eb1a72a05b4607f3e7d4247df32f70666f1e07f371c",
+      "captured_at": "2026-12-24T14:15:03.543942+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tree",
+      "sha256": "b65548f4015ed6718b1bfcc6b157530021019ae4d9fbba65881bd48742856a6e",
+      "captured_at": "2026-12-24T14:15:03.677001+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tscon",
+      "sha256": "867932154f573494d98f909ce7cfe11ac2ecf41285fa47475f9a7f9739be20a4",
+      "captured_at": "2026-12-24T14:15:04.074314+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tsdiscon",
+      "sha256": "991aec5a87a87266c923b2988e64d55a24e9ee4f2d524a9adf7662f93b8dc2cc",
+      "captured_at": "2026-12-24T14:15:04.261928+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tsecimp",
+      "sha256": "251f6eca2ef60c2cec7169a49eb99633c4e7106be5266cf78279c6866baf3803",
+      "captured_at": "2026-12-24T14:15:04.474403+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tskill",
+      "sha256": "af1fe5b9967bab9347660c13153812946e470a67aa8d503d5a2fbb95935583f6",
+      "captured_at": "2026-12-24T14:15:04.725367+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tsprof",
+      "sha256": "526419944cce168f0da47814b66a4dea53a1cbcd376a332399244348de2d7874",
+      "captured_at": "2026-12-24T14:15:05.041923+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/type",
+      "sha256": "918a179b183e6edc2b46eb47f57b894a28fba7c885f3dcf5141e676d395bd146",
+      "captured_at": "2026-12-24T14:15:05.578377+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/typeperf",
+      "sha256": "5604b1bb82fba2cc6d126b96d720580144a82ccc390b03ad7d73d306512c6b52",
+      "captured_at": "2026-12-24T14:15:05.889457+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tzutil",
+      "sha256": "fc6a481e1c18d5d1b9125cd5ec9d7258a14d6c240c4e8a8a484d26b96ee65f39",
+      "captured_at": "2026-12-24T14:15:06.240173+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/unexpose",
+      "sha256": "7390c0f6d743609b8b8e47679fb4c1b9fdfbaac441faee0c0ff9abc3498b54d3",
+      "captured_at": "2026-12-24T14:15:06.586452+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/uniqueid",
+      "sha256": "614d79aee709e23cafb5cce13215406ddbcb755948a51e16df6c513ec9ee8e91",
+      "captured_at": "2026-12-24T14:15:06.792707+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/unlodctr",
+      "sha256": "6289031b32ec9a00db7d1371af71eee0511c873af0d1a671fd3a64fcb2580350",
+      "captured_at": "2026-12-24T14:15:07.067928+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ver",
+      "sha256": "406ddbd688430d0fb84b6e21a8ce2d0edcaf100e97d498d62d04d014ff7f151c",
+      "captured_at": "2026-12-24T14:15:07.325745+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/verifier",
+      "sha256": "d730dd436abdfd6663fe8b477139e593d2e651a31c6a3ff9473cfb9b8e66996f",
+      "captured_at": "2026-12-24T14:15:07.556629+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
     }
   ],
   "seen": [
@@ -47952,6 +48240,42 @@
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sysocmgr",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/systeminfo",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/takeown",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tapicfg",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/taskkill",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tasklist",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tcmsetup",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-close",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-display",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-open",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-quit",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-send",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-set",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-status",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-unset",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tftp",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/time",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/timeout",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/title",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tlntadmn",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tpmtool",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tpmvscmgr",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracerpt",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tree",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tscon",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tsdiscon",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tsecimp",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tskill",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tsprof",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/type",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/typeperf",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tzutil",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/unexpose",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/uniqueid",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/unlodctr",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ver",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/verifier",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-set-device",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-set-drivergroup",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-set-drivergroupfilter",
@@ -48017,150 +48341,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tapicfg",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/taskkill",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tasklist",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tcmsetup",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-close",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-display",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-open",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-quit",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-send",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-set",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-status",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet-unset",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tftp",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/time",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/timeout",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/title",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tlntadmn",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tpmtool",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tpmvscmgr",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracerpt",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tree",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tscon",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tsdiscon",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tsecimp",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tskill",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tsprof",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/type",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/typeperf",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tzutil",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/unexpose",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/uniqueid",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/unlodctr",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ver",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/verifier",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/verify",
       "depth": 2
@@ -56076,14 +56256,190 @@
     {
       "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
       "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tapicfg-install",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tapicfg-remove",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tapicfg-publishscp",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tapicfg-removescp",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tapicfg-show",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tapicfg-makedefault",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc737438(v=ws.10)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc759226(v=ws.10)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc736875(v=ws.10)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc754293(v=ws.10)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc754987(v=ws.10)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc753164(v=ws.10)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/secprov/win32-tpm-isreadyinformation",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/com/com-error-codes-6",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-content",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/special-pool",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/force-irql-checking",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/low-resources-simulation",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pool-tracking",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/i-o-verification",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/deadlock-detection",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/enhanced-i-o-verification",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/dma-verification",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/security-checks",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/force-pending-i-o-requests",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/irp-logging",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/miscellaneous-checks",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/invariant-mdl-checking-for-stack",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/invariant-mdl-checking-for-driver",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/concurrency-stress-test",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/ddi-compliance-checking",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/systematic-low-resource-simulation",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/ndis-wifi-verification",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/kernel-synchronization-delay-fuzzing",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/vm-switch-verification",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/scsi-verification",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/dv-storport-verification",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/using-volatile-settings",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/viewing-driver-verifier-settings",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/monitoring-global-counters",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/monitoring-individual-counters",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/driver-verifier",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/controlling-driver-verifier",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/monitoring-driver-verifier",
+      "depth": 3
     }
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 4832,
+    "documents_total": 4868,
     "new_documents": 36,
     "quarantined": 0,
-    "queued": 2015,
+    "queued": 2023,
     "failures": []
   }
 }
