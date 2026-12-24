@@ -50,7 +50,7 @@ jobs:
           npm install --no-save playwright@1.55.0
           npx playwright install --with-deps chromium
       - name: Verify dialog release preflight
-        run: python3 -m unittest discover -s scripts/restructure -p 'test_dialog_release_guard.py' -v
+        run: python3 -m unittest discover -s scripts/restructure -p 'test_dialog*.py' -v
       - name: Test component state transitions
         run: node --test scripts/restructure/test-guide.cjs scripts/test_helpermonkey_voice_runtime.mjs
       - name: Verify nine public Monkey scenarios independently

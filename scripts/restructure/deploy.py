@@ -70,8 +70,11 @@ def main():
   try:
    s.stat(known+'/style.css');theme=known
   except FileNotFoundError:theme=find_theme(s)
-  root=theme.split('/wp-content/themes/')[0];folder=root+'/wp-content/mu-plugins';s.stat(root+'/wp-config.php')
+  root=theme.split('/wp-content/themes/')[0]
+  if DIALOG_ONLY and root!='/ai-odpc':raise RuntimeError('Dialog release is restricted to the existing ai.odpc.de root')
+  folder=root+'/wp-content/mu-plugins';s.stat(root+'/wp-config.php')
   if not stat.S_ISDIR(s.lstat(folder).st_mode):raise RuntimeError('Unexpected plugin directory')
+  if DIALOG_ONLY and not stat.S_ISDIR(s.lstat(folder+'/odpc-monkey-experience').st_mode):raise RuntimeError('Unsafe dialog asset directory')
   if not DIALOG_ONLY:
    dest=folder+'/odpc-monkey-experience'
    try:
@@ -86,8 +89,8 @@ def main():
    s.stat('/clickandbuilds/Dering/wp-config.php')
    if not stat.S_ISDIR(s.lstat(corporate).st_mode):raise RuntimeError('Unexpected ODPC plugin directory')
   targets={name:(corporate+'/odpc-monkey-offers.php' if name=='odpc-dachseite/odpc-monkey-offers.php' else folder+'/'+name) for name in FILES}
-  reviewed=preflight(s,targets,BASELINES) if DIALOG_ONLY else {}
-  previous={};written=[];expired={};report={'sites':['https://ai.odpc.de'] if AI_ONLY else ['https://ai.odpc.de','https://odpc.de'],'commit':os.environ.get('GITHUB_SHA'),'files':{},'checks':[],'full_backup':'User confirmed pre-existing full backup; additional full backup skipped'}
+  preflight(s,targets,BASELINES) if DIALOG_ONLY else None
+  previous={};written=[];expired={};report={'sites':['https://ai.odpc.de'] if AI_ONLY else ['https://ai.odpc.de','https://odpc.de'],'commit':os.environ.get('GITHUB_SHA'),'files':{},'checks':[],'full_backup':'Per-file backup before upload; no full-site backup performed in this run'}
   rollback=Path('rollback-helpermonkey-experience');rollback.mkdir(exist_ok=True)
   for name,source in FILES.items():
    if not source.is_file() or source.stat().st_size>100000:raise RuntimeError('Invalid source '+name)
@@ -118,11 +121,17 @@ def main():
     for attempt in range(3):
      code,body=get('https://ai.odpc.de'+path+'?hm_release=1.0.0-'+str(int(time.time())))
      html=body.decode('utf-8','replace')
+     if DIALOG_ONLY:
+      expected_script=(SOURCE/'odpc-monkey-voice-interview.php').read_text().split('<script>',1)[1].split('</script>',1)[0].strip()
+      if expected_script not in html:continue
      if code==200 and 'hm-experience-page' in html and 'data-version="0.14.12"' in html and 'data-faq-version="2026-10-30"' in html and 'hm-guide-help' in html:
       good=True;break
      time.sleep(2)
     if not good:raise RuntimeError('Live release absent '+path)
     if 'initIQ / ODPC' in html or 'Dein KI-Team. Ein Klick zum Start.' in html:raise RuntimeError('Legacy homepage still served')
+    if DIALOG_ONLY:
+     normal_code,normal=get('https://ai.odpc.de'+path)
+     if normal_code!=200 or expected_script not in normal.decode('utf-8','replace'):raise RuntimeError('Canonical dialog script absent '+path)
     report['checks'].append({'path':path,'status':code,'bytes':len(body)})
    for path in (['https://ai.odpc.de/werkstatt/','https://ai.odpc.de/webmaster-agent/'] if AI_ONLY else ['https://odpc.de/impressum','https://odpc.de/datenschutzerklaerung','https://ai.odpc.de/werkstatt/','https://ai.odpc.de/webmaster-agent/']):
     code,body=get(path)
@@ -149,6 +158,10 @@ def main():
   except Exception:
    for name in reversed(written):
     target=targets[name]
+    if DIALOG_ONLY:
+     with s.open(target,'rb') as current:live=current.read()
+     if hashlib.sha256(live).digest()!=hashlib.sha256(FILES[name].read_bytes()).digest():
+      print('ROLLBACK CONFLICT: another writer changed '+name+'; not overwritten');continue
     if previous[name] is None:s.remove(target)
     else:
      with s.open(target+'.rollback','wb') as f:f.write(previous[name])
@@ -156,6 +169,9 @@ def main():
    for path,raw in expired.items():
     with s.open(path+'.rollback','wb') as f:f.write(raw)
     s.posix_rename(path+'.rollback',path)
-   print('ROLLBACK: previous files and scoped page caches restored');raise
+   for name in FILES:
+    try:s.remove(targets[name]+'.uploading')
+    except FileNotFoundError:pass
+   print('ROLLBACK: attempted restoration; inspect any conflict messages above');raise
  finally:t.close()
 if __name__=='__main__':main()

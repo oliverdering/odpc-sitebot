@@ -32,7 +32,7 @@ jobs:
           node --test scripts/restructure/test-guide.cjs scripts/test_helpermonkey_voice_runtime.mjs
           python3 scripts/test_helpermonkey_voice.py
           python3 -m py_compile scripts/restructure/deploy.py
-          python3 -m unittest discover -s scripts/restructure -p 'test_dialog_release_guard.py' -v
+          python3 -m unittest discover -s scripts/restructure -p 'test_dialog*.py' -v
       - name: Install existing deployment client
         run: python3 -m pip install 'paramiko>=3.4,<5'
       - name: Publish coordinated release and verify live pages
