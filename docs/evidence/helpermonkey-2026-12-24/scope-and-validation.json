@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-24",
+  "main_base": "dd9be78562c459117c887a36f762f148a5ca2cc7",
+  "ci_commit": "92a2faa46563230c27a446601a4950ce73c99bc3",
+  "public_run": 51541783666,
+  "local_guard_and_integration_tests": 12,
+  "local_voice_regression_tests": 9,
+  "actual_sftp_tested": false,
+  "deployed": false,
+  "public_dialog_version": "0.14.12",
+  "live_asset_sha256": {
+    "guide-core.js": "f2a25c3e9ad0f76fa0cf6622586adbf72f04d48dd331eced7b451e603cf0ef09",
+    "dialog-copy.js": "8d0892b1eab68cfe37b79069186a66a58c5f57ca8670aae8f5fa1998df115656",
+    "experience.css": "0a80a58748c1aedc7bacce19c3f141c80ba426095ab3b142bb89b8fca0b52a81"
+  },
+  "tests_scope": "Real uploader exercised with synthetic in-memory SFTP. No physical microphone, external model response, visitor account or production SFTP test.",
+  "final_uploader_code_commit": "a5f95864750a5b38b64312646538597c60a2d60b"
+}
