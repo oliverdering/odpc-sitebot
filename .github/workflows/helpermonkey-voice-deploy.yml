@@ -1,4 +1,4 @@
-name: Helper Monkey / Guided Experience Live Release
+name: Helper Monkey / Guided Experience read-only preflight
 on:
   push:
     branches: [main]
@@ -7,8 +7,7 @@ on:
       - 'site-deploy/ai.odpc.de/odpc-monkey-experience.php'
       - 'site-deploy/ai.odpc.de/odpc-monkey-voice-interview.php'
       - 'scripts/restructure/**'
-      - 'scripts/test_helpermonkey_voice.py'
-      - 'scripts/test_helpermonkey_voice_runtime.mjs'
+      - 'deployment/helpermonkey-dialog-baseline.json'
       - '.github/workflows/helpermonkey-voice-deploy.yml'
   workflow_dispatch:
 permissions:
@@ -17,41 +16,32 @@ concurrency:
   group: helpermonkey-restructure
   cancel-in-progress: false
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Validate PHP and dialog behavior
         run: |
-          php -l site-deploy/ai.odpc.de/odpc-monkey-experience.php
-          php -l site-deploy/ai.odpc.de/experience/page.php
           php -l site-deploy/ai.odpc.de/odpc-monkey-voice-interview.php
-          php -l site-deploy/ai.odpc.de/odpc-search-metadata.php
-          php scripts/test_search_metadata.php
           node --test scripts/restructure/test-guide.cjs scripts/test_helpermonkey_voice_runtime.mjs
           python3 scripts/test_helpermonkey_voice.py
+          python3 -m unittest discover -s scripts/restructure -p 'test_dialog*.py' -v
           python3 -m py_compile scripts/restructure/deploy.py
       - name: Install existing deployment client
         run: python3 -m pip install 'paramiko>=3.4,<5'
-      - name: Publish coordinated release and verify live pages
+      - name: Read and back up exact dialog targets without remote writes
         env:
           ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
           AI_ODPC_THEME_PATH: ${{ secrets.AI_ODPC_THEME_PATH }}
-        run: python3 scripts/restructure/deploy.py
-      - name: Install browser QA
-        run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
-      - name: Test desktop, mobile and speech components
-        run: node scripts/restructure/live-qa.mjs
-      - name: Keep rollback files and QA evidence
+        run: python3 scripts/restructure/deploy.py --dialog-only --preflight
+      - name: Preserve read-only baseline evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: helpermonkey-experience-release-evidence
+          name: helpermonkey-read-only-preflight
           path: |
             rollback-helpermonkey-experience/
             helpermonkey-release-result.json
-            qa-helpermonkey-experience/
-          retention-days: 30
+          if-no-files-found: warn
+          retention-days: 7

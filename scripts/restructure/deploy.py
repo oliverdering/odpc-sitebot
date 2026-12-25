@@ -6,7 +6,9 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import paramiko
 from deploy_helpermonkey_v4 import HOST,USER,PIN,find_theme
 SOURCE=Path('site-deploy/ai.odpc.de')
-AI_ONLY='--include-odpc-offers' not in sys.argv
+from dialog_release_guard import options, manifest, preflight, verify, snapshot
+DIALOG_ONLY,AI_ONLY=options(sys.argv[1:])
+PREFLIGHT='--preflight' in sys.argv[1:]
 FILES={
  'odpc-monkey-experience/dialog-copy.js':SOURCE/'experience/dialog-copy.js',
  'odpc-monkey-experience/guide-core.js':SOURCE/'experience/guide-core.js',
@@ -21,6 +23,8 @@ FILES={
 DOWNLOADS=['helpermonkey-connector-multilingual-v3.1.zip','helpermonkey-lebenslauf-multilingual-v3.1.zip','helpermonkey-bewerbung-multilingual-v3.1.zip','helpermonkey-postfach-multilingual-v3.1.zip','helpermonkey-gespraechsuebersetzer-multilingual-v1.0.zip','helpermonkey-gespraechsuebersetzer-v1.0.txt','helpermonkey-sprachmodul-v1.0.txt']
 FILES.update({'odpc-monkey-experience/downloads/'+name:Path('downloads')/name for name in DOWNLOADS})
 if AI_ONLY:FILES.pop('odpc-dachseite/odpc-monkey-offers.php')
+BASELINES={}
+if DIALOG_ONLY:FILES,BASELINES=manifest(FILES,Path('deployment/helpermonkey-dialog-baseline.json').read_text())
 def get(url):
  with urlopen(Request(url,headers={'Cache-Control':'no-cache','User-Agent':'HelperMonkey-Release-QA/1'}),timeout=35) as f:return f.status,f.read()
 ODPC_PATHS=['/','/struktur-portfolio','/praelex-ai','/praetax','/praedium','/initiq','/webdesign','/ki-gestuetzte-dienstleistungen-automatisierung','/praedoc','/prompt-engineering-digitale-mitarbeiter-ki-sinnvoll-nutzen','/einsatz-von-ki-je-nach-branche']
@@ -67,22 +71,33 @@ def main():
   try:
    s.stat(known+'/style.css');theme=known
   except FileNotFoundError:theme=find_theme(s)
-  root=theme.split('/wp-content/themes/')[0];folder=root+'/wp-content/mu-plugins';s.stat(root+'/wp-config.php')
+  root=theme.split('/wp-content/themes/')[0]
+  if DIALOG_ONLY and root!='/ai-odpc':raise RuntimeError('Dialog release is restricted to the existing ai.odpc.de root')
+  folder=root+'/wp-content/mu-plugins';s.stat(root+'/wp-config.php')
   if not stat.S_ISDIR(s.lstat(folder).st_mode):raise RuntimeError('Unexpected plugin directory')
-  dest=folder+'/odpc-monkey-experience'
-  try:
-   if not stat.S_ISDIR(s.lstat(dest).st_mode):raise RuntimeError('Unsafe asset directory')
-  except FileNotFoundError:s.mkdir(dest)
-  downloads=dest+'/downloads'
-  try:
-   if not stat.S_ISDIR(s.lstat(downloads).st_mode):raise RuntimeError('Unsafe downloads directory')
-  except FileNotFoundError:s.mkdir(downloads)
+  if DIALOG_ONLY and not stat.S_ISDIR(s.lstat(folder+'/odpc-monkey-experience').st_mode):raise RuntimeError('Unsafe dialog asset directory')
+  if not DIALOG_ONLY:
+   dest=folder+'/odpc-monkey-experience'
+   try:
+    if not stat.S_ISDIR(s.lstat(dest).st_mode):raise RuntimeError('Unsafe asset directory')
+   except FileNotFoundError:s.mkdir(dest)
+   downloads=dest+'/downloads'
+   try:
+    if not stat.S_ISDIR(s.lstat(downloads).st_mode):raise RuntimeError('Unsafe downloads directory')
+   except FileNotFoundError:s.mkdir(downloads)
   corporate='/clickandbuilds/Dering/wp-content/mu-plugins'
   if not AI_ONLY:
    s.stat('/clickandbuilds/Dering/wp-config.php')
    if not stat.S_ISDIR(s.lstat(corporate).st_mode):raise RuntimeError('Unexpected ODPC plugin directory')
   targets={name:(corporate+'/odpc-monkey-offers.php' if name=='odpc-dachseite/odpc-monkey-offers.php' else folder+'/'+name) for name in FILES}
-  previous={};written=[];expired={};report={'sites':['https://ai.odpc.de'] if AI_ONLY else ['https://ai.odpc.de','https://odpc.de'],'commit':os.environ.get('GITHUB_SHA'),'files':{},'checks':[],'full_backup':'User confirmed pre-existing full backup; additional full backup skipped'}
+  if PREFLIGHT:
+   plan=snapshot(s,targets,BASELINES,Path('rollback-helpermonkey-experience'))
+   Path('helpermonkey-release-result.json').write_text(json.dumps(plan,indent=2))
+   print('READ-ONLY PREFLIGHT:',json.dumps(plan))
+   if not plan['matches_reviewed_baseline']:raise RuntimeError('Live baseline differs; backup captured, no remote write')
+   return
+  preflight(s,targets,BASELINES) if DIALOG_ONLY else None
+  previous={};written=[];expired={};report={'sites':['https://ai.odpc.de'] if AI_ONLY else ['https://ai.odpc.de','https://odpc.de'],'commit':os.environ.get('GITHUB_SHA'),'files':{},'checks':[],'full_backup':'Per-file backup before upload; no full-site backup performed in this run'}
   rollback=Path('rollback-helpermonkey-experience');rollback.mkdir(exist_ok=True)
   for name,source in FILES.items():
    if not source.is_file() or source.stat().st_size>100000:raise RuntimeError('Invalid source '+name)
@@ -91,12 +106,19 @@ def main():
     info=s.lstat(target)
     if not stat.S_ISREG(info.st_mode) or info.st_size>100000:raise RuntimeError('Unexpected target '+name)
     with s.open(target,'rb') as f:previous[name]=f.read()
+    if DIALOG_ONLY:verify(previous[name],BASELINES[name])
     local=rollback/name;local.parent.mkdir(exist_ok=True,parents=True);local.write_bytes(previous[name])
    except FileNotFoundError:previous[name]=None
   (rollback/'manifest.json').write_text(json.dumps({n:('restore' if b is not None else 'remove-new-file') for n,b in previous.items()},indent=2))
   try:
    for name,source in FILES.items():
-    target=targets[name];s.put(str(source),target+'.uploading',confirm=True);s.posix_rename(target+'.uploading',target);written.append(name)
+    target=targets[name]
+    if DIALOG_ONLY:
+     with s.open(target,'rb') as current:verify(current.read(),BASELINES[name])
+    s.put(str(source),target+'.uploading',confirm=True)
+    if DIALOG_ONLY:
+     with s.open(target,'rb') as current:verify(current.read(),BASELINES[name])
+    s.posix_rename(target+'.uploading',target);written.append(name)
     with s.open(target,'rb') as f:remote=f.read()
     digest=hashlib.sha256(source.read_bytes()).hexdigest()
     if hashlib.sha256(remote).hexdigest()!=digest:raise RuntimeError('Uploaded checksum mismatch '+name)
@@ -106,11 +128,17 @@ def main():
     for attempt in range(3):
      code,body=get('https://ai.odpc.de'+path+'?hm_release=1.0.0-'+str(int(time.time())))
      html=body.decode('utf-8','replace')
+     if DIALOG_ONLY:
+      expected_script=(SOURCE/'odpc-monkey-voice-interview.php').read_text().split('<script>',1)[1].split('</script>',1)[0].strip()
+      if expected_script not in html:continue
      if code==200 and 'hm-experience-page' in html and 'data-version="0.14.12"' in html and 'data-faq-version="2026-10-30"' in html and 'hm-guide-help' in html:
       good=True;break
      time.sleep(2)
     if not good:raise RuntimeError('Live release absent '+path)
     if 'initIQ / ODPC' in html or 'Dein KI-Team. Ein Klick zum Start.' in html:raise RuntimeError('Legacy homepage still served')
+    if DIALOG_ONLY:
+     normal_code,normal=get('https://ai.odpc.de'+path)
+     if normal_code!=200 or expected_script not in normal.decode('utf-8','replace'):raise RuntimeError('Canonical dialog script absent '+path)
     report['checks'].append({'path':path,'status':code,'bytes':len(body)})
    for path in (['https://ai.odpc.de/werkstatt/','https://ai.odpc.de/webmaster-agent/'] if AI_ONLY else ['https://odpc.de/impressum','https://odpc.de/datenschutzerklaerung','https://ai.odpc.de/werkstatt/','https://ai.odpc.de/webmaster-agent/']):
     code,body=get(path)
@@ -119,7 +147,7 @@ def main():
    for name in ['dialog-copy.js','guide-core.js','experience.css']:
     code,data=get('https://ai.odpc.de/wp-content/mu-plugins/odpc-monkey-experience/'+name+'?v=1.0.0')
     if data!=(SOURCE/'experience'/name).read_bytes():raise RuntimeError('Public asset mismatch '+name)
-   for name in DOWNLOADS:
+   for name in ([] if DIALOG_ONLY else DOWNLOADS):
     code,data=get('https://ai.odpc.de/wp-content/mu-plugins/odpc-monkey-experience/downloads/'+name)
     if code!=200 or data!=(Path('downloads')/name).read_bytes():raise RuntimeError('Public download mismatch '+name)
     report['checks'].append({'download':name,'status':code,'bytes':len(data)})
@@ -131,11 +159,16 @@ def main():
     normal_code,normal=get('https://odpc.de'+path)
     if normal_code!=200 or b'data-offer-version="1.1.0"' not in normal:raise RuntimeError('Canonical ODPC page still stale '+path)
     report['checks'].append({'path':'https://odpc.de'+path,'status':code,'bytes':len(body)})
+   report['scope']='dialog-only' if DIALOG_ONLY else 'coordinated'
    print('PASS: coordinated release, uploaded checksums, four entry pages and four retained pages verified')
    Path('helpermonkey-release-result.json').write_text(json.dumps(report,indent=2))
   except Exception:
    for name in reversed(written):
     target=targets[name]
+    if DIALOG_ONLY:
+     with s.open(target,'rb') as current:live=current.read()
+     if hashlib.sha256(live).digest()!=hashlib.sha256(FILES[name].read_bytes()).digest():
+      print('ROLLBACK CONFLICT: another writer changed '+name+'; not overwritten');continue
     if previous[name] is None:s.remove(target)
     else:
      with s.open(target+'.rollback','wb') as f:f.write(previous[name])
@@ -143,6 +176,9 @@ def main():
    for path,raw in expired.items():
     with s.open(path+'.rollback','wb') as f:f.write(raw)
     s.posix_rename(path+'.rollback',path)
-   print('ROLLBACK: previous files and scoped page caches restored');raise
+   for name in FILES:
+    try:s.remove(targets[name]+'.uploading')
+    except FileNotFoundError:pass
+   print('ROLLBACK: attempted restoration; inspect any conflict messages above');raise
  finally:t.close()
 if __name__=='__main__':main()
