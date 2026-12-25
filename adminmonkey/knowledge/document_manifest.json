@@ -43468,6 +43468,294 @@
       "depth": 2,
       "review_status": "manufacturer_verified",
       "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/verify",
+      "sha256": "90d5d4d3e620f6b66f193529109d79a3356c7d93dbabfadade5a8fab8e6052ff",
+      "captured_at": "2026-12-25T14:11:57.099128+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vol",
+      "sha256": "62ed389e4372355528edb6af51f9ef4346ee3daa2e5fa1271744c2c55d2bdf32",
+      "captured_at": "2026-12-25T14:11:57.220377+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin",
+      "sha256": "7b22c1f91617cf1822a2b19c9029b68dcfdc6202d0975169ce9ce7d75a3190bb",
+      "captured_at": "2026-12-25T14:11:57.618632+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-delete-shadows",
+      "sha256": "4108e92c0ca94de34929a0028a47f39fda6a4c1471e54be06947fe5e9a91fa7a",
+      "captured_at": "2026-12-25T14:11:57.815046+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-shadows",
+      "sha256": "570c3ce43da5c8d3df9727c6c126797d41338a4404b5b8d2691f5276925ff087",
+      "captured_at": "2026-12-25T14:11:58.015589+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-writers",
+      "sha256": "38e911dfab7785bcaa0f5b69ebaf6b4f7179268a89919ec9b7abb9e92eca5261",
+      "captured_at": "2026-12-25T14:11:58.137195+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-resize-shadowstorage",
+      "sha256": "b5d41c26d6b8da5091e5cf548ed63a836714981d8a8b0715b4adf43c79e165e5",
+      "captured_at": "2026-12-25T14:11:58.218536+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/waitfor",
+      "sha256": "38f46be9eae972bc5b01db4039325d76e580c761e7d184241ed877e9f8de3c50",
+      "captured_at": "2026-12-25T14:11:58.611289+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin",
+      "sha256": "3447e13b587b72b55e647c7a4fca5b83463ef4047766a716c8e63091ea1b3e4d",
+      "captured_at": "2026-12-25T14:11:58.740054+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-delete-catalog",
+      "sha256": "829ea30d91b14e3aa2e5df070f5d714891a7e5233921cdbce2d50d2752ded144",
+      "captured_at": "2026-12-25T14:11:58.917767+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-delete-systemstatebackup",
+      "sha256": "ce0cd548fd35a82bb9cb4d9d495d2269f3bf0cbf15dd49fc02bc97c64a08d4db",
+      "captured_at": "2026-12-25T14:11:59.103307+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-disable-backup",
+      "sha256": "7d9e59e6b548bf4b11e9283a485046efe3d360832fae759636ff3295299c11c2",
+      "captured_at": "2026-12-25T14:11:59.216778+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-enable-backup",
+      "sha256": "b78b04ba0ab5af5dc5ce94642b3a5a5105d762a09f6c769b5783077475086485",
+      "captured_at": "2026-12-25T14:11:59.558168+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-get-disks",
+      "sha256": "56d0f6cee7c307724b0561e3319b2d1aee185da98a240e2dc49b7db7154d1131",
+      "captured_at": "2026-12-25T14:11:59.725208+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-get-items",
+      "sha256": "996bb1a61c75045ac9d817a72fee1b09999fcd950e856d93b1b014bc22ccfe45",
+      "captured_at": "2026-12-25T14:12:00.101906+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-get-status",
+      "sha256": "c3a2a7fb8ff1191e613e69e141fc3703d1d7ecee97295bdea45d997ea4a7ad80",
+      "captured_at": "2026-12-25T14:12:00.232086+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-get-versions",
+      "sha256": "d271b18349f6ce8796fb074e6cc348032609696f06c3ec654856af59aa154591",
+      "captured_at": "2026-12-25T14:12:00.369906+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-restore-catalog",
+      "sha256": "541650a0f4d203393b6b32f46a57023b1025560ae54fbf425f602fd14ff75f24",
+      "captured_at": "2026-12-25T14:12:00.567584+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-start-backup",
+      "sha256": "062617d1f69a82605d3c04f520e8a6ead6dbdb054fdc4de6d2932e2b6274aaad",
+      "captured_at": "2026-12-25T14:12:00.683763+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-start-recovery",
+      "sha256": "f8f3aa5f1b08e145400b3634d793cfd902ae94603c478b0a3e26e04945dfc000",
+      "captured_at": "2026-12-25T14:12:00.840554+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-start-sysrecovery",
+      "sha256": "a69552cfa951602c2e5e1bae7669603d1fab7c3a1320e8b4d0ca1ac8339ff5c0",
+      "captured_at": "2026-12-25T14:12:00.949425+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-start-systemstatebackup",
+      "sha256": "00a7d5a5c10c8f83b5d61179d40d5c82981983e5cdf80742871ebdf09e27debd",
+      "captured_at": "2026-12-25T14:12:01.150369+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-start-systemstaterecovery",
+      "sha256": "92d1aa29642e6635c51f04f1c60e4b446fc34eb64b957c6df2a9964c18491475",
+      "captured_at": "2026-12-25T14:12:01.313662+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-stop-job",
+      "sha256": "9e50b6e9407085686ea4b2a89dc32825c71a2cc0149f7d7592ba098b05f7e2ce",
+      "captured_at": "2026-12-25T14:12:01.535430+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil",
+      "sha256": "44e81b4cec4ae98c23e37cb98c8f68d070b1494d428de6a90dd5c75e3ec4afc8",
+      "captured_at": "2026-12-25T14:12:01.684800+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wecutil",
+      "sha256": "9c31aeb2840d42b02d32de4f02d5271b7c97f9d6ce09c6f7ac823a78e3924a5b",
+      "captured_at": "2026-12-25T14:12:01.847794+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil",
+      "sha256": "de41817d85b633c5acb7bd59c39dac91222ef3f8c01165c3ca88671b96cec30b",
+      "captured_at": "2026-12-25T14:12:02.106773+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/where",
+      "sha256": "de686c74bcc2a9b84b13b6436a7a73f4d0c76433bc116dee93cafc87786398d8",
+      "captured_at": "2026-12-25T14:12:02.280046+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami",
+      "sha256": "ebf0960797ce683fb06f0a87c8bcb8c30d851ac5f3c7caf042a1427c0dd23651",
+      "captured_at": "2026-12-25T14:12:02.404644+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winnt",
+      "sha256": "f5df6e3ae63369b89e1a040ad9d93e8c2f432e2748c7a2ed3d4f94473ed59f8c",
+      "captured_at": "2026-12-25T14:12:02.731531+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winnt32",
+      "sha256": "42b87abf52a06af2e3a854b6ea1dd1bf32b5013b946cb5dd302f5dab70fe9bce",
+      "captured_at": "2026-12-25T14:12:02.938179+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winrs",
+      "sha256": "08dddac944fa40d7ccc3b968e9cb26e461ca34bdbcd5a4d28a0583d60c3d555a",
+      "captured_at": "2026-12-25T14:12:03.082264+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winsat-mem",
+      "sha256": "47ae3ea705b9a49dc23f11ff071491837c931dcb81f2995b5ef05f564b38696e",
+      "captured_at": "2026-12-25T14:12:03.385739+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winsat-mfmedia",
+      "sha256": "b2e7af322239e238d6dff4fb1c2b7fd47c49c1c9c90eac3d0a2dcb8a55a42302",
+      "captured_at": "2026-12-25T14:12:03.548708+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wmic",
+      "sha256": "a45a46b63dcc52b164bb8366c806b282139cfdaef2b55de663679349d31b1c2d",
+      "captured_at": "2026-12-25T14:12:03.706636+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/writer",
+      "sha256": "c04658cf15e573545ba6b1329893601dcb5acc89ad0a00dd6ea3b56cab590719",
+      "captured_at": "2026-12-25T14:12:03.986299+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
     }
   ],
   "seen": [
@@ -48276,6 +48564,31 @@
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/unlodctr",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ver",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/verifier",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/verify",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vol",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-delete-shadows",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-shadows",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-writers",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-resize-shadowstorage",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/waitfor",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-delete-catalog",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-delete-systemstatebackup",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-disable-backup",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-enable-backup",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-get-disks",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-get-items",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-get-status",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-get-versions",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-restore-catalog",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-start-backup",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-start-recovery",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-start-sysrecovery",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-start-systemstatebackup",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-start-systemstaterecovery",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-stop-job",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-set-device",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-set-drivergroup",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-set-drivergroupfilter",
@@ -48290,7 +48603,18 @@
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-start-transportserver",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-stop-server",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-stop-transportserver",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wecutil",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/where",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winnt",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winnt32",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winrs",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winsat-mem",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winsat-mfmedia",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wmic",
+    "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/writer",
     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wscript",
     "https://learn.microsoft.com/en-us/windows-server/get-started/extended-security-updates-deploy",
     "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/troubleshooting-domain-controller-deployment",
@@ -48341,150 +48665,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/verify",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vol",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-delete-shadows",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-shadows",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-writers",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-resize-shadowstorage",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/waitfor",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-delete-catalog",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-delete-systemstatebackup",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-disable-backup",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-enable-backup",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-get-disks",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-get-items",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-get-status",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-get-versions",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-restore-catalog",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-start-backup",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-start-recovery",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-start-sysrecovery",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-start-systemstatebackup",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-start-systemstaterecovery",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-stop-job",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wecutil",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/where",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winnt",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winnt32",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winrs",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winsat-mem",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winsat-mfmedia",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wmic",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/writer",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/xcopy",
       "depth": 2
@@ -56432,14 +56612,166 @@
     {
       "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/monitoring-driver-verifier",
       "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-providers",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-shadowstorage",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-volumes",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/backup/registry-keys-for-backup-and-restore",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/windowsserverbackup/Remove-WBCatalog",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/windowsserverbackup/get-wbdisk",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/windowsserverbackup/get-wbbackupset",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/windowsserverbackup/get-wbjob",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/windowsserverbackup/get-wbbackuptarget",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/windowsserverbackup/restore-wbcatalog",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/windowsserverbackup/start-wbfilerecovery",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/windowsserverbackup/start-wbhypervrecovery",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/windowsserverbackup/start-wbsystemstaterecovery",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/windowsserverbackup/start-wbvolumerecovery",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/windowsserverbackup/get-wbbaremetalrecovery",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/windowsserverbackup/start-wbbackup",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-add",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-approve-autoadddevices",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-convert-riprepimage",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-copy",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-delete-autoadddevices",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-disable",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-disconnect-client",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-enable",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-get",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-new",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-progress",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-reject-autoadddevices",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-remove",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-set",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-update-serverfiles",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wdsutil-verbose",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/orphan-topics/ws.10/cc755763(v=ws.10)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc779317(v=ws.10)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc757927(v=ws.10)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/07-working-with-wmi",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/deployment/planning/windows-10-deprecated-features",
+      "depth": 3
     }
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 4868,
+    "documents_total": 4904,
     "new_documents": 36,
     "quarantined": 0,
-    "queued": 2023,
+    "queued": 2025,
     "failures": []
   }
 }
