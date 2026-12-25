@@ -1,0 +1,57 @@
+name: ODPC / License cost live browser QA
+on:
+  push:
+    paths:
+      - '.github/workflows/odpc-license-cost-browser-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Verify native page and calculator
+        run: |
+          mkdir -p license-qa
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          const browser=await chromium.launch({headless:true});
+          let fails=0;
+          for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
+            const context=await browser.newContext({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500});
+            const page=await context.newPage();
+            const errors=[];page.on('pageerror',e=>errors.push(e.message));
+            try{
+              const response=await page.goto('https://odpc.de/lizenzkosten-check/?odpc_browser_qa='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
+              await page.locator('#odpc-license-cost').waitFor({timeout:20000});
+              await page.locator('#olc-technik').waitFor({timeout:15000});
+              const defaultValue=await page.locator('#olc-savings').innerText();
+              await page.locator('#olc-plan').selectOption('13.6');
+              const googleValue=await page.locator('#olc-savings').innerText();
+              await page.locator('#olc-plan').selectOption('12.13');
+              const stats=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,nav:!!document.querySelector('[data-odpc-license-cost] a'),google:document.body.innerText.includes('Google Workspace Business Standard'),hero:getComputedStyle(document.querySelector('.olc-hero')).backgroundImage,appearance:!!document.getElementById('odpc-appearance-switch')}));
+              const ok=response?.status()===200&&defaultValue.includes('12.632')&&googleValue.includes('14.837')&&stats.scroll<=stats.width+12&&stats.nav&&stats.google&&stats.appearance&&errors.length===0;
+              console.log(JSON.stringify({viewport:viewport.width,http:response?.status(),defaultValue,googleValue,stats,errors,ok}));
+              await page.screenshot({path:'license-qa/license-'+viewport.width+'.png',fullPage:true});
+              if(!ok)fails++;
+            }catch(e){console.error(String(e));fails++;}
+            finally{await context.close();}
+          }
+          await browser.close();
+          if(fails)process.exitCode=1;
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: odpc-license-browser-qa
+          path: license-qa/
+          if-no-files-found: ignore
+          retention-days: 7
