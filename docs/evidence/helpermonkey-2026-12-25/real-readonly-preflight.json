@@ -1,0 +1,26 @@
+{
+  "scope": "dialog-only",
+  "mode": "read-only-preflight",
+  "remote_writes": 0,
+  "files": {
+    "odpc-monkey-experience/dialog-copy.js": {
+      "sha256": "8d0892b1eab68cfe37b79069186a66a58c5f57ca8670aae8f5fa1998df115656",
+      "expected_sha256": "8d0892b1eab68cfe37b79069186a66a58c5f57ca8670aae8f5fa1998df115656",
+      "bytes": 37896,
+      "matches_reviewed_baseline": true
+    },
+    "odpc-monkey-experience/guide-core.js": {
+      "sha256": "f2a25c3e9ad0f76fa0cf6622586adbf72f04d48dd331eced7b451e603cf0ef09",
+      "expected_sha256": "f2a25c3e9ad0f76fa0cf6622586adbf72f04d48dd331eced7b451e603cf0ef09",
+      "bytes": 62279,
+      "matches_reviewed_baseline": true
+    },
+    "odpc-monkey-voice-interview.php": {
+      "sha256": "89d02926bd8c749c492806e40178d61ad3fb426ddf1f894e583181b8402110dd",
+      "expected_sha256": "89d02926bd8c749c492806e40178d61ad3fb426ddf1f894e583181b8402110dd",
+      "bytes": 35002,
+      "matches_reviewed_baseline": true
+    }
+  },
+  "matches_reviewed_baseline": true
+}

@@ -1,0 +1,35 @@
+{
+  "/": {
+    "status": 200,
+    "versions": [
+      "0.14.13"
+    ],
+    "clear_hint": true
+  },
+  "/start/": {
+    "status": 200,
+    "versions": [
+      "0.14.13"
+    ],
+    "clear_hint": true
+  },
+  "/connector-einrichten/?agent=application": {
+    "status": 200,
+    "versions": [
+      "0.14.13"
+    ],
+    "clear_hint": true
+  },
+  "guide-core.js": {
+    "sha256": "1b3104076c7f01ea29ce9a041b56457b8cb6c4db2dad2a8f731bee7ea281502f",
+    "matches_source": true
+  },
+  "dialog-copy.js": {
+    "sha256": "41a5180eb2ee66de9e54035c6ab8a5a74a442ce4840afee45a468faded6ac4ce",
+    "matches_source": true
+  },
+  "experience.css": {
+    "sha256": "0a80a58748c1aedc7bacce19c3f141c80ba426095ab3b142bb89b8fca0b52a81",
+    "matches_source": true
+  }
+}
