@@ -1,10 +1,10 @@
-name: Helper Monkey / Guided Experience read-only preflight
+name: Helper Monkey / Guided Experience bounded dialog release
 on:
   push:
     branches: [main]
     paths:
-      - 'site-deploy/ai.odpc.de/experience/**'
-      - 'site-deploy/ai.odpc.de/odpc-monkey-experience.php'
+      - 'site-deploy/ai.odpc.de/experience/guide-core.js'
+      - 'site-deploy/ai.odpc.de/experience/dialog-copy.js'
       - 'site-deploy/ai.odpc.de/odpc-monkey-voice-interview.php'
       - 'scripts/restructure/**'
       - 'deployment/helpermonkey-dialog-baseline.json'
@@ -16,9 +16,9 @@ concurrency:
   group: helpermonkey-restructure
   cancel-in-progress: false
 jobs:
-  preflight:
+  release:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Validate PHP and dialog behavior
@@ -30,18 +30,25 @@ jobs:
           python3 -m py_compile scripts/restructure/deploy.py
       - name: Install existing deployment client
         run: python3 -m pip install 'paramiko>=3.4,<5'
-      - name: Read and back up exact dialog targets without remote writes
+      - name: Install existing browser regression tooling
+        run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Verify isolated feature before publication
+        run: node scripts/restructure/test-clear-brief-browser.mjs
+      - name: Publish only reviewed dialog files with live acceptance inside rollback guard
         env:
           ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
           AI_ODPC_THEME_PATH: ${{ secrets.AI_ODPC_THEME_PATH }}
-        run: python3 scripts/restructure/deploy.py --dialog-only --preflight
-      - name: Preserve read-only baseline evidence
+        run: python3 scripts/restructure/deploy.py --dialog-only --verify-clear-details
+      - name: Preserve backup and live acceptance evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: helpermonkey-read-only-preflight
+          name: helpermonkey-bounded-dialog-release
           path: |
             rollback-helpermonkey-experience/
             helpermonkey-release-result.json
+            qa-helpermonkey-experience/
           if-no-files-found: warn
           retention-days: 7

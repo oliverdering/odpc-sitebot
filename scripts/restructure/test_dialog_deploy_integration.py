@@ -21,7 +21,7 @@ class MemorySFTP:
         if p not in self.data:raise FileNotFoundError(p)
         del self.data[p]
 class DeploymentIntegration(unittest.TestCase):
-    def invoke(self,fs,stale=False,preflight=False):
+    def invoke(self,fs,stale=False,preflight=False,verify_clear=False,fail_acceptance=False):
         class Transport:
             def __init__(self,*a):pass
             def start_client(self,**k):pass
@@ -29,22 +29,31 @@ class DeploymentIntegration(unittest.TestCase):
             def auth_password(self,*a):pass
             def close(self):pass
         fake=types.SimpleNamespace(Transport=Transport,SFTPClient=types.SimpleNamespace(from_transport=lambda t:fs))
-        with patch.dict(sys.modules,{'paramiko':fake}),patch.object(sys,'argv',['deploy.py','--dialog-only']+(['--preflight'] if preflight else [])):ns=runpy.run_path(str(ROOT/'scripts/restructure/deploy.py'))
+        with patch.dict(sys.modules,{'paramiko':fake}),patch.object(sys,'argv',['deploy.py','--dialog-only']+(['--preflight'] if preflight else [])+(['--verify-clear-details'] if verify_clear else [])):ns=runpy.run_path(str(ROOT/'scripts/restructure/deploy.py'))
         g=ns['main'].__globals__;g['PIN']='SHA256:'+base64.b64encode(hashlib.sha256(b'synthetic key').digest()).decode().rstrip('=')
         g['SOURCE']=ROOT/'site-deploy/ai.odpc.de';g['FILES']={k:g['SOURCE']/('experience/'+k.split('/')[-1] if '/' in k else k) for k in TARGETS};g['BASELINES']={k:hashlib.sha256(('original '+k).encode()).hexdigest() for k in TARGETS}
         script=(g['SOURCE']/'odpc-monkey-voice-interview.php').read_text().split('<script>',1)[1].split('</script>',1)[0].strip()
         def get(url):
             if '/odpc-monkey-experience/' in url:
                 name=url.split('/odpc-monkey-experience/')[1].split('?')[0];return 200,(g['SOURCE']/'experience'/name).read_bytes()
-            body='hm-experience-page data-version="0.14.12" data-faq-version="2026-10-30" hm-guide-help '+script
+            version=__import__('re').search(r'data-version="([^"]+)"',(g['SOURCE']/'odpc-monkey-voice-interview.php').read_text()).group(1)
+            body='hm-experience-page data-version="'+version+'" data-faq-version="2026-10-30" hm-guide-help '+script
             return 200,(b'stale canonical' if stale and '?' not in url else body.encode())
         g['get']=get
         cwd=Path.cwd()
         try:
-            with tempfile.TemporaryDirectory() as temp,patch.dict(os.environ,{'ODPC_SFTP_PASSWORD':'synthetic-only'}),patch.object(g['subprocess'],'run'):
+            with tempfile.TemporaryDirectory() as temp,patch.dict(os.environ,{'ODPC_SFTP_PASSWORD':'synthetic-only'}),patch.object(g['subprocess'],'run') as command:
+                if fail_acceptance:
+                    def run(args,**kwargs):
+                        if args[0]=='node':raise RuntimeError('Synthetic live acceptance failure')
+                    command.side_effect=run
                 os.chdir(temp);g['main']()
                 if preflight:return __import__('json').loads(Path('helpermonkey-release-result.json').read_text())
         finally:os.chdir(cwd)
+    def test_failed_live_acceptance_restores_exact_backup(self):
+        fs=MemorySFTP();old=dict(fs.data)
+        with self.assertRaises(RuntimeError):self.invoke(fs,verify_clear=True,fail_acceptance=True)
+        self.assertEqual(fs.data,old)
     def test_readonly_success_never_uploads_or_renames(self):
         fs=MemorySFTP();old=dict(fs.data);plan=self.invoke(fs,preflight=True)
         self.assertEqual(fs.puts,[]);self.assertEqual(fs.data,old);self.assertTrue(plan['matches_reviewed_baseline']);self.assertEqual(plan['remote_writes'],0)

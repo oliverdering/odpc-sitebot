@@ -2,14 +2,14 @@
 /**
  * Plugin Name: ODPC Monkey Voice Interview
  * Description: Accessible opt-in voice interview and guided setup for Helper Monkey.
- * Version: 0.14.12
+ * Version: 0.14.13
  * License: GPL-3.0-or-later
  */
 if (!defined('ABSPATH')) exit;
 add_action('wp_footer', function () {
  if (is_admin()) return;
  ?>
-<div id="odpc-voice" class="odpc-voice" data-version="0.14.12" hidden role="dialog" aria-modal="true" aria-labelledby="odpc-voice-title" aria-describedby="odpc-voice-status">
+<div id="odpc-voice" class="odpc-voice" data-version="0.14.13" hidden role="dialog" aria-modal="true" aria-labelledby="odpc-voice-title" aria-describedby="odpc-voice-status">
   <h2 id="odpc-voice-title">Monkey Einrichtungsassistent</h2><button type="button" id="odpc-voice-topclose" aria-label="Schließen">✕</button>
   <p id="odpc-voice-status" role="status" aria-live="polite">Bereit. Starte das Interview.</p>
   <p id="hm-guide-progress" aria-live="polite"></p>
@@ -189,7 +189,7 @@ add_action('wp_footer', function () {
    const handoff=document.createElement('p');handoff.id='hm-guide-work-handoff';handoff.className='hm-fine';handoff.hidden=true;handoff.setAttribute('role','status');handoff.setAttribute('aria-live','polite');
    const copy=document.createElement('button');copy.type='button';copy.id='hm-guide-work-copy';copy.setAttribute('aria-describedby',handoff.id);copy.textContent=tx('copy');copy.onclick=async()=>{try{await navigator.clipboard.writeText(data.prompt);const message=tx('copied',{platform:data.platform});status.textContent=message;handoff.textContent=message;handoff.hidden=false}catch(e){preview.open=true;fitPrompts();prompt.focus();prompt.select();const message=tx('manualWorkCopy',{platform:data.platform});status.textContent=message;handoff.textContent=message;handoff.hidden=false;requestAnimationFrame(()=>handoff.scrollIntoView({block:'nearest'}))}};output.append(copy,handoff);
    const link=document.createElement('a');link.id='hm-guide-work-open';link.href=data.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=data.platform+' '+tx('open')+' ↗';output.append(link);
-   const fine=document.createElement('p');fine.className='hm-fine';fine.textContent=tx('workFine')+' '+tx('briefPrivacy');output.append(fine);return;
+   const fine=document.createElement('p');fine.className='hm-fine';fine.textContent=tx('workFine')+' '+tx('briefPrivacy')+' '+tx('briefClearHint');output.append(fine);return;
   }
   if(flow.phase==='platform'){const box=document.createElement('div');box.className='hm-guide-next';const p=document.createElement('p');p.textContent=tx('platformNote');box.append(p);for(const name of ['chatgpt','gemini','claude']){const a=document.createElement('a');a.href=guide.setup({platform:name,services:[]},guideLang()).url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=({chatgpt:'ChatGPT',gemini:'Gemini',claude:'Claude'})[name]+' ↗';box.append(a)}log.append(box);return;}
   if(!['setup','test'].includes(flow.phase))return;
@@ -211,7 +211,8 @@ add_action('wp_footer', function () {
   const result=guide.reply(flow,value,guideLang());stopAudio();
   const selectedChoice=guide.choices(flow,guideLang()).find(c=>c.value===value);
   if(!result.sensitive)append(tx('you'),selectedChoice?selectedChoice.label:value);
-  if(result.accepted&&!result.help){status.textContent=tx('guideStatus');history.push(JSON.parse(JSON.stringify(flow)));flow=result.state;persist()}
+  if(result.clearBrief){history=[];log.replaceChildren();$('hm-guide-history-log').replaceChildren();$('hm-guide-history').hidden=true;$('hm-guide-history').open=false}
+  if(result.accepted&&!result.help){status.textContent=tx('guideStatus');if(!result.clearBrief)history.push(JSON.parse(JSON.stringify(flow)));flow=result.state;persist()}
   input.value='';append('Monkey',result.text);lastPrompt=result.text;controls();if(result.accepted&&!result.help){panel.focus({preventScroll:true});revealStep()}say(result.text);
  }
  function openConnector(){

@@ -9,6 +9,7 @@ SOURCE=Path('site-deploy/ai.odpc.de')
 from dialog_release_guard import options, manifest, preflight, verify, snapshot
 DIALOG_ONLY,AI_ONLY=options(sys.argv[1:])
 PREFLIGHT='--preflight' in sys.argv[1:]
+VERIFY_CLEAR='--verify-clear-details' in sys.argv[1:]
 FILES={
  'odpc-monkey-experience/dialog-copy.js':SOURCE/'experience/dialog-copy.js',
  'odpc-monkey-experience/guide-core.js':SOURCE/'experience/guide-core.js',
@@ -110,6 +111,7 @@ def main():
     local=rollback/name;local.parent.mkdir(exist_ok=True,parents=True);local.write_bytes(previous[name])
    except FileNotFoundError:previous[name]=None
   (rollback/'manifest.json').write_text(json.dumps({n:('restore' if b is not None else 'remove-new-file') for n,b in previous.items()},indent=2))
+  expected_version=re.search(r'data-version="([^"]+)"',(SOURCE/'odpc-monkey-voice-interview.php').read_text()).group(1)
   try:
    for name,source in FILES.items():
     target=targets[name]
@@ -131,7 +133,7 @@ def main():
      if DIALOG_ONLY:
       expected_script=(SOURCE/'odpc-monkey-voice-interview.php').read_text().split('<script>',1)[1].split('</script>',1)[0].strip()
       if expected_script not in html:continue
-     if code==200 and 'hm-experience-page' in html and 'data-version="0.14.12"' in html and 'data-faq-version="2026-10-30"' in html and 'hm-guide-help' in html:
+     if code==200 and 'hm-experience-page' in html and ('data-version="'+expected_version+'"') in html and 'data-faq-version="2026-10-30"' in html and 'hm-guide-help' in html:
       good=True;break
      time.sleep(2)
     if not good:raise RuntimeError('Live release absent '+path)
@@ -159,6 +161,11 @@ def main():
     normal_code,normal=get('https://odpc.de'+path)
     if normal_code!=200 or b'data-offer-version="1.1.0"' not in normal:raise RuntimeError('Canonical ODPC page still stale '+path)
     report['checks'].append({'path':'https://odpc.de'+path,'status':code,'bytes':len(body)})
+   if VERIFY_CLEAR:
+    subprocess.run(['node','scripts/restructure/test-clear-brief-browser.mjs'],check=True,env={**os.environ,'HM_TEST_LIVE':'1'})
+    subprocess.run(['node','scripts/restructure/task-scenarios-qa.mjs'],check=True)
+    report['clear_details_live_acceptance']='passed'
+    report['nine_task_live_acceptance']='passed'
    report['scope']='dialog-only' if DIALOG_ONLY else 'coordinated'
    print('PASS: coordinated release, uploaded checksums, four entry pages and four retained pages verified')
    Path('helpermonkey-release-result.json').write_text(json.dumps(report,indent=2))
