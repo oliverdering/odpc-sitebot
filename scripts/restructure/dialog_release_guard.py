@@ -1,4 +1,4 @@
-"""Preflight for the existing uploader; no connections or writes in this module."""
+"""Pure guards and runner-local snapshots; no connections or remote writes."""
 import hashlib
 import hmac
 import json

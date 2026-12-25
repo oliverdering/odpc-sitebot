@@ -36,6 +36,6 @@ try{
   await page.locator('#hm-guide-work-copy').click();assert(!(await page.evaluate(()=>navigator.clipboard.readText())).includes('ALPHA-PRIVATE-42'));
   await answer('BETA-NEW-24: new synthetic details');await page.locator('#odpc-voice-back').click();
   assert(!(await page.locator('#hm-guide-work-prompt').inputValue()).includes('ALPHA-PRIVATE-42'));
-  checks.push({device,lang,status:'pass'});console.log('PASS isolated clear-details',device,lang);await context.close();
+  checks.push({device,lang,status:'pass'});console.log('PASS '+(live?'live':'isolated')+' clear-details',device,lang);await context.close();
  }
 }finally{await writeFile(out+'/clear-details-'+(live?'live':'isolated')+'.json',JSON.stringify({checks,scope:live?'Real public ai.odpc.de, synthetic task details only; no external AI or visitor account actions.':'Local response fixture using actual component sources; not a deployed live feature.'},null,2));await browser.close()}
