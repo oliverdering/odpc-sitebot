@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-26",
+  "release_commit": "ec156e3712e46ec8cb64c64656ea1549d026caf3",
+  "release_run": 51920187984,
+  "live_version": "0.14.14",
+  "before_ui": {
+    "passed": 67,
+    "failed": 3
+  },
+  "after_ui": {
+    "passed": 71,
+    "failed": 1,
+    "run": 51920723927,
+    "artifact": 17902240499,
+    "artifact_sha256": "67992840c9424d18df94369602b917c7d737659cb9a6a8853b1f2a7ceedfaec6"
+  },
+  "tasks": {
+    "individual_passed": 18,
+    "aggregate_passed": 2
+  },
+  "endpoints_passed": 38,
+  "remaining_failure": "Mobile floating Connector intercepted by utility dock language selector; existing Header entry works.",
+  "stylesheets_and_logos_changed": false,
+  "functional_product_files_changed": [
+    "site-deploy/ai.odpc.de/odpc-monkey-voice-interview.php"
+  ]
+}

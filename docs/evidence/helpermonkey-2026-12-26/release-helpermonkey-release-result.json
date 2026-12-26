@@ -1,0 +1,49 @@
+{
+  "sites": [
+    "https://ai.odpc.de"
+  ],
+  "commit": "ec156e3712e46ec8cb64c64656ea1549d026caf3",
+  "files": {
+    "odpc-monkey-experience/dialog-copy.js": "41a5180eb2ee66de9e54035c6ab8a5a74a442ce4840afee45a468faded6ac4ce",
+    "odpc-monkey-experience/guide-core.js": "1b3104076c7f01ea29ce9a041b56457b8cb6c4db2dad2a8f731bee7ea281502f",
+    "odpc-monkey-voice-interview.php": "489b8da5f4db1a8c4437ce4faf60e73ad05b929531a6f73ac79f40d8944f3a26"
+  },
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 165528
+    },
+    {
+      "path": "/start/",
+      "status": 200,
+      "bytes": 157854
+    },
+    {
+      "path": "/connector-einrichten/",
+      "status": 200,
+      "bytes": 175009
+    },
+    {
+      "path": "/helper-monkey-einfach-starten-sprachassistent/",
+      "status": 200,
+      "bytes": 156829
+    },
+    {
+      "path": "https://ai.odpc.de/werkstatt/",
+      "status": 200,
+      "bytes": 127368
+    },
+    {
+      "path": "https://ai.odpc.de/webmaster-agent/",
+      "status": 200,
+      "bytes": 120208
+    }
+  ],
+  "full_backup": "Per-file backup before upload; no full-site backup performed in this run",
+  "expired_offer_cache": [],
+  "modal_scroll_live_acceptance": "passed",
+  "clear_details_live_acceptance": "passed",
+  "nine_task_live_acceptance": "passed",
+  "scope": "dialog-only"
+}

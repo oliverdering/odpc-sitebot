@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "device": "desktop",
+      "initialTop": {
+        "value": "",
+        "priority": ""
+      },
+      "status": "pass"
+    },
+    {
+      "device": "desktop",
+      "initialTop": {
+        "value": "0px",
+        "priority": ""
+      },
+      "status": "pass"
+    },
+    {
+      "device": "desktop",
+      "initialTop": {
+        "value": "11px",
+        "priority": "important"
+      },
+      "status": "pass"
+    },
+    {
+      "device": "mobile",
+      "initialTop": {
+        "value": "",
+        "priority": ""
+      },
+      "status": "pass"
+    },
+    {
+      "device": "mobile",
+      "initialTop": {
+        "value": "0px",
+        "priority": ""
+      },
+      "status": "pass"
+    },
+    {
+      "device": "mobile",
+      "initialTop": {
+        "value": "11px",
+        "priority": "important"
+      },
+      "status": "pass"
+    }
+  ],
+  "scope": "Isolated actual component with competing body top !important rule; programmatic reentry events explicitly simulated."
+}

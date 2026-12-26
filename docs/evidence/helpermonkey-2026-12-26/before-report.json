@@ -1,0 +1,308 @@
+{
+  "time": "2026-12-26T07:59:46.449Z",
+  "checks": [
+    {
+      "name": "all published pages keep repository links internal and downloads on our domain",
+      "status": "pass",
+      "pages": 15,
+      "localDownloadLinks": 9
+    },
+    {
+      "name": "desktop homepage layout",
+      "status": "pass",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "loadToNetworkIdleMs": 4272
+    },
+    {
+      "name": "desktop expanded provider-neutral FAQ opens all answers; seven topics, keyboard controls, nine Monkey starts and mobile width verified",
+      "status": "pass"
+    },
+    {
+      "name": "desktop floating logo header remains visible after scrolling",
+      "status": "pass"
+    },
+    {
+      "name": "desktop inline Connector allows page scrolling in both directions",
+      "status": "pass"
+    },
+    {
+      "name": "desktop scrolling",
+      "status": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(Math.abs((await page.locator('body').evaluate(e=>parseFloat(getComputedStyle(e).top)))+saved)<2)\n\n    at verifyScrolling (file:///home/runner/work/odpc-sitebot/odpc-sitebot/scripts/restructure/scroll-qa.mjs:17:636)\n    at async file:///home/runner/work/odpc-sitebot/odpc-sitebot/scripts/restructure/live-qa.mjs:61:3"
+    },
+    {
+      "name": "desktop complete click-only setup works silently without microphone, including resume and unavailable route",
+      "status": "pass"
+    },
+    {
+      "name": "desktop setup continues to task selection, copying and AI handoff; multiple services and reload retain context",
+      "status": "pass"
+    },
+    {
+      "name": "desktop visible Connector entry opens a real dialog; close, Escape and progress restoration work",
+      "status": "pass"
+    },
+    {
+      "name": "desktop scoped read test copies exactly and a partial result confirms no selected service",
+      "status": "pass"
+    },
+    {
+      "name": "desktop connector, help and honest test result",
+      "status": "pass"
+    },
+    {
+      "name": "desktop beginner flow",
+      "status": "pass"
+    },
+    {
+      "name": "desktop business flow",
+      "status": "pass"
+    },
+    {
+      "name": "desktop website flow",
+      "status": "pass"
+    },
+    {
+      "name": "desktop all nine full task workflows retain examples, keep context during help, identify Monkey and platform, copy exact prompts and resume after reload",
+      "status": "pass"
+    },
+    {
+      "name": "desktop denied clipboard access opens and selects the full prompt for manual copying",
+      "status": "pass"
+    },
+    {
+      "name": "desktop all nine agent cards lead to their own usable task prompts without a mandatory connection test",
+      "status": "pass"
+    },
+    {
+      "name": "desktop selected specialist survives unavailable service, reload and a successful connection",
+      "status": "pass"
+    },
+    {
+      "name": "desktop changing tasks inside a direct agent page also preserves the chosen task on reload",
+      "status": "pass"
+    },
+    {
+      "name": "desktop natural free-text application starts without an unnecessary device or connection question",
+      "status": "pass"
+    },
+    {
+      "name": "desktop specific task details, follow-up corrections, reload and clipboard keep the application context",
+      "status": "pass"
+    },
+    {
+      "name": "desktop another Monkey and task-list reload do not inherit the previous private task details",
+      "status": "pass"
+    },
+    {
+      "name": "desktop all eight languages localize task actions, progress and handoff; reset and reload keep the selected language",
+      "status": "pass"
+    },
+    {
+      "name": "desktop a language entry link initializes the language without overriding later choices on reload",
+      "status": "pass"
+    },
+    {
+      "name": "desktop natural requests in six non-German languages select and brief the intended specialist",
+      "status": "pass"
+    },
+    {
+      "name": "desktop requested deliverable wins over its topic and calendar details survive sample-data exit and reload",
+      "status": "pass"
+    },
+    {
+      "name": "desktop mixed setup answers retain requirements and contradictory success never grants reported access",
+      "status": "pass"
+    },
+    {
+      "name": "desktop credential disclosures in eight languages never enter task prompt, history or saved progress",
+      "status": "pass"
+    },
+    {
+      "name": "desktop green self-service and eight blue paid offers including AdminMonkey expose the correct ODPC targets; education, original logo and mobile cards verified without leaving ai.odpc.de",
+      "status": "pass"
+    },
+    {
+      "name": "desktop failed retest and unavailable service retract earlier Gmail reports, retain other services and task details across reload, and allow a new successful report",
+      "status": "pass"
+    },
+    {
+      "name": "desktop platform switch to Gemini and Claude clears old reports, preserves brief across reload, copies correct prompt and help context, and accepts a fresh test",
+      "status": "pass"
+    },
+    {
+      "name": "desktop failed group recovery selects Gmail alone, preserves task and other reports across reload, and copies the narrowed test",
+      "status": "pass"
+    },
+    {
+      "name": "desktop agent overview and no page errors",
+      "status": "pass"
+    },
+    {
+      "name": "mobile homepage layout",
+      "status": "pass",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "loadToNetworkIdleMs": 3777
+    },
+    {
+      "name": "mobile expanded provider-neutral FAQ opens all answers; seven topics, keyboard controls, nine Monkey starts and mobile width verified",
+      "status": "pass"
+    },
+    {
+      "name": "mobile floating logo header remains visible after scrolling",
+      "status": "pass"
+    },
+    {
+      "name": "mobile inline Connector allows page scrolling in both directions",
+      "status": "pass"
+    },
+    {
+      "name": "mobile emulated touch gesture scrolls the page over the Connector",
+      "status": "pass"
+    },
+    {
+      "name": "mobile scrolling",
+      "status": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(Math.abs((await page.locator('body').evaluate(e=>parseFloat(getComputedStyle(e).top)))+saved)<2)\n\n    at verifyScrolling (file:///home/runner/work/odpc-sitebot/odpc-sitebot/scripts/restructure/scroll-qa.mjs:17:636)\n    at async file:///home/runner/work/odpc-sitebot/odpc-sitebot/scripts/restructure/live-qa.mjs:61:3"
+    },
+    {
+      "name": "mobile complete click-only setup works silently without microphone, including resume and unavailable route",
+      "status": "pass"
+    },
+    {
+      "name": "mobile setup continues to task selection, copying and AI handoff; multiple services and reload retain context",
+      "status": "pass"
+    },
+    {
+      "name": "mobile floating Connector is covered by the utility dock",
+      "status": "fail",
+      "error": "locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator('#odpc-voice-open')\n    - locator resolved to <button type=\"button\" id=\"odpc-voice-open\" aria-expanded=\"false\" aria-controls=\"odpc-voice\">Connector öffnen</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <select id=\"odpc-ai-language\" aria-label=\"Sprache der gesamten Webseite wählen\">…</select> from <nav id=\"odpc-utility-dock\" aria-label=\"ODPC Schnellfunktionen\">…</nav> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <select id=\"odpc-ai-language\" aria-label=\"Sprache der gesamten Webseite wählen\">…</select> from <nav id=\"odpc-utility-dock\" aria-label=\"ODPC Schnellfunktionen\">…</nav> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    4 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <select id=\"odpc-ai-language\" aria-label=\"Sprache der gesamten Webseite wählen\">…</select> from <nav id=\"odpc-utility-dock\" aria-label=\"ODPC Schnellfunktionen\">…</nav> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n    - waiting for element to be visible, enabled and stable\n\n    at openConnector (/home/runner/work/odpc-sitebot/odpc-sitebot/scripts/restructure/live-qa.mjs:14:22)\n    at async file:///home/runner/work/odpc-sitebot/odpc-sitebot/scripts/restructure/live-qa.mjs:78:2"
+    },
+    {
+      "name": "mobile visible Connector entry opens a real dialog; close, Escape and progress restoration work",
+      "status": "pass"
+    },
+    {
+      "name": "mobile scoped read test copies exactly and a partial result confirms no selected service",
+      "status": "pass"
+    },
+    {
+      "name": "mobile connector, help and honest test result",
+      "status": "pass"
+    },
+    {
+      "name": "mobile beginner flow",
+      "status": "pass"
+    },
+    {
+      "name": "mobile business flow",
+      "status": "pass"
+    },
+    {
+      "name": "mobile website flow",
+      "status": "pass"
+    },
+    {
+      "name": "mobile all nine full task workflows retain examples, keep context during help, identify Monkey and platform, copy exact prompts and resume after reload",
+      "status": "pass"
+    },
+    {
+      "name": "mobile denied clipboard access opens and selects the full prompt for manual copying",
+      "status": "pass"
+    },
+    {
+      "name": "mobile all nine agent cards lead to their own usable task prompts without a mandatory connection test",
+      "status": "pass"
+    },
+    {
+      "name": "mobile selected specialist survives unavailable service, reload and a successful connection",
+      "status": "pass"
+    },
+    {
+      "name": "mobile changing tasks inside a direct agent page also preserves the chosen task on reload",
+      "status": "pass"
+    },
+    {
+      "name": "mobile natural free-text application starts without an unnecessary device or connection question",
+      "status": "pass"
+    },
+    {
+      "name": "mobile specific task details, follow-up corrections, reload and clipboard keep the application context",
+      "status": "pass"
+    },
+    {
+      "name": "mobile another Monkey and task-list reload do not inherit the previous private task details",
+      "status": "pass"
+    },
+    {
+      "name": "mobile all eight languages localize task actions, progress and handoff; reset and reload keep the selected language",
+      "status": "pass"
+    },
+    {
+      "name": "mobile a language entry link initializes the language without overriding later choices on reload",
+      "status": "pass"
+    },
+    {
+      "name": "mobile natural requests in six non-German languages select and brief the intended specialist",
+      "status": "pass"
+    },
+    {
+      "name": "mobile requested deliverable wins over its topic and calendar details survive sample-data exit and reload",
+      "status": "pass"
+    },
+    {
+      "name": "mobile mixed setup answers retain requirements and contradictory success never grants reported access",
+      "status": "pass"
+    },
+    {
+      "name": "mobile credential disclosures in eight languages never enter task prompt, history or saved progress",
+      "status": "pass"
+    },
+    {
+      "name": "mobile green self-service and eight blue paid offers including AdminMonkey expose the correct ODPC targets; education, original logo and mobile cards verified without leaving ai.odpc.de",
+      "status": "pass"
+    },
+    {
+      "name": "mobile failed retest and unavailable service retract earlier Gmail reports, retain other services and task details across reload, and allow a new successful report",
+      "status": "pass"
+    },
+    {
+      "name": "mobile platform switch to Gemini and Claude clears old reports, preserves brief across reload, copies correct prompt and help context, and accepts a fresh test",
+      "status": "pass"
+    },
+    {
+      "name": "mobile failed group recovery selects Gmail alone, preserves task and other reports across reload, and copies the narrowed test",
+      "status": "pass"
+    },
+    {
+      "name": "mobile agent overview and no page errors",
+      "status": "pass"
+    },
+    {
+      "name": "empty device catalog produces honest message, no eSpeak playback",
+      "status": "pass"
+    },
+    {
+      "name": "synthetic device catalog selects natural female at updated speed",
+      "status": "pass",
+      "voice": "Microsoft Katja Online (Natural)",
+      "synthetic": true
+    },
+    {
+      "name": "synthetic speech recognition result advances dialog",
+      "status": "pass"
+    }
+  ],
+  "limitations": [
+    "No physical microphone recording or acoustic listening test on Samsung S24 Ultra or iPhone.",
+    "Account authorization and account-reading tests require the visitor’s own session.",
+    "Synthetic recognition test verifies handler and dialog; it does not verify the browser vendor recognition service.",
+    "This Chromium runner offers no device voices. Natural voice audio cannot be acoustically tested here."
+  ]
+}
