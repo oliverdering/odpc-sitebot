@@ -21,6 +21,7 @@ try{
    if(live)await page.locator('.hm-header a[data-monkey-open]').first().click();else await page.locator('#odpc-voice-open').click();
    assert.equal(await page.locator('#odpc-voice').getAttribute('role'),'dialog');
    assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).position),'fixed');
+   console.log('MODAL_DIAGNOSTIC',JSON.stringify({device,round,saved,...await page.evaluate(()=>({y:scrollY,top:getComputedStyle(document.body).top,inlineTop:document.body.style.top,priority:document.body.style.getPropertyPriority('top'),stored:document.body.style.getPropertyValue('--hm-page-y')}))}));
    assert(Math.abs((await page.locator('body').evaluate(e=>parseFloat(getComputedStyle(e).top)))+saved)<2);
    if(!live)await page.evaluate(()=>document.getElementById('odpc-voice-open').click()); // Reentrant event test, not a physical click claim.
    if(round===1)await page.locator('#odpc-voice-topclose').click();else await page.keyboard.press('Escape');
