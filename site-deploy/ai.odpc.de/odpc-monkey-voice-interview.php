@@ -2,14 +2,14 @@
 /**
  * Plugin Name: ODPC Monkey Voice Interview
  * Description: Accessible opt-in voice interview and guided setup for Helper Monkey.
- * Version: 0.14.13
+ * Version: 0.14.14
  * License: GPL-3.0-or-later
  */
 if (!defined('ABSPATH')) exit;
 add_action('wp_footer', function () {
  if (is_admin()) return;
  ?>
-<div id="odpc-voice" class="odpc-voice" data-version="0.14.13" hidden role="dialog" aria-modal="true" aria-labelledby="odpc-voice-title" aria-describedby="odpc-voice-status">
+<div id="odpc-voice" class="odpc-voice" data-version="0.14.14" hidden role="dialog" aria-modal="true" aria-labelledby="odpc-voice-title" aria-describedby="odpc-voice-status">
   <h2 id="odpc-voice-title">Monkey Einrichtungsassistent</h2><button type="button" id="odpc-voice-topclose" aria-label="Schließen">✕</button>
   <p id="odpc-voice-status" role="status" aria-live="polite">Bereit. Starte das Interview.</p>
   <p id="hm-guide-progress" aria-live="polite"></p>
@@ -67,7 +67,7 @@ add_action('wp_footer', function () {
  const guide=window.MonkeyGuide;
  if(!guide){status.textContent='Einrichtungsdialog konnte nicht geladen werden. Bitte neu laden oder Oliver über WhatsApp fragen.';return;}
  const inlineMount=$('hm-connector-mount');
- let modalOpen=false,inertBefore=[],pagePosition={x:0,y:0};
+ let modalOpen=false,inertBefore=[],pagePosition={x:0,y:0},bodyTopBefore=null;
  const backdrop=document.createElement('div');backdrop.id='hm-connector-backdrop';backdrop.hidden=true;document.body.append(backdrop);
  let flow=guide.state(),history=[],lastPrompt='',restoredLanguage=false;
  try{const saved=JSON.parse(sessionStorage.getItem('hm-guide-v1')||'null');flow=guide.restore(saved);restoredLanguage=['de','en','es','fr','it','pt','pl','tr'].includes(saved?.language)}catch(e){}
@@ -216,17 +216,18 @@ add_action('wp_footer', function () {
   input.value='';append('Monkey',result.text);lastPrompt=result.text;controls();if(result.accepted&&!result.help){panel.focus({preventScroll:true});revealStep()}say(result.text);
  }
  function openConnector(){
-  returnFocus=document.activeElement;const mode=$('odpc-voice-open').dataset.startMode||'text';delete $('odpc-voice-open').dataset.startMode;
+  if(!modalOpen)returnFocus=document.activeElement;const mode=$('odpc-voice-open').dataset.startMode||'text';delete $('odpc-voice-open').dataset.startMode;
   $('odpc-voice-audio').checked=mode==='voice';if(mode!=='voice')stopAudio();
   if(inlineMount&&!modalOpen)inlineMount.style.minHeight=panel.offsetHeight+'px';
-  if(!modalOpen){pagePosition={x:window.scrollX,y:window.scrollY};document.body.style.setProperty('--hm-page-y',-pagePosition.y+'px');document.body.style.setProperty('--hm-page-x',-pagePosition.x+'px');inertBefore=Array.from(document.querySelectorAll('main,header.hm-header,footer.hm-footer')).map(el=>[el,el.inert]);inertBefore.forEach(([el])=>el.inert=true)}
+  if(!modalOpen){pagePosition={x:window.scrollX,y:window.scrollY};bodyTopBefore={value:document.body.style.getPropertyValue('top'),priority:document.body.style.getPropertyPriority('top')};document.body.style.setProperty('top',-pagePosition.y+'px','important');document.body.style.setProperty('--hm-page-y',-pagePosition.y+'px');document.body.style.setProperty('--hm-page-x',-pagePosition.x+'px');inertBefore=Array.from(document.querySelectorAll('main,header.hm-header,footer.hm-footer')).map(el=>[el,el.inert]);inertBefore.forEach(([el])=>el.inert=true)}
   modalOpen=true;document.body.append(panel);panel.classList.remove('hm-inline-connector');panel.classList.add('hm-modal-connector');panel.tabIndex=-1;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.hidden=false;
   backdrop.hidden=false;document.documentElement.classList.add('hm-connector-modal-open');document.body.classList.add('hm-connector-modal-open');sizeViewport();$('odpc-voice-topclose').hidden=false;$('odpc-voice-close').hidden=false;$('odpc-voice-open').setAttribute('aria-expanded','true');
   if(!active){active=true;ask()}else if(mode==='voice')say(lastPrompt);
   panel.scrollTop=0;panel.focus({preventScroll:true});refreshVoices();
  }
  function closeConnector(){
-  stopAudio();modalOpen=false;backdrop.hidden=true;document.documentElement.classList.remove('hm-connector-modal-open');document.body.classList.remove('hm-connector-modal-open');document.body.style.removeProperty('--hm-page-y');document.body.style.removeProperty('--hm-page-x');inertBefore.forEach(([el,value])=>el.inert=value);inertBefore=[];panel.classList.remove('hm-modal-connector');
+  if(!modalOpen)return;
+  stopAudio();modalOpen=false;backdrop.hidden=true;document.documentElement.classList.remove('hm-connector-modal-open');document.body.classList.remove('hm-connector-modal-open');document.body.style.removeProperty('--hm-page-y');document.body.style.removeProperty('--hm-page-x');if(bodyTopBefore){if(bodyTopBefore.value)document.body.style.setProperty('top',bodyTopBefore.value,bodyTopBefore.priority);else document.body.style.removeProperty('top');bodyTopBefore=null}inertBefore.forEach(([el,value])=>el.inert=value);inertBefore=[];panel.classList.remove('hm-modal-connector');
   if(inlineMount){inlineMount.style.minHeight='';inlineMount.append(panel);panel.classList.add('hm-inline-connector');panel.setAttribute('role','region');panel.removeAttribute('aria-modal');panel.hidden=false;$('odpc-voice-topclose').hidden=true;$('odpc-voice-close').hidden=true}else panel.hidden=true;
   window.scrollTo({left:pagePosition.x,top:pagePosition.y,behavior:'instant'});
   $('odpc-voice-open').setAttribute('aria-expanded','false');(returnFocus&&returnFocus.isConnected?returnFocus:$('odpc-voice-open')).focus({preventScroll:true});

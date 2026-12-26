@@ -6,9 +6,10 @@ import re
 import stat
 TARGETS=frozenset({'odpc-monkey-experience/guide-core.js','odpc-monkey-experience/dialog-copy.js','odpc-monkey-voice-interview.php'})
 def options(args):
-    if set(args)-{'--dialog-only','--include-odpc-offers','--preflight','--verify-clear-details'}:
+    if set(args)-{'--dialog-only','--include-odpc-offers','--preflight','--verify-clear-details','--verify-modal-scroll'}:
         raise ValueError('Unknown release option; refusing implicit full release')
     limited='--dialog-only' in args
+    if '--verify-modal-scroll' in args and not limited:raise ValueError('Live modal acceptance requires dialog-only scope')
     if '--verify-clear-details' in args and not limited:raise ValueError('Live acceptance requires dialog-only scope')
     if '--preflight' in args and not limited:raise ValueError('Preflight requires dialog-only scope')
     if limited and '--include-odpc-offers' in args:

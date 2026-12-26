@@ -21,7 +21,7 @@ class MemorySFTP:
         if p not in self.data:raise FileNotFoundError(p)
         del self.data[p]
 class DeploymentIntegration(unittest.TestCase):
-    def invoke(self,fs,stale=False,preflight=False,verify_clear=False,fail_acceptance=False):
+    def invoke(self,fs,stale=False,preflight=False,verify_clear=False,fail_acceptance=False,verify_modal=False):
         class Transport:
             def __init__(self,*a):pass
             def start_client(self,**k):pass
@@ -29,7 +29,7 @@ class DeploymentIntegration(unittest.TestCase):
             def auth_password(self,*a):pass
             def close(self):pass
         fake=types.SimpleNamespace(Transport=Transport,SFTPClient=types.SimpleNamespace(from_transport=lambda t:fs))
-        with patch.dict(sys.modules,{'paramiko':fake}),patch.object(sys,'argv',['deploy.py','--dialog-only']+(['--preflight'] if preflight else [])+(['--verify-clear-details'] if verify_clear else [])):ns=runpy.run_path(str(ROOT/'scripts/restructure/deploy.py'))
+        with patch.dict(sys.modules,{'paramiko':fake}),patch.object(sys,'argv',['deploy.py','--dialog-only']+(['--preflight'] if preflight else [])+(['--verify-clear-details'] if verify_clear else [])+(['--verify-modal-scroll'] if verify_modal else [])):ns=runpy.run_path(str(ROOT/'scripts/restructure/deploy.py'))
         g=ns['main'].__globals__;g['PIN']='SHA256:'+base64.b64encode(hashlib.sha256(b'synthetic key').digest()).decode().rstrip('=')
         g['SOURCE']=ROOT/'site-deploy/ai.odpc.de';g['FILES']={k:g['SOURCE']/('experience/'+k.split('/')[-1] if '/' in k else k) for k in TARGETS};g['BASELINES']={k:hashlib.sha256(('original '+k).encode()).hexdigest() for k in TARGETS}
         script=(g['SOURCE']/'odpc-monkey-voice-interview.php').read_text().split('<script>',1)[1].split('</script>',1)[0].strip()
@@ -50,6 +50,10 @@ class DeploymentIntegration(unittest.TestCase):
                 os.chdir(temp);g['main']()
                 if preflight:return __import__('json').loads(Path('helpermonkey-release-result.json').read_text())
         finally:os.chdir(cwd)
+    def test_failed_modal_acceptance_restores_exact_backup(self):
+        fs=MemorySFTP();old=dict(fs.data)
+        with self.assertRaises(RuntimeError):self.invoke(fs,verify_modal=True,fail_acceptance=True)
+        self.assertEqual(fs.data,old)
     def test_failed_live_acceptance_restores_exact_backup(self):
         fs=MemorySFTP();old=dict(fs.data)
         with self.assertRaises(RuntimeError):self.invoke(fs,verify_clear=True,fail_acceptance=True)

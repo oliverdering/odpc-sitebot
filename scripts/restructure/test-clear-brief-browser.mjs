@@ -18,7 +18,7 @@ try{
   await context.grantPermissions(['clipboard-read','clipboard-write'],{origin});
   const page=await context.newPage();if(!live)await page.route('https://helper-monkey.test/**',route=>route.fulfill({contentType:'text/html; charset=utf-8',body:html}));
   await page.goto(origin+(live?'/connector-einrichten/':'/')+'?agent=application',{waitUntil:'networkidle'});
-  if(live)assert.equal(await page.locator('#odpc-voice').getAttribute('data-version'),'0.14.13');
+  if(live)assert.equal(await page.locator('#odpc-voice').getAttribute('data-version'),php.match(/data-version="([^"]+)"/)[1]);
   await page.locator('#odpc-voice-settings summary').click();
   await page.locator('#odpc-voice-language').selectOption({label:({de:'Deutsch',en:'English',es:'Español',fr:'Français',it:'Italiano',pt:'Português',pl:'Polski',tr:'Türkçe'})[lang]});
   await page.locator('#odpc-voice-settings summary').click();await page.locator('[data-choice="ChatGPT"]').click();

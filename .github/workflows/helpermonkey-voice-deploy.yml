@@ -35,12 +35,14 @@ jobs:
           npm install --no-save playwright@1.55.0
           npx playwright install --with-deps chromium
       - name: Verify isolated feature before publication
-        run: node scripts/restructure/test-clear-brief-browser.mjs
+        run: |
+          node scripts/restructure/test-modal-scroll.mjs
+          node scripts/restructure/test-clear-brief-browser.mjs
       - name: Publish only reviewed dialog files with live acceptance inside rollback guard
         env:
           ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}
           AI_ODPC_THEME_PATH: ${{ secrets.AI_ODPC_THEME_PATH }}
-        run: python3 scripts/restructure/deploy.py --dialog-only --verify-clear-details
+        run: python3 scripts/restructure/deploy.py --dialog-only --verify-clear-details --verify-modal-scroll
       - name: Preserve backup and live acceptance evidence
         if: always()
         uses: actions/upload-artifact@v4

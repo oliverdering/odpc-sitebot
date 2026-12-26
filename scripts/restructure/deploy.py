@@ -10,6 +10,7 @@ from dialog_release_guard import options, manifest, preflight, verify, snapshot
 DIALOG_ONLY,AI_ONLY=options(sys.argv[1:])
 PREFLIGHT='--preflight' in sys.argv[1:]
 VERIFY_CLEAR='--verify-clear-details' in sys.argv[1:]
+VERIFY_MODAL='--verify-modal-scroll' in sys.argv[1:]
 FILES={
  'odpc-monkey-experience/dialog-copy.js':SOURCE/'experience/dialog-copy.js',
  'odpc-monkey-experience/guide-core.js':SOURCE/'experience/guide-core.js',
@@ -161,6 +162,9 @@ def main():
     normal_code,normal=get('https://odpc.de'+path)
     if normal_code!=200 or b'data-offer-version="1.1.0"' not in normal:raise RuntimeError('Canonical ODPC page still stale '+path)
     report['checks'].append({'path':'https://odpc.de'+path,'status':code,'bytes':len(body)})
+   if VERIFY_MODAL:
+    subprocess.run(['node','scripts/restructure/test-modal-scroll.mjs'],check=True,env={**os.environ,'HM_TEST_LIVE':'1'})
+    report['modal_scroll_live_acceptance']='passed'
    if VERIFY_CLEAR:
     subprocess.run(['node','scripts/restructure/test-clear-brief-browser.mjs'],check=True,env={**os.environ,'HM_TEST_LIVE':'1'})
     subprocess.run(['node','scripts/restructure/task-scenarios-qa.mjs'],check=True)

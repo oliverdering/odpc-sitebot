@@ -42,7 +42,7 @@ class GuardTests(unittest.TestCase):
         for h in [{},self.hashes|{'other.php':'0'*64},{k:'x' for k in TARGETS}]:
             with self.subTest(h=h),self.assertRaises(ValueError):manifest(self.files,json.dumps(h))
     def test_typo_and_other_site_rejected(self):
-        for args in [['--dialog-onl'],['--dialog-only','--include-odpc-offers']]:
+        for args in [['--verify-modal-scroll'],['--dialog-onl'],['--dialog-only','--include-odpc-offers']]:
             with self.assertRaises(ValueError):options(args)
         self.assertEqual(options(['--dialog-only']),(True,True));self.assertEqual(options([]),(False,True))
     def test_changed_bytes_cannot_pass_final_pre_rename_check(self):
