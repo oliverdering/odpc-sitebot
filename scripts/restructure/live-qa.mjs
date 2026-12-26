@@ -33,10 +33,10 @@ pass('all published pages keep repository links internal and downloads on our do
 for(const [name,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{width:390,height:844}]]){
  const context=await browser.newContext({viewport,isMobile:name==='mobile',hasTouch:name==='mobile'});await context.grantPermissions(['clipboard-read','clipboard-write'],{origin:'https://ai.odpc.de'});await context.addInitScript(()=>{window.__hmMicStarts=0;window.SpeechRecognition=class{start(){window.__hmMicStarts++}abort(){}}});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  try{
- const start=Date.now();const res=await page.goto('https://ai.odpc.de/?hm_qa='+Date.now(),{waitUntil:'networkidle'});assert.equal(res.status(),200);assert.equal(await page.locator('h1').count(),1);
+ const start=Date.now();const res=await page.goto('https://ai.odpc.de/?hm_qa='+Date.now(),{waitUntil:'networkidle'});assert.equal(res.status(),200);assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('#odpc-voice').getAttribute('data-version'),'0.14.14','post-release live dialog version');
  assert.equal(await page.locator('.hm-header img').evaluate(e=>e.complete&&e.naturalWidth>0),true);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
- await page.screenshot({path:out+'/'+name+'-home.png',fullPage:true});pass(name+' homepage layout',{viewport,loadToNetworkIdleMs:Date.now()-start});
+ await page.screenshot({path:out+'/'+name+'-home.png',fullPage:true});pass(name+' homepage layout',{viewport,dialogVersion:await page.locator('#odpc-voice').getAttribute('data-version'),loadToNetworkIdleMs:Date.now()-start});
  const faq=page.locator('#fragen');assert.equal(await faq.getAttribute('data-faq-version'),'2026-10-30');
  assert.equal(await faq.locator('h3').count(),7);const faqItems=faq.locator('details');assert((await faqItems.count())>=40);
  for(const item of await faqItems.all()){await item.locator('summary').click();assert.equal(await item.evaluate(e=>e.open),true);assert((await item.locator('p').first().innerText()).length>50);await item.locator('summary').click()}
