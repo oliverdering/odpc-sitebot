@@ -44052,6 +44052,346 @@
       "depth": 2,
       "review_status": "manufacturer_verified",
       "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/system-center/vmm/whats-new-in-vmm",
+      "sha256": "c19a2903612f5eb7045e7532fa127ee14cdc5780905aff7a0d25a661f6a0500c",
+      "captured_at": "2026-12-27T13:50:09.685414+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/system-center/vmm/plan-install",
+      "sha256": "dd18baccce288ba14570e2dcc06683a0f061c659aa3d2f90f532875a1b07d261",
+      "captured_at": "2026-12-27T13:50:10.229498+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/virtualmachinemanager/",
+      "sha256": "6f1ce6c9ca4e8b2ed6ccabd2df7c2a45455f595ba410f0048ec4c84948f7bb37",
+      "captured_at": "2026-12-27T13:50:10.568356+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/system-center/vmm/",
+      "sha256": "3d25cacc06a4959a335bf1a02e0fd879e9c1203bf999111235e8976e869b4267",
+      "captured_at": "2026-12-27T13:50:10.868250+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/system-center/spf/overview",
+      "sha256": "37879e12a01f3a5ef957cb1cac4dcfd0e926d999813fd03bf5f0b5c8d222f527",
+      "captured_at": "2026-12-27T13:50:11.404600+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/system-center/spf/whats-new-in-spf",
+      "sha256": "70c1285a75e794e2fbebcf16cacd6b4ac06b14ad3c627fb82f6c62b5fe5068d2",
+      "captured_at": "2026-12-27T13:50:11.650122+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/system-center/spf/plan-spf",
+      "sha256": "e51c6e591f16c1617c64c05aa07fa265a5b3ca5c143e7ed5f3119c581532fec7",
+      "captured_at": "2026-12-27T13:50:11.871002+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/spfadmin/",
+      "sha256": "bb5269fecbc605f279f9af10064bc32ecbe1e1ccc34ae64d027534f9774bb0f0",
+      "captured_at": "2026-12-27T13:50:12.113833+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/system-center/spf/",
+      "sha256": "5daf73bddc4881651eeb943f002fc7542a72e2d0f399a9fce33a906cc580a87f",
+      "captured_at": "2026-12-27T13:50:12.580002+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-windows-10-through-co-management-by-using-system-center-configuration-manager/",
+      "sha256": "ead51cab26edcd9c8ecb3dec20fad804ebb1bae74c5ba9466461d8d0a32e2a2e",
+      "captured_at": "2026-12-27T13:50:13.370844+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-overview",
+      "sha256": "9936e12545f5eefb37938c293927aae0e9ef8891fe17ce170db07fdd5b00dd02",
+      "captured_at": "2026-12-27T13:50:13.731168+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/deployment-options",
+      "sha256": "d866a2803942c7fb5487e437cbf505d8d5e6cca2c39104c6a4e2ce223f999a1f",
+      "captured_at": "2026-12-27T13:50:14.218903+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/choose-service",
+      "sha256": "954adddf91b356ce9edd1649241c0cd85617f548fe082162ac52398d01c379d1",
+      "captured_at": "2026-12-27T13:50:14.357545+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview",
+      "sha256": "77fe3e62f83b02adc37ac94c4daee33fa1db37c77d3aec5d2387b43cd3a28211",
+      "captured_at": "2026-12-27T13:50:14.875690+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/microsoft-defender-endpoint",
+      "sha256": "b253154dfb29597835b1d7bdc773eac5428ffe811065b08f105ff6a417c3eaf3",
+      "captured_at": "2026-12-27T13:50:15.245225+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "MS-102"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/scenario-onboard-azure-sentinel",
+      "sha256": "646593cd51ea5980ac52915a403a3120e58635e68620d1ab7f41189806b943ac",
+      "captured_at": "2026-12-27T13:50:15.379708+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/automation/extension-based-hybrid-runbook-worker-install",
+      "sha256": "955fadd57c2a93aa07ca221a7e6116a23873f05cc9d32f83a3819455fbaed9a9",
+      "captured_at": "2026-12-27T13:50:15.496514+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/automation/automation-runbook-execution",
+      "sha256": "ebea906c101f92daae18b511151738290736f8511aa43bd0836550fa080081ce",
+      "captured_at": "2026-12-27T13:50:15.708738+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/automation/change-tracking/overview-monitoring-agent",
+      "sha256": "1a2922ef62d5d30eabceec2e9eec92184e9e6b4f9b699f32fbb3981bfa8cc996",
+      "captured_at": "2026-12-27T13:50:16.115802+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/update-manager/overview",
+      "sha256": "5815a97bbcdc3295f599e236337a4613244f2c6f7c7c54e8ebe34a7d740eb884",
+      "captured_at": "2026-12-27T13:50:16.162110+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/essential-machine-management/enrollment",
+      "sha256": "931af78d61b82c56d17537f976e3d1d81079249ef929cbc15323df72dd30780f",
+      "captured_at": "2026-12-27T13:50:16.418699+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-vm-extensions",
+      "sha256": "c1888c6835b8dae03a6f242a1f7a408a8ac347791e8de103440cc620afb33a99",
+      "captured_at": "2026-12-27T13:50:16.556042+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview",
+      "sha256": "b97c8c844ee1d8c304b241944d8d615448e5e6bd94d7776ef98c27de41a86b2d",
+      "captured_at": "2026-12-27T13:50:17.021543+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview",
+      "sha256": "0d209c9892fa805c18af1c9344e632aac5f95559b44b6fefd0a6133818065e78",
+      "captured_at": "2026-12-27T13:50:17.129294+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-workspace-overview",
+      "sha256": "caf836672c2f5e3b26e51076c538cbdebe98a9d81a6369e62d8f287d3c75f310",
+      "captured_at": "2026-12-27T13:50:17.251797+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/prerequisites",
+      "sha256": "67b33a9cd09e7442208d3b01d626c0c4f8539506909bd2c6cf31fbac8d01b34e",
+      "captured_at": "2026-12-27T13:50:17.475405+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/private-link-security",
+      "sha256": "3558b9ee85163921b68dbbf4685e843761b3ef3abe1c9b4911eb742ae27b05ce",
+      "captured_at": "2026-12-27T13:50:17.648887+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/plan-at-scale-deployment",
+      "sha256": "b03a64e182755c7e3b36823c9c1a593e29d4b72365a6ce450cc8fbb6d075a620",
+      "captured_at": "2026-12-27T13:50:17.839659+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/hybrid/strategy",
+      "sha256": "e331183204c6288e60a3f7077a32f699086a7ca2e71994656c16f9e926d4419a",
+      "captured_at": "2026-12-27T13:50:18.119987+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/hybrid/arc-enabled-servers/eslz-identity-and-access-management",
+      "sha256": "2babfac460f0db846802d446712396f83654f07dc4f3ef9ba1285a3385dc3673",
+      "captured_at": "2026-12-27T13:50:18.366802+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/quick-enable-hybrid-vm",
+      "sha256": "033a27f6e0459b5fbf164e61eff19f2ee186baa86795decec9531579b1b25314",
+      "captured_at": "2026-12-27T13:50:18.525805+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/quick-onboard-linux",
+      "sha256": "0a0b10d57e13711805581f0be982714317039d82c2e8b6fb8ae887271a6800b8",
+      "captured_at": "2026-12-27T13:50:18.886853+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/error-reserved-resource-name",
+      "sha256": "a0a4ec2ac27b3daec746ac93aa344a1e14a2fbbb32c27e70786b935eca7b1d89",
+      "captured_at": "2026-12-27T13:50:19.347482+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/network-requirements",
+      "sha256": "939d13a01807ee9ed024d3aec3af19c1f6339b2fe68064c3aa79420d2ddcbb2b",
+      "captured_at": "2026-12-27T13:50:19.475637+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/arc-gateway",
+      "sha256": "612b00b6efcd59c171618841aac92dcc6446e47ee303a922805fd06428068655",
+      "captured_at": "2026-12-27T13:50:19.658374+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/onboard-service-principal",
+      "sha256": "22d371bf6a55f02f373827b9213cc9cd91f794f78b67add788c595c10476000e",
+      "captured_at": "2026-12-27T13:50:19.812570+00:00",
+      "depth": 2,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
     }
   ],
   "seen": [
@@ -44234,9 +44574,26 @@
     "https://learn.microsoft.com/en-us/azure/architecture/topics/high-performance-computing",
     "https://learn.microsoft.com/en-us/azure/architecture/virtual-desktop/virtual-desktop-get-started",
     "https://learn.microsoft.com/en-us/azure/architecture/virtual-machines/baseline-landing-zone",
+    "https://learn.microsoft.com/en-us/azure/automation/automation-runbook-execution",
+    "https://learn.microsoft.com/en-us/azure/automation/change-tracking/overview-monitoring-agent",
+    "https://learn.microsoft.com/en-us/azure/automation/extension-based-hybrid-runbook-worker-install",
     "https://learn.microsoft.com/en-us/azure/automation/overview",
+    "https://learn.microsoft.com/en-us/azure/azure-arc/choose-service",
+    "https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-overview",
+    "https://learn.microsoft.com/en-us/azure/azure-arc/servers/arc-gateway",
+    "https://learn.microsoft.com/en-us/azure/azure-arc/servers/deployment-options",
+    "https://learn.microsoft.com/en-us/azure/azure-arc/servers/essential-machine-management/enrollment",
     "https://learn.microsoft.com/en-us/azure/azure-arc/servers/learn/quick-enable-hybrid-vm",
+    "https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-vm-extensions",
+    "https://learn.microsoft.com/en-us/azure/azure-arc/servers/network-requirements",
+    "https://learn.microsoft.com/en-us/azure/azure-arc/servers/onboard-service-principal",
     "https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview",
+    "https://learn.microsoft.com/en-us/azure/azure-arc/servers/plan-at-scale-deployment",
+    "https://learn.microsoft.com/en-us/azure/azure-arc/servers/prerequisites",
+    "https://learn.microsoft.com/en-us/azure/azure-arc/servers/private-link-security",
+    "https://learn.microsoft.com/en-us/azure/azure-arc/servers/quick-enable-hybrid-vm",
+    "https://learn.microsoft.com/en-us/azure/azure-arc/servers/quick-onboard-linux",
+    "https://learn.microsoft.com/en-us/azure/azure-arc/servers/scenario-onboard-azure-sentinel",
     "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-premium-vnet",
     "https://learn.microsoft.com/en-us/azure/azure-compute-fleet/overview",
     "https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview",
@@ -44251,6 +44608,7 @@
     "https://learn.microsoft.com/en-us/azure/azure-managed-lustre/amlfs-overview",
     "https://learn.microsoft.com/en-us/azure/azure-managed-lustre/blob-integration",
     "https://learn.microsoft.com/en-us/azure/azure-managed-lustre/use-csi-driver-kubernetes",
+    "https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview",
     "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/activity-log",
     "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/platform-logs-overview",
     "https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/activity-log",
@@ -44259,9 +44617,11 @@
     "https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/overview",
     "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-retention-archive",
     "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-security",
+    "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-workspace-overview",
     "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-access",
     "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace",
     "https://learn.microsoft.com/en-us/azure/azure-monitor/overview",
+    "https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview",
     "https://learn.microsoft.com/en-us/azure/azure-netapp-files/azure-netapp-files-create-netapp-account",
     "https://learn.microsoft.com/en-us/azure/azure-netapp-files/azure-netapp-files-develop-with-rest-api",
     "https://learn.microsoft.com/en-us/azure/azure-netapp-files/azure-netapp-files-introduction",
@@ -44299,6 +44659,7 @@
     "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deploy-to-management-group",
     "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deploy-to-subscription",
     "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deploy-to-tenant",
+    "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/error-reserved-resource-name",
     "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview",
     "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/quickstart-create-templates-use-the-portal",
     "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/template-functions-deployment",
@@ -44342,6 +44703,8 @@
     "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/",
     "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-principles",
     "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/azure-vmware/dual-region-virtual-wan-global-reach",
+    "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/hybrid/arc-enabled-servers/eslz-identity-and-access-management",
+    "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/hybrid/strategy",
     "https://learn.microsoft.com/en-us/azure/cloud-shell/overview",
     "https://learn.microsoft.com/en-us/azure/cloud-shell/persisting-shell-storage",
     "https://learn.microsoft.com/en-us/azure/cloud-shell/quickstart",
@@ -44485,6 +44848,7 @@
     "https://learn.microsoft.com/en-us/azure/foundry/responsible-use-of-ai-overview",
     "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry",
     "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview",
+    "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview",
     "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
     "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deploy-if-not-exists",
     "https://learn.microsoft.com/en-us/azure/governance/policy/how-to/remediate-resources",
@@ -44704,6 +45068,7 @@
     "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-monitoring",
     "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview",
     "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-traffic-view-overview",
+    "https://learn.microsoft.com/en-us/azure/update-manager/overview",
     "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/flexible-virtual-machine-scale-sets-portal",
     "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview",
     "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/quick-create-portal",
@@ -47133,6 +47498,7 @@
     "https://learn.microsoft.com/en-us/microsoft-365/migration/migration-orchestrator-2-planning-prerequisites",
     "https://learn.microsoft.com/en-us/microsoft-365/migration/migration-orchestrator-3-tenant-config",
     "https://learn.microsoft.com/en-us/microsoft-365/migration/migration-orchestrator-8-faq",
+    "https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/microsoft-defender-endpoint",
     "https://learn.microsoft.com/en-us/microsoft-365/security/defender/microsoft-secure-score",
     "https://learn.microsoft.com/en-us/microsoft-365/security/mtp/whats-new",
     "https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/outbound-spam-policies-external-email-forwarding",
@@ -47715,6 +48081,7 @@
     "https://learn.microsoft.com/en-us/powershell/module/smbwitness",
     "https://learn.microsoft.com/en-us/powershell/module/smisconfig",
     "https://learn.microsoft.com/en-us/powershell/module/softwareinventorylogging",
+    "https://learn.microsoft.com/en-us/powershell/module/spfadmin/",
     "https://learn.microsoft.com/en-us/powershell/module/startlayout",
     "https://learn.microsoft.com/en-us/powershell/module/storage",
     "https://learn.microsoft.com/en-us/powershell/module/storageqos",
@@ -47728,6 +48095,7 @@
     "https://learn.microsoft.com/en-us/powershell/module/updateservices/",
     "https://learn.microsoft.com/en-us/powershell/module/useraccesslogging/",
     "https://learn.microsoft.com/en-us/powershell/module/vamt",
+    "https://learn.microsoft.com/en-us/powershell/module/virtualmachinemanager/",
     "https://learn.microsoft.com/en-us/powershell/module/vpnclient",
     "https://learn.microsoft.com/en-us/powershell/module/wdac",
     "https://learn.microsoft.com/en-us/powershell/module/wds",
@@ -48078,7 +48446,14 @@
     "https://learn.microsoft.com/en-us/system-center/sma/deploy",
     "https://learn.microsoft.com/en-us/system-center/sma/overview-of-service-management-automation",
     "https://learn.microsoft.com/en-us/system-center/sma/whats-new-in-sma",
+    "https://learn.microsoft.com/en-us/system-center/spf/",
+    "https://learn.microsoft.com/en-us/system-center/spf/overview",
+    "https://learn.microsoft.com/en-us/system-center/spf/plan-spf",
+    "https://learn.microsoft.com/en-us/system-center/spf/whats-new-in-spf",
+    "https://learn.microsoft.com/en-us/system-center/vmm/",
     "https://learn.microsoft.com/en-us/system-center/vmm/overview",
+    "https://learn.microsoft.com/en-us/system-center/vmm/plan-install",
+    "https://learn.microsoft.com/en-us/system-center/vmm/whats-new-in-vmm",
     "https://learn.microsoft.com/en-us/training/browse/",
     "https://learn.microsoft.com/en-us/training/educator-center/",
     "https://learn.microsoft.com/en-us/training/learn-community",
@@ -48105,6 +48480,7 @@
     "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/7-enable-cross-virtual-network-connectivity-peering",
     "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/8-exercise-connect-two-azure-virtual-networks-global",
     "https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/9-implement-virtual-network-traffic-routing",
+    "https://learn.microsoft.com/en-us/training/modules/manage-windows-10-through-co-management-by-using-system-center-configuration-manager/",
     "https://learn.microsoft.com/en-us/training/paths/azure-fundamentals-describe-azure-architecture-services/",
     "https://learn.microsoft.com/en-us/training/paths/power-pages-get-started",
     "https://learn.microsoft.com/en-us/training/paths/power-plat-fundamentals",
@@ -48997,150 +49373,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/system-center/vmm/whats-new-in-vmm",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/system-center/vmm/plan-install",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/powershell/module/virtualmachinemanager/",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/system-center/vmm/",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/system-center/spf/overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/system-center/spf/whats-new-in-spf",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/system-center/spf/plan-spf",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/powershell/module/spfadmin/",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/system-center/spf/",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/training/modules/manage-windows-10-through-co-management-by-using-system-center-configuration-manager/",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/deployment-options",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/choose-service",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/microsoft-defender-endpoint",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/scenario-onboard-azure-sentinel",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/automation/extension-based-hybrid-runbook-worker-install",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/automation/automation-runbook-execution",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/automation/change-tracking/overview-monitoring-agent",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/update-manager/overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/essential-machine-management/enrollment",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-vm-extensions",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-workspace-overview",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/prerequisites",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/private-link-security",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/plan-at-scale-deployment",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/hybrid/strategy",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/hybrid/arc-enabled-servers/eslz-identity-and-access-management",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/quick-enable-hybrid-vm",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/quick-onboard-linux",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/error-reserved-resource-name",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/network-requirements",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/arc-gateway",
-      "depth": 2
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/onboard-service-principal",
-      "depth": 2
-    },
     {
       "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/tutorial-assign-policy-portal",
       "depth": 2
@@ -58996,11 +59228,155 @@
     {
       "url": "https://learn.microsoft.com/en-us/system-center/vmm/system-requirements",
       "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/system-center/vmm/vm-convert-vmware",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/virtualmachinemanager/add-cloudresource",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/system-center/vmm/plan-ha-install",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/previous-versions/azure/windows-server-azure-pack/dn469332(v=technet.10)",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/system-center/spf/release-notes-spf",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/system-center/spf/system-requirements-spf",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/spfadmin/get-scspfconnectionstring",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/system-center/spf/deploy-spf",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/intune/device-enrollment/enroll-devices",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-release-notes",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/onboard-portal",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/resource-bridge/overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview/01-overview-concepts",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/azure-monitor-agent-deployment",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/automation/automation-windows-hrw-install",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/compliance/regulatory/gdpr-dsr-azure",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-change-tracking-inventory/overview-monitoring-agent",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/metrics/azure-monitor-workspace-manage",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-vm-extensions-portal",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/vm/monitor-vm",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-migration",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/insights/insights-overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/plan-evaluate-on-azure-virtual-machine",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/automation/how-to/private-link-security",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/hybrid-start-here",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/cloud-native/identity-access",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/linux/packages",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/troubleshooting/error-reserved-resource-name",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-agent-proxy-settings",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-local/deploy/deployment-azure-arc-gateway-overview",
+      "depth": 3
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/active-directory/develop/app-objects-and-service-principals",
+      "depth": 3
     }
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 4940,
+    "documents_total": 4976,
     "new_documents": 36,
     "quarantined": 0,
     "queued": 2500,
