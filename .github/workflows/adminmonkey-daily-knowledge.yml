@@ -1,5 +1,5 @@
 name: AdminMonkey continuous knowledge cycles (manual diagnostic)
-# Manual diagnostics only. Scheduled crawl, Academy evidence and MariaDB import are owned by the five-minute master workflow.
+# Manual diagnostics only. Scheduled crawl, Academy evidence and MariaDB import are owned by the daily master workflow.
 on:
   workflow_dispatch:
 permissions:
