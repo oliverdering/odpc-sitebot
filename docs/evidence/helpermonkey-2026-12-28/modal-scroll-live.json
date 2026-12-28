@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "device": "desktop",
+      "initialTop": {
+        "value": "0px",
+        "priority": ""
+      },
+      "status": "pass"
+    },
+    {
+      "device": "mobile",
+      "initialTop": {
+        "value": "0px",
+        "priority": ""
+      },
+      "status": "pass"
+    }
+  ],
+  "scope": "Real public page, synthetic browser input only."
+}

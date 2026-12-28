@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-28",
+  "source_sha": "85c43017b76337a5a15553f44ba84f0ab8a4f770",
+  "qa_sha": "9befac147056e97fab678f4cc1621f8d6348aa35",
+  "run": 52253356477,
+  "artifact": 18032587916,
+  "artifact_sha256": "6d53d1cb5786d17ba799f87396a94bf0fff20e42af8da7962028f32535cce130",
+  "live_version": "0.14.14",
+  "product_changes": 0,
+  "full_suite": {
+    "passed": 69,
+    "failed": 2
+  },
+  "task_scenarios": {
+    "individual_passed": 18,
+    "aggregate_passed": 2
+  },
+  "header_modal_passed": 2,
+  "endpoints_passed": 38,
+  "dialog_runtime_tests_passed": 76,
+  "release_guard_tests_passed": 19,
+  "unchanged_known_cause": "Mobile utility dock language selector intercepts floating Connector; blocks coupled scroll suite entry. Independent Header modal passes.",
+  "no_sftp_upload": true,
+  "layout_css_logos_unchanged": true
+}
