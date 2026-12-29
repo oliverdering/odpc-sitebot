@@ -2,7 +2,7 @@ import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:asser
 const app=fs.readFileSync(new URL('./app.js',import.meta.url),'utf8');
 const env={console,URL,document:{getElementById(id){return {value:({wage:27,fixed:4500,volume:1500,energy:.6,margin:10,uncertainty:20})[id]??0}}}};
 vm.createContext(env);
-vm.runInContext(app.slice(0,app.indexOf('function field('))+'\n globalThis.testing={makeDish,calculate,guestAssessment,quickPresets,quickMenus,makeQuickDish,quickRecipes};',env);
+vm.runInContext(app.slice(0,app.indexOf('function field('))+'\n globalThis.testing={makeDish,calculate,guestAssessment,quickPresets,quickMenus,makeQuickDish,quickRecipes,sameRestaurantWebsite,menuPrice};',env);
 const {makeDish,calculate}=env.testing;
 for(const name of ['Kürbis-Ingwer-Suppe','Maronensuppe','Schweineschnitzel mit Schmorzwiebeln','Zürcher Kalbsgeschnetzeltes','Semmelknödel in Champignon-Cognac-Sahnesauce','Kartoffelauflauf mit Brokkoli','Pils 0,3 l','Kaffee','Veganes Schnitzel','Putensteak','Veggie Burger','Wurstsalat']){const d=makeDish(name,18);assert.ok(d.ing.length,name);assert.ok(calculate(d)?.target>0,name);if(/Pils|Kaffee/.test(name))assert.equal(d.vat,19);else assert.equal(d.vat,7);if(/Veggie|Vegan/i.test(name))assert.ok(!d.ing.some(i=>/schwein|rind|kalb/i.test(i.name)));console.log(name,calculate(d).target.toFixed(2),d.vat)}
 assert.equal(makeDish('Rinderbraten in Rotwein',20).vat,7);
@@ -46,7 +46,7 @@ env.document.getElementById=id=>{
  if(!controls.has(id))controls.set(id,elem());
  return controls.get(id);
 };
-vm.runInContext(app.slice(app.indexOf('function metric('),app.indexOf('function renderStats('))+'\ninitQuick();globalThis.quickQA={quickBeginRestaurant,quickIngestMenu,quickOwnPrice,quickCoords,quickMapOptions,quickSnapshotMenu,quickDECenter,quickClusterRows};',env);
+vm.runInContext(app.slice(app.indexOf('function metric('),app.indexOf('function renderStats('))+'\ninitQuick();globalThis.quickQA={quickBeginRestaurant,quickIngestMenu,quickOwnPrice,quickCoords,quickMapOptions,quickSnapshotMenu,quickDECenter,quickClusterRows,quickLocalMenu};',env);
 const ctrl=id=>controls.get(id), flow=env.quickQA;
 const expectEmpty=()=>{assert.equal(ctrl('quickPrice').value,'');assert.equal(ctrl('quickPrice').placeholder,'Preis eingeben');assert.doesNotMatch(ctrl('quickOverview').innerHTML,/guest-grade (orange|green|red)/)};
 const choose=value=>{ctrl('quickDish').value=value;ctrl('quickDish').onchange()};
@@ -82,7 +82,19 @@ assert.match(html,/id="quickCheck" data-guest/);assert.match(app,/data-business 
 
 const roleEls=new Map(),modeButtons=['guest','business'].map(mode=>({dataset:{mode},classList:{toggle(_,value){this.active=value}},setAttribute(k,v){this[k]=v}}));
 const oldDoc=env.document;const roleDocument={body:{dataset:{}},getElementById(id){if(!roleEls.has(id))roleEls.set(id,{textContent:'',checked:false,open:false});return roleEls.get(id)},querySelectorAll(){return modeButtons}};
-env.document=roleDocument;env.window={location:{href:'https://odpc.de/tellerfair/?v=20261229-14'},history:{replaceState(_,__,url){env.window.location.href=String(url)}}};env.update=()=>{};
+env.document=roleDocument;env.window={location:{href:'https://odpc.de/tellerfair/?v=20261229-15'},history:{replaceState(_,__,url){env.window.location.href=String(url)}}};env.update=()=>{};
 vm.runInContext(app.slice(app.indexOf('let businessStrict=false;'),app.indexOf("$('location').oninput="))+'\nglobalThis.roleQA={setMode,chooseMode,modeFromURL};',env);
-const role=env.roleQA;role.setMode('guest');assert.equal(roleDocument.body.dataset.perspective,'guest');assert.equal(modeButtons[0]['aria-pressed'],'true');role.chooseMode('business');assert.equal(roleDocument.body.dataset.perspective,'business');assert.equal(roleEls.get('assumptions').open,true);assert.equal(modeButtons[1]['aria-pressed'],'true');assert.equal(role.modeFromURL(env.window.location.href),'business');roleEls.get('strictFresh').checked=true;role.chooseMode('guest');assert.equal(roleDocument.body.dataset.perspective,'guest');assert.equal(roleEls.get('strictFresh').checked,false);role.chooseMode('business');assert.equal(roleEls.get('strictFresh').checked,true);assert.equal(role.modeFromURL('https://odpc.de/tellerfair/'),'guest');assert.match(env.window.location.href,/v=20261229-14/);env.document=oldDoc;
+const role=env.roleQA;role.setMode('guest');assert.equal(roleDocument.body.dataset.perspective,'guest');assert.equal(modeButtons[0]['aria-pressed'],'true');role.chooseMode('business');assert.equal(roleDocument.body.dataset.perspective,'business');assert.equal(roleEls.get('assumptions').open,true);assert.equal(modeButtons[1]['aria-pressed'],'true');assert.equal(role.modeFromURL(env.window.location.href),'business');roleEls.get('strictFresh').checked=true;role.chooseMode('guest');assert.equal(roleDocument.body.dataset.perspective,'guest');assert.equal(roleEls.get('strictFresh').checked,false);role.chooseMode('business');assert.equal(roleEls.get('strictFresh').checked,true);assert.equal(role.modeFromURL('https://odpc.de/tellerfair/'),'guest');assert.match(env.window.location.href,/v=20261229-15/);env.document=oldDoc;
 console.log('PASS: prominent role selector, separate guest/business views, direct URL, switched strict-mode state');
+
+
+const {sameRestaurantWebsite,menuPrice}=env.testing;
+assert.equal(sameRestaurantWebsite({website:'https://www.restaurant-a.de/'},'https://restaurant-a.de/menue'),true);
+assert.equal(sameRestaurantWebsite({website:'https://restaurant-a.de/'},'https://restaurant-b.de/menue'),false);
+assert.equal(sameRestaurantWebsite({website:'https://facebook.com/restaurant-a'},'https://facebook.com/restaurant-b'),false);
+assert.equal(makeDish('Unbekannte Spezialität',20).ing.length,0);
+for(const v of ['19,90','19.90','19'])assert.ok(menuPrice(v)>0);
+for(const v of ['','-1','1e3','0x20','0','19,999','Infinity'])assert.ok(Number.isNaN(menuPrice(v)),v);
+flow.quickBeginRestaurant(dynamic[1]);flow.quickLocalMenu([makeDish('Pizza Salami',12.5)]);assert.equal(ctrl('quickActiveRestaurant').textContent,'Eigene Speisekarte');expectEmpty();choose('i0');assert.equal(ctrl('quickPrice').value,'12,50');assert.doesNotMatch(ctrl('quickOverview').innerHTML,/historischem Kartenpreis/);
+flow.quickLocalMenu([makeDish('Unbekannte Spezialität',20)]);choose('i0');assert.equal(ctrl('quickFallback').hidden,false);ctrl('quickFallbackDish').value='Pizza Salami';ctrl('quickFallbackDish').onchange();assert.equal(ctrl('quickPrice').value,'20,00');assert.match(ctrl('quickOverview').innerHTML,/Vergleichsgericht: Pizza Salami/);
+console.log('PASS: independent menu identity, safe price input, explicit comparison for unknown dishes');
