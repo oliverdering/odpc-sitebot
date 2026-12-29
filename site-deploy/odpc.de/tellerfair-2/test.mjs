@@ -13,3 +13,6 @@ vm.runInContext(searchCode+'\nglobalThis.searchQA={rankRestaurants,mapsName,isGo
 const q=env.searchQA;assert.equal(q.rankRestaurants([{name:'Café Tante Lenchen',city:'Lahnstein',website:'https://tante-lenchen.odpc.de/'}],'Tante Lenchen','Koblenz')[0].name,'Café Tante Lenchen');
 assert.equal(q.mapsName('https://www.google.com/maps/place/Caf%C3%A9+Tante+Lenchen/@50.3,7.6,15z'),'Café Tante Lenchen');
 assert.ok(q.isGoogleLink('https://maps.app.goo.gl/abc'));assert.ok(!q.isGoogleLink('https://google.com.evil.example/maps'));console.log('PASS: restaurant search and Google Maps URL parsing');
+
+const nearbyCode=app.slice(app.indexOf('function distanceKm('),app.indexOf('function showRestaurants('));vm.runInContext(nearbyCode+'\nglobalThis.nearbyQA={placeCenter,nearbyRows,distanceKm};',env);
+const n=env.nearbyQA;const data={places:[['Polch',50.3,7.3,'town']],restaurants:[{name:'A',city:'Polch',postcode:'56751',coords:[50.3,7.3]},{name:'B',coords:[50.31,7.3]},{name:'C',coords:[51,7.3]}]};assert.equal(n.placeCenter(data,'56751 Polch')[0],50.3);assert.equal(n.nearbyRows(data.restaurants,[50.3,7.3],5).length,2);assert.ok(n.distanceKm([50.3,7.3],[50.31,7.3])>1);console.log('PASS: location radius and restaurant distance');

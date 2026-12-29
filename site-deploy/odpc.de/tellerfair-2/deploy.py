@@ -13,13 +13,17 @@ def get(path):
 def api(url):
     return json.loads(get('inspect.php?'+urllib.parse.urlencode({'kind':'menu','url':url})))
 def qa():
-    assert b'app.js?v=20261229-4' in get('?qa='+str(time.time_ns()))
-    assert b'function startMenuSearch' in get('app.js?v=20261229-4')
-    assert b'function makeDish' in get('app.js?v=20261229-4')
-    directory=json.loads(get('restaurants.json?v=20261229-4'))
+    assert b'app.js?v=20261229-5' in get('?qa='+str(time.time_ns()))
+    assert b'function startMenuSearch' in get('app.js?v=20261229-5')
+    assert b'function makeDish' in get('app.js?v=20261229-5')
+    directory=json.loads(get('restaurants.json?v=20261229-5'))
     assert len(directory['restaurants'])>1000 and sum(bool(r['website']) for r in directory['restaurants'])>100
     assert any('Tante Lenchen' in r['name'] and 'tante-lenchen.odpc.de' in r['website'] for r in directory['restaurants'])
-    print('PASS: restaurant directory',len(directory['restaurants']),flush=True)
+    assert len(directory['places'])>100 and sum(bool(r.get('coords')) for r in directory['restaurants'])>1000
+    assert any(p[0]=='Polch' for p in directory['places'])
+    page=get('?qa='+str(time.time_ns()))
+    assert b'data-perspective="guest"' in page and b'id="nearbyRestaurants"' in page and b'data-business class="textlink"' in page
+    print('PASS: restaurant directory, regional coordinates and guest/business separation',len(directory['restaurants']),flush=True)
     a=api('https://tante-lenchen.odpc.de/')
     assert any('speisekarte' in l['url'] for l in a['links']),a.get('error')
     b=api('https://tante-lenchen.odpc.de/speisekarte/')

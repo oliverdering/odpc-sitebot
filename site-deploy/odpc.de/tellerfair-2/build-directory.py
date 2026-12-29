@@ -36,10 +36,12 @@ for r in h.rest:
         a,b=r['coords'];i,j=int(a*10),int(b*10);near=[x for di in range(-1,2) for dj in range(-1,2) for x in grid.get((i+di,j+dj),[])];
         if near:
             x=min(near,key=lambda x:(x[1]-a)**2+((x[2]-b)*.65)**2);r['city']=x[0];r['approxCity']=True
-    r.pop('coords',None)
+    if r['coords']:r['coords']=[round(x,5) for x in r['coords']] 
 # Verified first-party website takes precedence over missing/stale OSM links.
-seed={'name':'Café Tante Lenchen','city':'Lahnstein','postcode':'','address':'','website':'https://tante-lenchen.odpc.de/','menu':'https://tante-lenchen.odpc.de/speisekarte/','category':'cafe','source':'Restaurantwebsite'}
+seed={'name':'Café Tante Lenchen','city':'Lahnstein','postcode':'','address':'','website':'https://tante-lenchen.odpc.de/','menu':'https://tante-lenchen.odpc.de/speisekarte/','category':'cafe','source':'Restaurantwebsite','coords':None}
+matching=next((r for r in h.rest if 'tante lenchen' in r['name'].lower() and 'lahnstein' in r['city'].lower()),None)
+if matching:seed.update({k:matching.get(k) for k in ('coords','postcode','address')})
 rest=[seed]+[r for r in h.rest if not ('tante lenchen' in r['name'].lower() and 'lahnstein' in r['city'].lower())]
 assert len(rest)>1000, len(rest)
-(HERE/'restaurants.json').write_text(json.dumps({'region':'Rheinland-Pfalz','date':str(datetime.date.today()),'restaurants':rest},ensure_ascii=False,separators=(',',':')))
+(HERE/'restaurants.json').write_text(json.dumps({'region':'Rheinland-Pfalz','licence':'ODbL – © OpenStreetMap contributors; https://www.openstreetmap.org/copyright','date':str(datetime.date.today()),'places':[[x[0],round(x[1],5),round(x[2],5),x[3]] for x in h.places],'restaurants':rest},ensure_ascii=False,separators=(',',':')))
 print('PASS: regional restaurant directory',len(rest),'entries with website',sum(bool(r['website']) for r in rest))
