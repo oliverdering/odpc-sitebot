@@ -15,7 +15,7 @@ function safeUrl(string $s): string {
     if(!$p || ($p['scheme']??'')!=='https' || isset($p['user']) || isset($p['pass']) || isset($p['port']) ||
        !preg_match('/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]{1,61}$/D',$host) ||
        preg_match('/\.(local|localhost|internal|test|invalid|example|home|lan|onion)$/i',$host) ||
-       preg_match('/(^|\.)(odpc\.de|chatgpt\.site|chatgpt-team\.site|openai\.com)$/i',$host)) throw new RuntimeException('Nur öffentliche HTTPS-Webseiten ohne Zugangsdaten sind zulässig.');
+       ($host!=='tante-lenchen.odpc.de' && preg_match('/(^|\.)(odpc\.de|chatgpt\.site|chatgpt-team\.site|openai\.com)$/i',$host))) throw new RuntimeException('Nur öffentliche HTTPS-Webseiten ohne Zugangsdaten sind zulässig.');
     return explode('#',$s,2)[0];
 }
 function publicIp(string $ip): bool {
