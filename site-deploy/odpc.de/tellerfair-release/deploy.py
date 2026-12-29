@@ -1,4 +1,4 @@
-"""Deploy only the new TellerFair directory; no WordPress files are touched."""
+"""Deploy TellerFair with staged verification and rollback; no WordPress files are touched."""
 import base64, hashlib, hmac, io, json, os, re, stat, time, urllib.parse, zipfile
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -58,7 +58,6 @@ def verify():
     assert 'text' in data and ('€' in data['text'] or 'EUR' in data['text']), 'Live menu lookup returned no prices'
     print('PASS: live menu fetch, native assets, logo, OCR, privacy, '+URL,flush=True)
 def main():
-    check_absent()
     assets=prepare()
     tr=paramiko.Transport(('home119567219.1and1-data.host',22));tr.start_client(timeout=25)
     try:
@@ -69,12 +68,19 @@ def main():
         try:
             for path in ('wp-admin','wp-content','wp-includes'):
                 if not stat.S_ISDIR(sftp.stat(ROOT+'/'+path).st_mode):raise RuntimeError('Invalid WordPress root')
-            for path in (TARGET,STAGE):
+            backup=ROOT+'/tellerfair-backup-'+os.environ.get('GITHUB_RUN_ID',str(time.time_ns()))
+            existing=False
+            try:
+                existing=stat.S_ISDIR(sftp.lstat(TARGET).st_mode)
+                if not existing:raise RuntimeError('Target is not a real directory')
+            except FileNotFoundError:pass
+            for path in (STAGE,backup):
                 try:sftp.lstat(path)
                 except FileNotFoundError:pass
                 else:raise RuntimeError('Target exists; refusing overwrite')
             sftp.mkdir(STAGE,0o755)
             active=STAGE
+            backed_up=False
             try:
                 dirs=set()
                 for path,data in sorted(assets.items()):
@@ -86,6 +92,8 @@ def main():
                     sftp.chmod(remote,0o644)
                     with sftp.open(remote,'rb') as f:
                         if hashlib.sha256(f.read()).digest()!=hashlib.sha256(data).digest():raise RuntimeError('Upload checksum mismatch: '+path)
+                if existing:
+                    sftp.rename(TARGET,backup);backed_up=True
                 sftp.rename(STAGE,TARGET);active=TARGET
                 print('Published native directory, checking public endpoint',flush=True)
                 for attempt in range(3):
@@ -95,8 +103,10 @@ def main():
                         if attempt==2:raise
                         time.sleep(4)
             except Exception:
-                # only this job's new directory is removed; nothing pre-existing is altered.
-                remove_tree(sftp,active)
+                try:
+                    remove_tree(sftp,active)
+                finally:
+                    if backed_up:sftp.rename(backup,TARGET)
                 raise
         finally:sftp.close()
     finally:tr.close()
