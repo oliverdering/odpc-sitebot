@@ -23,6 +23,7 @@ jobs:
       - name: Validate code and model calculations
         run: |
           php -l site-deploy/odpc.de/tellerfair-2/inspect.php
+          php -r 'define("TELLERFAIR_UNIT_TEST",true); require "site-deploy/odpc.de/tellerfair-2/inspect.php"; foreach (["127.0.0.1","10.0.0.1","192.168.1.1","192.0.2.1","198.51.100.1","203.0.113.1","169.254.169.254","100.64.0.1"] as $ip) if(publicIp($ip)) exit(2); if(!publicIp("192.0.78.12")) exit(3); echo "PASS: SSRF IP range tests\n";' 
           node --check site-deploy/odpc.de/tellerfair-2/app.js
           node site-deploy/odpc.de/tellerfair-2/test.mjs
           python -m py_compile site-deploy/odpc.de/tellerfair-2/deploy.py

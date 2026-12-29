@@ -9,7 +9,10 @@ ROOT='/clickandbuilds/Dering/tellerfair'
 URL='https://odpc.de/tellerfair/'
 FILES=('inspect.php','app.js','index.html')
 def get(path):
-    with urlopen(Request(URL+path,headers={'User-Agent':'TellerFair-release-QA','Cache-Control':'no-cache'}),timeout=30) as r:return r.read()
+    try:
+        with urlopen(Request(URL+path,headers={'User-Agent':'TellerFair-release-QA','Cache-Control':'no-cache'}),timeout=35) as r:return r.read()
+    except HTTPError as e:
+        print('HTTP',e.code,e.read(300).decode('utf-8','replace'),flush=True);raise
 def api(url):
     return json.loads(get('inspect.php?'+urllib.parse.urlencode({'kind':'menu','url':url})))
 def qa():

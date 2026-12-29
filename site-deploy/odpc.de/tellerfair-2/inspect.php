@@ -29,7 +29,7 @@ function safeUrl(string $s): string {
 function publicIp(string $ip): bool {
     if(!filter_var($ip,FILTER_VALIDATE_IP,FILTER_FLAG_IPV4|FILTER_FLAG_NO_PRIV_RANGE|FILTER_FLAG_NO_RES_RANGE)) return false;
     [$a,$b,$c,$d]=array_map('intval',explode('.',$ip));
-    return $a>0 && $a<224 && $a!==127 && !($a===100&&$b>=64&&$b<=127) && !($a===192&&in_array($b,[0,88,168],true)) && !($a===198&&in_array($b,[18,19,51],true)) && !($a===203&&$b===0) && !($a===169&&$b===254);
+    return $a>0 && $a<224 && $a!==127 && !($a===100&&$b>=64&&$b<=127) && !($a===192&&(($b===0&&in_array($c,[0,2],true))||($b===88&&$c===99)||$b===168)) && !($a===198&&(in_array($b,[18,19],true)||($b===51&&$c===100))) && !($a===203&&$b===0&&$c===113) && !($a===169&&$b===254);
 }
 function absoluteUrl(string $link,string $base): string {
     $link=trim(html_entity_decode($link,ENT_QUOTES|ENT_HTML5,'UTF-8'));
@@ -127,6 +127,7 @@ function extractData(string $html,string $base): array {
     $lines=[];foreach(preg_split('/\n+/',$html) as $line){$line=trim(preg_replace('/\s+/u',' ',$line)??'');if($line!=='')$lines[]=$line;}
     return ['text'=>implode("\n",$menu)."\n".mb_substr(implode("\n",$lines),0,45000),'links'=>$links,'offers'=>$offers];
 }
+if(defined('TELLERFAIR_UNIT_TEST'))return;
 try {
     if(($_SERVER['REQUEST_METHOD']??'GET')!=='GET')respond(['error'=>'Nur GET.'],405);
     // Shared rate limit; fail closed if lock unavailable. No visitor identifiers stored.
