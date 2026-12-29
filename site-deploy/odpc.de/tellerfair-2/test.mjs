@@ -24,3 +24,38 @@ assert.equal(p.parseText('paniert, mit Paprikasauce 31 | HAMBURGER 17,90€',tru
 const {guestAssessment,quickPresets}=env.testing;
 for(const name of quickPresets){let d=makeDish(name,NaN),c=calculate(d);assert.ok(c?.target>0,name);assert.equal(guestAssessment(d,c).key,'gray');d.price=c.low-.01;assert.equal(guestAssessment(d,c).key,'green');d.price=c.target;assert.equal(guestAssessment(d,c).key,'orange');d.price=c.high+.01;assert.equal(guestAssessment(d,c).key,'red');console.log('QUICK',name,c.target.toFixed(2))}
 assert.ok(makeDish('Pizza Salami',12).ing.some(i=>i.name==='Salami'));assert.ok(!makeDish('Pizza Margherita',12).ing.some(i=>i.name==='Salami'));console.log('PASS: all 16 quick dishes and price traffic-light boundaries');
+
+
+// Regression: a price belongs to the selected dish, not the next dish.
+// Persist mock controls so the actual event handlers and rendered verdict are exercised.
+const controls=new Map();
+const realLookup=env.document.getElementById;
+env.document.getElementById=id=>{
+  if(!id.startsWith('quick'))return realLookup(id);
+  if(!controls.has(id))controls.set(id,{value:id==='quickDish'?'Schnitzel mit Pommes und Salat':'',hidden:true,innerHTML:'',focus(){}});
+  return controls.get(id);
+};
+vm.runInContext(app.slice(app.indexOf('function metric('),app.indexOf('function renderStats('))+'\ninitQuick()',env);
+const ctrl=id=>controls.get(id);
+const expectBlank=()=>{
+  assert.equal(ctrl('quickPrice').value,'');
+  assert.equal(ctrl('quickExampleNote').hidden,true);
+  assert.match(ctrl('quickOverview').innerHTML,/Noch nicht bewertbar/);
+  assert.match(ctrl('quickOverview').innerHTML,/guest-grade gray/);
+};
+expectBlank();
+ctrl('quickExample').onclick();
+assert.equal(ctrl('quickPrice').value,'19,90');
+assert.equal(ctrl('quickExampleNote').hidden,false);
+ctrl('quickDish').value='Pizza Salami';
+ctrl('quickDish').onchange();
+expectBlank();
+assert.match(ctrl('quickOverview').innerHTML,/14,55/);
+ctrl('quickPrice').value='12,90';
+ctrl('quickPrice').oninput();
+assert.doesNotMatch(ctrl('quickOverview').innerHTML,/Noch nicht bewertbar/);
+assert.equal(ctrl('quickExampleNote').hidden,true);
+ctrl('quickDish').value='Spaghetti Bolognese';
+ctrl('quickDish').onchange();
+expectBlank();
+console.log('PASS: example and manually entered prices reset on dish change');
