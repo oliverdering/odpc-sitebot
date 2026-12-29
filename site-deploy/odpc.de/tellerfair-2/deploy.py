@@ -16,15 +16,15 @@ def get(path):
 def api(url):
     return json.loads(get('inspect.php?'+urllib.parse.urlencode({'kind':'menu','url':url})))
 def qa():
-    assert b'app.js?v=20261229-12' in get('?qa='+str(time.time_ns()))
-    assert b'function startMenuSearch' in get('app.js?v=20261229-12')
-    assert b'function guestAssessment' in get('app.js?v=20261229-12')
-    assert b'const quickMenus=' in get('app.js?v=20261229-12')
-    assert b'function quickOpenMap' in get('app.js?v=20261229-12')
+    assert b'app.js?v=20261229-13' in get('?qa='+str(time.time_ns()))
+    assert b'function startMenuSearch' in get('app.js?v=20261229-13')
+    assert b'function guestAssessment' in get('app.js?v=20261229-13')
+    assert b'const quickMenus=' in get('app.js?v=20261229-13')
+    assert b'function quickOpenMap' in get('app.js?v=20261229-13')
     assert b'OpenStreetMap' in get('datenschutz.html')
-    assert hashlib.sha256(get('locations-de.json.gz?v=20261229-12')).digest()==hashlib.sha256((HERE/'locations-de.json.gz').read_bytes()).digest()
-    assert hashlib.sha256(get('app.js?v=20261229-12')).digest()==hashlib.sha256((HERE/'app.js').read_bytes()).digest()
-    directory=json.loads(get('restaurants.json?v=20261229-12'))
+    assert hashlib.sha256(get('locations-de.json.gz?v=20261229-13')).digest()==hashlib.sha256((HERE/'locations-de.json.gz').read_bytes()).digest()
+    assert hashlib.sha256(get('app.js?v=20261229-13')).digest()==hashlib.sha256((HERE/'app.js').read_bytes()).digest()
+    directory=json.loads(get('restaurants.json?v=20261229-13'))
     assert len(directory['restaurants'])>1000 and sum(bool(r['website']) for r in directory['restaurants'])>100
     assert any('Tante Lenchen' in r['name'] and 'tante-lenchen.odpc.de' in r['website'] for r in directory['restaurants'])
     assert len(directory['places'])>100 and sum(bool(r.get('coords')) for r in directory['restaurants'])>1000

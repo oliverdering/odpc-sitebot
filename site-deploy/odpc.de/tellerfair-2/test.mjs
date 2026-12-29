@@ -46,13 +46,13 @@ env.document.getElementById=id=>{
  if(!controls.has(id))controls.set(id,elem());
  return controls.get(id);
 };
-vm.runInContext(app.slice(app.indexOf('function metric('),app.indexOf('function renderStats('))+'\ninitQuick();globalThis.quickQA={quickBeginRestaurant,quickIngestMenu,quickOwnPrice,quickCoords,quickMapOptions,quickSnapshotMenu,quickDECenter};',env);
+vm.runInContext(app.slice(app.indexOf('function metric('),app.indexOf('function renderStats('))+'\ninitQuick();globalThis.quickQA={quickBeginRestaurant,quickIngestMenu,quickOwnPrice,quickCoords,quickMapOptions,quickSnapshotMenu,quickDECenter,quickClusterRows};',env);
 const ctrl=id=>controls.get(id), flow=env.quickQA;
 const expectEmpty=()=>{assert.equal(ctrl('quickPrice').value,'');assert.equal(ctrl('quickPrice').placeholder,'Preis eingeben');assert.doesNotMatch(ctrl('quickOverview').innerHTML,/guest-grade (orange|green|red)/)};
 const choose=value=>{ctrl('quickDish').value=value;ctrl('quickDish').onchange()};
 assert.doesNotMatch(ctrl('quickMenu').innerHTML,/El Toro|Dalmacija/);
 choose('Schnitzel Wiener Art mit Pommes und Salat');ctrl('quickPrice').value='19,90';ctrl('quickPrice').oninput();choose('Pizza Salami');expectEmpty();assert.doesNotMatch(ctrl('quickOverview').innerHTML,/19,90/);
-const dynamic=[{name:'El Toro',city:'Polch',coords:[50.3,7.3]},{name:'Dalmacija',city:'Polch',coords:[50.3,7.31]},{name:'Testrestaurant',city:'Mayen',coords:[50.32,7.22]}];flow.quickMapOptions(dynamic);assert.match(ctrl('quickMenu').innerHTML,/El Toro/);assert.match(ctrl('quickMenu').innerHTML,/Testrestaurant/);assert.doesNotMatch(ctrl('quickMenu').innerHTML,/Leev Marie/);assert.match(ctrl('quickMapCount').textContent,/3 genaue Kartenpins/);
+const dynamic=[{name:'El Toro',city:'Polch',coords:[50.3,7.3]},{name:'Dalmacija',city:'Polch',coords:[50.3,7.31]},{name:'Testrestaurant',city:'Mayen',coords:[50.32,7.22]}];flow.quickMapOptions(dynamic);assert.match(ctrl('quickMenu').innerHTML,/El Toro/);assert.match(ctrl('quickMenu').innerHTML,/Testrestaurant/);assert.doesNotMatch(ctrl('quickMenu').innerHTML,/Leev Marie/);assert.match(ctrl('quickMapCount').textContent,/3 genaue Restaurantstandorte/);
 flow.quickBeginRestaurant(dynamic[0]);expectEmpty();choose('m2');assert.equal(ctrl('quickPrice').value,'8,50');choose('m1');assert.equal(ctrl('quickPrice').value,'22,00');assert.match(ctrl('quickBreakdown').innerHTML,/Rumpsteak 200 g/);
 flow.quickBeginRestaurant(dynamic[1]);expectEmpty();choose('m3');assert.equal(ctrl('quickPrice').value,'34,50');assert.match(ctrl('quickPriceNote').textContent,/heutige Gültigkeit nicht bestätigt/);assert.match(ctrl('quickOverview').innerHTML,/historischem Kartenpreis/);assert.match(ctrl('quickBreakdown').innerHTML,/Rumpsteak 320 g/);
 ctrl('quickPrice').value='36,00';ctrl('quickPrice').oninput();assert.doesNotMatch(ctrl('quickOverview').innerHTML,/historischem Kartenpreis/);
@@ -63,6 +63,7 @@ flow.quickIngestMenu([makeDish('Pizza Salami',11),makeDish('Schnitzel mit Pommes
 assert.deepEqual(Array.from(flow.quickCoords('https://www.google.com/maps/place/X/@50.298,7.31,15z')), [50.298,7.31]);
 assert.deepEqual(Array.from(flow.quickCoords('https://www.google.com/maps/place/X/data=!3d50.3!4d7.32')), [50.3,7.32]);
 assert.equal(flow.quickCoords('https://www.google.com/maps/place/X'),null);
+let cluster=flow.quickClusterRows([{name:'A',coords:[0,0]},{name:'B',coords:[0,20]},{name:'C',coords:[0,100]},{name:'Approx',coords:[0,0],approxCity:true}],p=>({x:p[1],y:p[0]}));assert.equal(cluster.length,2);assert.equal(cluster[0].length,2);assert.ok(cluster[0].some(r=>r.name==='A')&&cluster[0].some(r=>r.name==='B'));assert.ok(!cluster.flat().some(r=>r.name==='Approx'));
 assert.deepEqual(Array.from(flow.quickDECenter([['10115','Berlin','Land Berlin',52.5323,13.3846]],'10115 Berlin')),[52.5323,13.3846]);assert.equal(flow.quickDECenter([['12345','Neustadt','A',50,7],['23456','Neustadt','B',53,11]],'Neustadt'),null);
 flow.quickOwnPrice();expectEmpty();choose('Pizza Salami');expectEmpty();
 console.log('PASS: dynamic restaurant choices, actual price transfers, historical price comparison, parsed menus, Google Maps coordinates, no stale prices');

@@ -633,11 +633,11 @@ function quickBeginRestaurant(r){
  else info.textContent='Speisekarte für das ausgewählte Restaurant wird gesucht.';
  $('quickImportInfo').textContent=quickRows.length?quickRows.length+' belegte Kartenpositionen sofort verfügbar. Vollständige Karte wird gesucht.':'Warte auf lesbare Preispositionen. Bei Bedarf Website oder Menüdatei angeben.';
  $('quickFullMenu').hidden=!(r.menu||r.website);quickShowRows();
- const m=quickMapRows.findIndex(x=>quickKey(x)===quickKey(r));if(m>=0)$('quickMenu').value=String(m);
+ quickMapOptions(quickMapRows);
 }
 function quickIngestMenu(found,source,note='',partial=false){
  if(!found.length)return;
- if(!quickContext){const name=source?new URL(source).hostname:'Eigene Speisekarte';quickContext={restaurant:{name},snapshot:null};$('quickActiveRestaurant').textContent=name;$('quickMenu').value=''}
+ if(!quickContext){const name=source?new URL(source).hostname:'Eigene Speisekarte';quickContext={restaurant:{name},snapshot:null};$('quickActiveRestaurant').textContent=name;quickMapOptions(quickMapRows)}
  const snap=quickContext.snapshot,historic=!!snap?.historic||/Sommerkarte|Sommer 2026|Gültigkeit.*nicht bestätigt|historisch/i.test(note);
  const original=quickRows.filter(x=>x.id.startsWith('m')),seen=new Set(original.map(r=>normalizeSearch(r.name)+'|'+r.price));let incoming=[];
  for(const d of found){if(!validNumber(d.price,.01))continue;let key=normalizeSearch(d.name)+'|'+d.price;if(seen.has(key))continue;seen.add(key);incoming.push({id:'i'+incoming.length,name:d.name,price:d.price,dish:d,source,kind:'Automatisch erkannte Karte',historic,online:!!snap?.online,imported:true})}
@@ -655,7 +655,7 @@ function quickMapOptions(rows){
  select.innerHTML='<option value="">Eigenen Preis prüfen (ohne Restaurant)</option>'+quickMapRows.map((r,i)=>'<option value="'+i+'">'+esc(r.name+(r.city?' · '+r.city:'')+(r.approxCity?' (Ort, Pin ungefähr)':''))+'</option>').join('');
  let i=current?quickMapRows.findIndex(r=>quickKey(r)===quickKey(current)):-1;
  if(i>=0)select.value=String(i);else if(current){const o=document.createElement('option');o.value='selected';o.textContent=current.name+' (ausgewählt)';select.append(o);select.value='selected'}else select.value='';
- $('quickMapCount').textContent=rows.length+' Gastronomiebetriebe'+(rows.length>120?' · 120 nächste angezeigt':'')+' · '+quickMapRows.filter(r=>Array.isArray(r.coords)&&!r.approxCity).length+' genaue Kartenpins. Ungefähre Standorte nur in der Liste.';
+ $('quickMapCount').textContent=rows.length+' Gastronomiebetriebe'+(rows.length>120?' · 120 nächste angezeigt':'')+' · '+quickMapRows.filter(r=>Array.isArray(r.coords)&&!r.approxCity).length+' genaue Restaurantstandorte (nahe Orte gruppiert). Ungefähre Standorte nur in der Liste.';
 }
 function quickLoadLeaflet(){
  if(window.L)return Promise.resolve(window.L);
@@ -665,11 +665,29 @@ function quickLoadLeaflet(){
  }).catch(e=>{quickLeafletPromise=null;throw e});return quickLeafletPromise;
 }
 function quickChooseRestaurant(r){if(!r)return;if(menuBusy||busy){$('quickImportInfo').textContent='Eine Speisekarte wird gerade gelesen. Bitte kurz warten.';return}selectRestaurant(r,true)}
+function quickClusterRows(rows,project){
+ const points=rows.filter(r=>Array.isArray(r.coords)&&!r.approxCity).map(r=>({r,p:project(r.coords)}));
+ const parents=points.map((_,i)=>i);
+ const root=i=>{while(parents[i]!==i){parents[i]=parents[parents[i]];i=parents[i]}return i};
+ for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++)if(Math.hypot(points[i].p.x-points[j].p.x,points[i].p.y-points[j].p.y)<38){parents[root(i)]=root(j)}
+ const groups=new Map();points.forEach((v,i)=>{const k=root(i);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(v.r)});
+ return [...groups.values()];
+}
 function quickRenderPins(center,rows){
  quickMapOptions(rows);
  if(!quickMap||!quickLayer)return;
  quickLayer.clearLayers();
- for(const r of quickMapRows){if(!Array.isArray(r.coords)||r.approxCity)continue;const pin=window.L.marker(r.coords,{icon:window.L.divIcon({className:'tf-map-pin',html:'<span>🍴</span>',iconSize:[30,30],iconAnchor:[15,15]}),title:r.name,alt:r.name,keyboard:true}).addTo(quickLayer);pin.getElement()?.setAttribute('aria-label',r.name);pin.on('click',()=>{let box=document.createElement('div'),strong=document.createElement('strong'),p=document.createElement('p'),b=document.createElement('button');strong.textContent=r.name;p.textContent=[r.address,r.city,r.approxCity?'Pin ungefähr':''].filter(Boolean).join(' · ');b.type='button';b.textContent='Restaurant auswählen';b.className='tf-map-select';b.onclick=()=>{quickMap.closePopup();quickChooseRestaurant(r)};box.append(strong,p,b);pin.bindPopup(box).openPopup()})}
+ const groups=quickClusterRows(quickMapRows,coords=>quickMap.latLngToLayerPoint(coords));
+ for(const list of groups){
+  const count=list.length,lat=list.reduce((n,r)=>n+r.coords[0],0)/count,lon=list.reduce((n,r)=>n+r.coords[1],0)/count;
+  const title=count===1?list[0].name:'Restaurants: '+list.map(r=>r.name).join(' · ');
+  const pin=window.L.marker([lat,lon],{icon:window.L.divIcon({className:'tf-map-pin'+(count>1?' tf-map-cluster':''),html:'<span>'+(count>1?String(count):'🍴')+'</span>',iconSize:[30,30],iconAnchor:[15,15]}),title,alt:title,keyboard:true}).addTo(quickLayer);pin.getElement()?.setAttribute('aria-label',title);
+  pin.on('click',()=>{let box=document.createElement('div');box.className='tf-map-options';
+   if(count>1){let headline=document.createElement('strong');headline.textContent=count+' Restaurants an nahen Standorten';box.append(headline)}
+   for(const r of list){let row=document.createElement('div'),strong=document.createElement('strong'),p=document.createElement('p'),b=document.createElement('button');strong.textContent=r.name;p.textContent=[r.address,r.city].filter(Boolean).join(' · ');b.type='button';b.textContent=r.name+' auswählen';b.className='tf-map-select';b.onclick=()=>{quickMap.closePopup();quickChooseRestaurant(r)};row.append(strong,p,b);box.append(row)}
+   pin.bindPopup(box,{maxHeight:280,minWidth:190}).openPopup();
+  });
+ }
 }
 async function quickRefreshMap(center,includeLive=true){
  const token=++quickMapToken,rad=Number($('quickRadius').value)||5;
@@ -700,7 +718,7 @@ function quickDECenter(rows,loc){
  return center;
 }
 async function quickPlaceDE(loc){
- if(!quickDEPromise)quickDEPromise=fetch('locations-de.json.gz?v=20261229-12').then(async r=>{if(!r.ok)throw Error('Deutschland-Ortsverzeichnis nicht verfügbar');let bytes=new Uint8Array(await r.arrayBuffer());if(bytes[0]===31&&bytes[1]===139){if(typeof DecompressionStream==='undefined')throw Error('Dieser Browser unterstützt das komprimierte Ortsverzeichnis nicht');bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}return JSON.parse(new TextDecoder().decode(bytes)).rows}).catch(e=>{quickDEPromise=null;throw e});
+ if(!quickDEPromise)quickDEPromise=fetch('locations-de.json.gz?v=20261229-13').then(async r=>{if(!r.ok)throw Error('Deutschland-Ortsverzeichnis nicht verfügbar');let bytes=new Uint8Array(await r.arrayBuffer());if(bytes[0]===31&&bytes[1]===139){if(typeof DecompressionStream==='undefined')throw Error('Dieser Browser unterstützt das komprimierte Ortsverzeichnis nicht');bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}return JSON.parse(new TextDecoder().decode(bytes)).rows}).catch(e=>{quickDEPromise=null;throw e});
  return quickDECenter(await quickDEPromise,loc);
 }
 async function quickFindLocation(){
