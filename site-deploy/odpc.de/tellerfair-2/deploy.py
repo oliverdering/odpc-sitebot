@@ -1,0 +1,81 @@
+"""Update only TellerFair application files. Verify and roll back on failure."""
+import base64, hashlib, hmac, json, os, stat, time, urllib.parse
+from pathlib import Path
+from urllib.request import Request,urlopen
+from urllib.error import HTTPError
+import paramiko
+HERE=Path(__file__).parent
+ROOT='/clickandbuilds/Dering/tellerfair'
+URL='https://odpc.de/tellerfair/'
+FILES=('inspect.php','app.js','index.html')
+def get(path):
+    with urlopen(Request(URL+path,headers={'User-Agent':'TellerFair-release-QA','Cache-Control':'no-cache'}),timeout=30) as r:return r.read()
+def api(url):
+    return json.loads(get('inspect.php?'+urllib.parse.urlencode({'kind':'menu','url':url})))
+def qa():
+    assert b'app.js?v=20261229-3' in get('?qa='+str(time.time_ns()))
+    assert b'function startMenuSearch' in get('app.js?v=20261229-3')
+    assert b'function makeDish' in get('app.js?v=20261229-3')
+    a=api('https://tante-lenchen.odpc.de/')
+    assert any('speisekarte' in l['url'] for l in a['links']),a.get('error')
+    b=api('https://tante-lenchen.odpc.de/speisekarte/')
+    assert 'menuNote' in b and '€' in b['text'] and len(b['text'].splitlines())>=10, b.get('error')
+    print('PASS: Tante Lenchen root, seasonal menu,',len(b['text'].splitlines()),'priced rows',flush=True)
+    try:api('https://127.0.0.1/')
+    except HTTPError as e:assert e.code==400
+    else:raise RuntimeError('Private URL accepted')
+    assert get('brand/tellerfair-logo.png').startswith(b'\x89PNG')
+    assert get('vendor/ocr/tesseract-core-lstm.wasm').startswith(b'\x00asm')
+    print('PASS: public release and security check',flush=True)
+def main():
+    tr=paramiko.Transport(('home119567219.1and1-data.host',22));tr.start_client(timeout=25)
+    try:
+        fingerprint='SHA256:'+base64.b64encode(hashlib.sha256(tr.get_remote_server_key().asbytes()).digest()).decode().rstrip('=')
+        if not hmac.compare_digest(fingerprint,'SHA256:1gx2w8Rtv3wCgi7Jh8myf/KVd72cRQbow03UP8P095Q'):raise RuntimeError('Host key mismatch')
+        tr.auth_password('acc1461323326',os.environ['ODPC_SFTP_PASSWORD'])
+        sftp=paramiko.SFTPClient.from_transport(tr)
+        try:
+            if not stat.S_ISDIR(sftp.lstat(ROOT).st_mode):raise RuntimeError('Invalid TellerFair root')
+            backup=Path('tellerfair-rollback');backup.mkdir(exist_ok=True)
+            old={};stages={};swapped=[]
+            for name in FILES:
+                if not stat.S_ISREG(sftp.lstat(ROOT+'/'+name).st_mode):raise RuntimeError('Unexpected live file type')
+                with sftp.open(ROOT+'/'+name,'rb') as f:old[name]=f.read()
+                (backup/name).write_bytes(old[name])
+            def upload(name,data):
+                suffix=Path(name).suffix
+                tmp=ROOT+'/.tf-'+os.environ['GITHUB_RUN_ID']+'-'+name
+                with sftp.open(tmp,'wb') as f:f.write(data)
+                with sftp.open(tmp,'rb') as f:assert hashlib.sha256(f.read()).digest()==hashlib.sha256(data).digest()
+                sftp.chmod(tmp,0o644)
+                return tmp
+            def swap(tmp,name):
+                dest=ROOT+'/'+name
+                try:sftp.posix_rename(tmp,dest)
+                except OSError:
+                    # Fallback for SFTP servers without POSIX rename; old bytes retained.
+                    try:sftp.remove(dest)
+                    except FileNotFoundError:pass
+                    sftp.rename(tmp,dest)
+            try:
+                for name in FILES:stages[name]=upload(name,(HERE/name).read_bytes())
+                for name in FILES:
+                    swapped.append(name)
+                    swap(stages[name],name)
+                for i in range(3):
+                    try:qa();break
+                    except Exception as e:
+                        print('QA retry',type(e).__name__,str(e)[:160],flush=True)
+                        if i==2:raise
+                        time.sleep(3)
+            except Exception:
+                for name in reversed(swapped):
+                    tmp=upload(name,old[name]);swap(tmp,name)
+                raise
+            finally:
+                for tmp in stages.values():
+                    try:sftp.remove(tmp)
+                    except OSError:pass
+        finally:sftp.close()
+    finally:tr.close()
+if __name__=='__main__':main()
