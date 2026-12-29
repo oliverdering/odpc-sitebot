@@ -62,6 +62,18 @@ function downloadPublic(string $src): array {
         return [$data,$type,$url];
     } throw new RuntimeException('Zu viele Weiterleitungen.');
 }
+// Resolve only public Google Maps share redirects, never scrape the Maps page.
+function resolveMapsShare(string $src): string {
+    $url=safeUrl($src);
+    for($i=0;$i<4;$i++){
+        $host=strtolower((string)parse_url($url,PHP_URL_HOST));
+        if(preg_match('/^(?:(?:www|maps)\.)?google\.(com|de|at|ch)$/D',$host))return $url;
+        if(!in_array($host,['maps.app.goo.gl','goo.gl'],true))throw new RuntimeException('Kein öffentlicher Google-Maps-Teilen-Link.');
+        $ips=gethostbynamel($host);if(!$ips)throw new RuntimeException('Maps-Link nicht erreichbar.');foreach($ips as $ip)if(!publicIp($ip))throw new RuntimeException('Ungültiger Maps-Link.');
+        $next='';$ch=curl_init($url);curl_setopt_array($ch,[CURLOPT_RESOLVE=>[$host.':443:'.$ips[0]],CURLOPT_IPRESOLVE=>CURL_IPRESOLVE_V4,CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_PROXY=>'',CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_CONNECTTIMEOUT=>4,CURLOPT_TIMEOUT=>8,CURLOPT_USERAGENT=>'TellerFair/1.0 (+https://odpc.de/impressum)',CURLOPT_HEADERFUNCTION=>function($ch,$line)use(&$next){if(stripos($line,'Location:')===0)$next=trim(substr($line,9));return strlen($line);},CURLOPT_WRITEFUNCTION=>function($ch,$chunk){return strlen($chunk);}]);curl_exec($ch);$code=(int)curl_getinfo($ch,CURLINFO_RESPONSE_CODE);curl_close($ch);
+        if($code<300||$code>=400||$next==='')throw new RuntimeException('Maps-Link liefert keinen öffentlichen Ortsnamen. Bitte Restaurantnamen verwenden.');$url=absoluteUrl($next,$url);
+    }throw new RuntimeException('Zu viele Maps-Weiterleitungen.');
+}
 function cleanText(string $s): string {return trim(preg_replace('/\s+/u',' ',html_entity_decode(strip_tags($s),ENT_QUOTES|ENT_HTML5,'UTF-8'))??'');}
 function walkJson(mixed $v,array &$offers,array &$menu,int $depth=0): void {
     if(!is_array($v)||$depth>18)return;
@@ -117,6 +129,7 @@ try {
     if($now-$start>=60){$start=$now;$count=0;} if($count>=30){flock($f,LOCK_UN);fclose($f);respond(['error'=>'Zu viele Abrufe. Bitte kurz warten.'],429);}
     ftruncate($f,0);rewind($f);fwrite($f,json_encode([$start,$count+1]));flock($f,LOCK_UN);fclose($f);
     $src=$_GET['url']??'';if(!is_string($src)||$src==='')respond(['error'=>'Bitte öffentlichen HTTPS-Link eingeben.'],400);
+    if(($_GET['kind']??'')==='maps')respond(['url'=>resolveMapsShare($src)]);
     $kind=($_GET['kind']??'')==='price'?'price':'menu';
     [$data,$type,$url]=downloadPublic($src);
     if(str_contains($type,'application/pdf')||str_ends_with(strtolower(parse_url($url,PHP_URL_PATH)??''),'.pdf')){

@@ -7,15 +7,19 @@ import paramiko
 HERE=Path(__file__).parent
 ROOT='/clickandbuilds/Dering/tellerfair'
 URL='https://odpc.de/tellerfair/'
-FILES=('inspect.php','app.js','index.html')
+FILES=('restaurants.json','inspect.php','app.js','index.html')
 def get(path):
     with urlopen(Request(URL+path,headers={'User-Agent':'TellerFair-release-QA','Cache-Control':'no-cache'}),timeout=30) as r:return r.read()
 def api(url):
     return json.loads(get('inspect.php?'+urllib.parse.urlencode({'kind':'menu','url':url})))
 def qa():
-    assert b'app.js?v=20261229-3' in get('?qa='+str(time.time_ns()))
-    assert b'function startMenuSearch' in get('app.js?v=20261229-3')
-    assert b'function makeDish' in get('app.js?v=20261229-3')
+    assert b'app.js?v=20261229-4' in get('?qa='+str(time.time_ns()))
+    assert b'function startMenuSearch' in get('app.js?v=20261229-4')
+    assert b'function makeDish' in get('app.js?v=20261229-4')
+    directory=json.loads(get('restaurants.json?v=20261229-4'))
+    assert len(directory['restaurants'])>1000 and sum(bool(r['website']) for r in directory['restaurants'])>100
+    assert any('Tante Lenchen' in r['name'] and 'tante-lenchen.odpc.de' in r['website'] for r in directory['restaurants'])
+    print('PASS: restaurant directory',len(directory['restaurants']),flush=True)
     a=api('https://tante-lenchen.odpc.de/')
     assert any('speisekarte' in l['url'] for l in a['links']),a.get('error')
     b=api('https://tante-lenchen.odpc.de/speisekarte/')
@@ -39,7 +43,11 @@ def main():
             backup=Path('tellerfair-rollback');backup.mkdir(exist_ok=True)
             old={};stages={};swapped=[]
             for name in FILES:
-                if not stat.S_ISREG(sftp.lstat(ROOT+'/'+name).st_mode):raise RuntimeError('Unexpected live file type')
+                try: st=sftp.lstat(ROOT+'/'+name)
+                except FileNotFoundError:
+                    if name!='restaurants.json':raise
+                    old[name]=None;continue
+                if not stat.S_ISREG(st.st_mode):raise RuntimeError('Unexpected live file type')
                 with sftp.open(ROOT+'/'+name,'rb') as f:old[name]=f.read()
                 (backup/name).write_bytes(old[name])
             def upload(name,data):
@@ -70,7 +78,11 @@ def main():
                         time.sleep(3)
             except Exception:
                 for name in reversed(swapped):
-                    tmp=upload(name,old[name]);swap(tmp,name)
+                    if old[name] is None:
+                        try:sftp.remove(ROOT+'/'+name)
+                        except FileNotFoundError:pass
+                    else:
+                        tmp=upload(name,old[name]);swap(tmp,name)
                 raise
             finally:
                 for tmp in stages.values():
