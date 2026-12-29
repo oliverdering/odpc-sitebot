@@ -2,7 +2,7 @@ import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:asser
 const app=fs.readFileSync(new URL('./app.js',import.meta.url),'utf8');
 const env={console,URL,document:{getElementById(id){return {value:({wage:27,fixed:4500,volume:1500,energy:.6,margin:10,uncertainty:20})[id]??0}}}};
 vm.createContext(env);
-vm.runInContext(app.slice(0,app.indexOf('function field('))+'\n globalThis.testing={makeDish,calculate};',env);
+vm.runInContext(app.slice(0,app.indexOf('function field('))+'\n globalThis.testing={makeDish,calculate,guestAssessment,quickPresets};',env);
 const {makeDish,calculate}=env.testing;
 for(const name of ['Kürbis-Ingwer-Suppe','Maronensuppe','Schweineschnitzel mit Schmorzwiebeln','Zürcher Kalbsgeschnetzeltes','Semmelknödel in Champignon-Cognac-Sahnesauce','Kartoffelauflauf mit Brokkoli','Pils 0,3 l','Kaffee','Veganes Schnitzel','Putensteak','Veggie Burger','Wurstsalat']){const d=makeDish(name,18);assert.ok(d.ing.length,name);assert.ok(calculate(d)?.target>0,name);if(/Pils|Kaffee/.test(name))assert.equal(d.vat,19);else assert.equal(d.vat,7);if(/Veggie|Vegan/i.test(name))assert.ok(!d.ing.some(i=>/schwein|rind|kalb/i.test(i.name)));console.log(name,calculate(d).target.toFixed(2),d.vat)}
 assert.equal(makeDish('Rinderbraten in Rotwein',20).vat,7);
@@ -20,3 +20,7 @@ const n=env.nearbyQA;const data={places:[['Polch',50.3,7.3,'town']],restaurants:
 const parseCode=app.slice(app.indexOf('function parseText('),app.indexOf('function parse(){'));vm.runInContext(parseCode+'\nglobalThis.parseQA={parseText,pdfTextRows};',env);const p=env.parseQA;const parsed=p.parseText('Adresse 56751\nTelefon 02654\nCordon Bleu 28,90\nGroßer bunter Salat mit 19,90\ngebratenem Ziegenkäse\nund Roter Bete\nSchnitzel 12,-\nPils 0,3 l 3,50\nKuchen € 4,50',true);assert.equal(parsed.length,5);assert.ok(parsed.some(d=>d.name==='Großer bunter Salat mit gebratenem Ziegenkäse und Roter Bete'));assert.ok(parsed.every(d=>calculate(d)?.target>0));assert.equal(p.parseText('Adresse 123\nÖffnungszeiten 20',true).length,0);console.log('PASS: strict menu OCR parsing, wrapped dish names and extended recipes');
 
 assert.equal(p.parseText('paniert, mit Paprikasauce 31 | HAMBURGER 17,90€',true)[0].name,'HAMBURGER');assert.equal(p.parseText('90 HÜFTSTEAK 220G 24,50€',true)[0].name,'HÜFTSTEAK 220G');console.log('PASS: numbered multi-column menu titles');
+
+const {guestAssessment,quickPresets}=env.testing;
+for(const name of quickPresets){let d=makeDish(name,NaN),c=calculate(d);assert.ok(c?.target>0,name);assert.equal(guestAssessment(d,c).key,'gray');d.price=c.low-.01;assert.equal(guestAssessment(d,c).key,'green');d.price=c.target;assert.equal(guestAssessment(d,c).key,'orange');d.price=c.high+.01;assert.equal(guestAssessment(d,c).key,'red');console.log('QUICK',name,c.target.toFixed(2))}
+assert.ok(makeDish('Pizza Salami',12).ing.some(i=>i.name==='Salami'));assert.ok(!makeDish('Pizza Margherita',12).ing.some(i=>i.name==='Salami'));console.log('PASS: all 16 quick dishes and price traffic-light boundaries');
