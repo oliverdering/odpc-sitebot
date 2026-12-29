@@ -26,11 +26,7 @@ jobs:
           node --check site-deploy/odpc.de/tellerfair-2/app.js
           node site-deploy/odpc.de/tellerfair-2/test.mjs
           python -m py_compile site-deploy/odpc.de/tellerfair-2/deploy.py
-      - run: python -m pip install 'paramiko>=3.4,<5' 'osmium>=4,<5'
-      - name: Build current OSM regional restaurant directory
-        run: |
-          curl --fail --location --retry 2 --max-time 300 https://download.geofabrik.de/europe/germany/rheinland-pfalz-latest.osm.pbf -o /tmp/rheinland-pfalz.osm.pbf
-          python -u site-deploy/odpc.de/tellerfair-2/build-directory.py /tmp/rheinland-pfalz.osm.pbf
+      - run: python -m pip install 'paramiko>=3.4,<5'
       - name: Publish update to IONOS, verify or roll back
         env:
           ODPC_SFTP_PASSWORD: ${{ secrets.ODPC_SFTP_PASSWORD }}

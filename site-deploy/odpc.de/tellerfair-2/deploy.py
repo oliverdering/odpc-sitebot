@@ -7,16 +7,16 @@ import paramiko
 HERE=Path(__file__).parent
 ROOT='/clickandbuilds/Dering/tellerfair'
 URL='https://odpc.de/tellerfair/'
-FILES=('restaurants.json','inspect.php','app.js','index.html')
+FILES=('inspect.php','app.js','index.html')
 def get(path):
     with urlopen(Request(URL+path,headers={'User-Agent':'TellerFair-release-QA','Cache-Control':'no-cache'}),timeout=30) as r:return r.read()
 def api(url):
     return json.loads(get('inspect.php?'+urllib.parse.urlencode({'kind':'menu','url':url})))
 def qa():
-    assert b'app.js?v=20261229-5' in get('?qa='+str(time.time_ns()))
-    assert b'function startMenuSearch' in get('app.js?v=20261229-5')
-    assert b'function makeDish' in get('app.js?v=20261229-5')
-    directory=json.loads(get('restaurants.json?v=20261229-5'))
+    assert b'app.js?v=20261229-6' in get('?qa='+str(time.time_ns()))
+    assert b'function startMenuSearch' in get('app.js?v=20261229-6')
+    assert b'function makeDish' in get('app.js?v=20261229-6')
+    directory=json.loads(get('restaurants.json?v=20261229-6'))
     assert len(directory['restaurants'])>1000 and sum(bool(r['website']) for r in directory['restaurants'])>100
     assert any('Tante Lenchen' in r['name'] and 'tante-lenchen.odpc.de' in r['website'] for r in directory['restaurants'])
     assert len(directory['places'])>100 and sum(bool(r.get('coords')) for r in directory['restaurants'])>1000
@@ -34,6 +34,12 @@ def qa():
     else:raise RuntimeError('Private URL accepted')
     assert get('brand/tellerfair-logo.png').startswith(b'\x89PNG')
     assert get('vendor/ocr/tesseract-core-lstm.wasm').startswith(b'\x00asm')
+    leev=api('https://www.leev-marie.de/')
+    pdf=next(l['url'] for l in leev['links'] if '.pdf' in l['url'])
+    assert get('inspect.php?'+urllib.parse.urlencode({'kind':'menu','url':pdf})).startswith(b'%PDF-')
+    dalm=api('https://dalmacijapolch.wordpress.com/')
+    assert any('drive.google.com/file/d/' in l['url'] for l in dalm['links'])
+    print('PASS: Leev Marie actual menu PDF and Dalmacija official menu links',flush=True)
     print('PASS: public release and security check',flush=True)
 def main():
     tr=paramiko.Transport(('home119567219.1and1-data.host',22));tr.start_client(timeout=25)

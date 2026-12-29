@@ -34,6 +34,7 @@ function publicIp(string $ip): bool {
 function absoluteUrl(string $link,string $base): string {
     $link=trim(html_entity_decode($link,ENT_QUOTES|ENT_HTML5,'UTF-8'));
     if(str_starts_with($link,'https://')) return safeUrl($link);
+    if(str_starts_with($link,'http://')) return safeUrl('https://'.substr($link,7));
     if(str_starts_with($link,'//')) return safeUrl('https:'.$link);
     if($link===''||str_starts_with($link,'#')||preg_match('/^[a-z][a-z0-9+.-]*:/i',$link)) throw new RuntimeException('Kein HTTPS-Link.');
     $p=parse_url($base); $origin='https://'.$p['host']; $path=$p['path']??'/';
@@ -43,17 +44,18 @@ function absoluteUrl(string $link,string $base): string {
 }
 function downloadPublic(string $src): array {
     $url=safeUrl($src);
-    for($i=0;$i<3;$i++) {
+    if(parse_url($url,PHP_URL_HOST)==='drive.google.com'&&preg_match('~^/file/d/([A-Za-z0-9_-]{10,100})/(?:view|preview)/?$~D',(string)parse_url($url,PHP_URL_PATH),$m))$url=safeUrl('https://drive.google.com/uc?export=download&id='.$m[1]);
+    for($i=0;$i<5;$i++) {
         $host=parse_url($url,PHP_URL_HOST); $ips=gethostbynamel($host);
         if(!$ips) throw new RuntimeException('Domain konnte nicht aufgelöst werden.');
         foreach($ips as $ip) if(!publicIp($ip)) throw new RuntimeException('Domain ist nicht öffentlich IPv4-erreichbar.');
         $data=''; $location=''; $tooLarge=false; $ch=curl_init($url);
         curl_setopt_array($ch,[CURLOPT_RESOLVE=>[$host.':443:'.$ips[0]],CURLOPT_IPRESOLVE=>CURL_IPRESOLVE_V4,
             CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_PROXY=>'',
-            CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_CONNECTTIMEOUT=>4,CURLOPT_TIMEOUT=>9,
-            CURLOPT_USERAGENT=>'TellerFair/1.0 (+https://odpc.de/impressum)',CURLOPT_HTTPHEADER=>['Accept: text/html,application/pdf,application/xhtml+xml'],
+            CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_CONNECTTIMEOUT=>4,CURLOPT_TIMEOUT=>14,
+            CURLOPT_USERAGENT=>'TellerFair/1.0 (+https://odpc.de/impressum)',CURLOPT_HTTPHEADER=>['Accept: text/html,application/pdf,application/xhtml+xml,image/png,image/jpeg,image/webp'],
             CURLOPT_ENCODING=>'',CURLOPT_HEADERFUNCTION=>function($ch,$line) use (&$location){if(stripos($line,'Location:')===0)$location=trim(substr($line,9));return strlen($line);},
-            CURLOPT_WRITEFUNCTION=>function($ch,$chunk)use(&$data,&$tooLarge){if(strlen($data)+strlen($chunk)>8000000){$tooLarge=true;return 0;}$data.=$chunk;return strlen($chunk);}]);
+            CURLOPT_WRITEFUNCTION=>function($ch,$chunk)use(&$data,&$tooLarge){if(strlen($data)+strlen($chunk)>18000000){$tooLarge=true;return 0;}$data.=$chunk;return strlen($chunk);}]);
         $ok=curl_exec($ch); $code=(int)curl_getinfo($ch,CURLINFO_RESPONSE_CODE); $type=strtolower((string)curl_getinfo($ch,CURLINFO_CONTENT_TYPE)); curl_close($ch);
         if($tooLarge) throw new RuntimeException('Datei zu groß.');
         if($ok===false) throw new RuntimeException('Anbieter nicht erreichbar.');
@@ -107,15 +109,20 @@ function extractData(string $html,string $base): array {
     $offers=[];$menu=[];$links=[];$seen=[];
     preg_match_all('~<script\b[^>]*type\s*=\s*["\']application/ld\+json["\'][^>]*>(.*?)</script>~is',$html,$ms);
     foreach($ms[1] as $str)walkJson(json_decode($str,true,64),$offers,$menu);
+    $pushLink=function(string $href,string $label,string $kind='page')use(&$links,&$seen,$base){
+        try{$u=absoluteUrl($href,$base);if($u!==$base&&!isset($seen[$u])&&count($links)<25){$seen[$u]=true;$links[]=['url'=>$u,'label'=>mb_substr($label?:'Mögliche Speisekarte',0,100),'kind'=>$kind];}}catch(Throwable){}
+    };
     preg_match_all('~<a\b[^>]*href\s*=\s*(?:"([^"]+)"|\'([^\']+)\'|([^\s>]+))[^>]*>(.*?)</a>~is',$html,$ms,PREG_SET_ORDER);
-    foreach($ms as $m){$href=$m[1]?:($m[2]?:$m[3]);$label=cleanText($m[4]);if(!preg_match('/speise.?karte|menü|menu|getränke.?karte|food.?menu|dinner|mittag|\.pdf$/iu',$href.' '.$label))continue;
-        try{$u=absoluteUrl($href,$base);if($u!==$base&&!isset($seen[$u])&&count($links)<12){$seen[$u]=true;$links[]=['url'=>$u,'label'=>mb_substr($label?:'Mögliche Speisekarte',0,100)];}}catch(Throwable){}
+    foreach($ms as $m){$href=$m[1]?:($m[2]?:$m[3]);$label=cleanText($m[4]);$context=$href.' '.$label;if(!preg_match('/speise.?karte|menü|menu|getränke.?karte|food.?menu|dinner|mittag|karte|\.pdf(?:$|[?#])/iu',$context)||preg_match('/impressum|datenschutz|agb|allergen|zusatzstoff|stellenangebot|bewerbung|hochzeit|eventmappe/i',$context))continue;
+        $pushLink($href,$label,preg_match('/\.pdf(?:$|[?#])|drive\.google\.com\/file\/d\//i',$href)?'pdf':(preg_match('/\.(jpe?g|png|webp)(?:$|[?#])/i',$href)?'image':'page'));
     }
+    preg_match_all('~<(img|iframe|embed|object)\b[^>]*>~is',$html,$media);
+    foreach($media[0] as $tag){$attributes=[];preg_match_all('~([a-z][a-z0-9_-]*)\s*=\s*(?:"([^"]*)"|\'([^\']*)\')~i',$tag,$attrs,PREG_SET_ORDER);foreach($attrs as $a)$attributes[strtolower($a[1])]=$a[2]!==''?$a[2]:($a[3]??'');$href=$attributes['data-src']??$attributes['src']??$attributes['data']??'';$label=$attributes['alt']??$attributes['title']??'';if($href===''||!preg_match('/speise.?karte|menü|menu|getränke.?karte|mittag|\.pdf(?:$|[?#])/iu',$href.' '.$label))continue;if(preg_match('/allergen|logo|icon|agb|datenschutz|impressum/i',$href.' '.$label))continue;$pushLink($href,$label?:'Menü-Datei',str_starts_with($tag,'<img')?'image':'pdf');}
     $seasonal=seasonalMenu($html,$base);
     if($seasonal!==null)return $seasonal+['links'=>$links,'offers'=>$offers];
     $html=preg_replace('~<!--.*?-->|<(script|style|noscript|svg|head|footer|nav)\b[^>]*>.*?</\1>~is','',$html)??'';
     $html=preg_replace('~<h[1-6]\b[^>]*>~i',"\n@@ ",$html)??'';
-    $html=preg_replace('~</(?:p|li|div|tr|h[1-6]|section|article|td)>|<br\s*/?>~i',"\n",$html)??'';
+    $html=preg_replace('~</(?:p|li|div|tr|h[1-6]|section|article)>|<br\s*/?>~i',"\n",$html)??'';
     $html=html_entity_decode(preg_replace('~<[^>]*>~',' ',$html)??'',ENT_QUOTES|ENT_HTML5,'UTF-8');
     $lines=[];foreach(preg_split('/\n+/',$html) as $line){$line=trim(preg_replace('/\s+/u',' ',$line)??'');if($line!=='')$lines[]=$line;}
     return ['text'=>implode("\n",$menu)."\n".mb_substr(implode("\n",$lines),0,45000),'links'=>$links,'offers'=>$offers];
@@ -132,11 +139,12 @@ try {
     if(($_GET['kind']??'')==='maps')respond(['url'=>resolveMapsShare($src)]);
     $kind=($_GET['kind']??'')==='price'?'price':'menu';
     [$data,$type,$url]=downloadPublic($src);
-    if(str_contains($type,'application/pdf')||str_ends_with(strtolower(parse_url($url,PHP_URL_PATH)??''),'.pdf')){
+    if(str_starts_with($data,'%PDF-')||str_contains($type,'application/pdf')||str_ends_with(strtolower(parse_url($url,PHP_URL_PATH)??''),'.pdf')){
         if($kind==='price')respond(['error'=>'Prospekt-PDF bitte herunterladen und als Preisbeleg prüfen.'],400);
         if(!str_starts_with($data,'%PDF-'))throw new RuntimeException('Datei ist kein gültiges PDF.');
         header('Content-Type: application/pdf');header('Content-Disposition: attachment; filename=menu.pdf');echo $data;exit;
     }
+    if($kind==='menu'&&preg_match('~^image/(?:jpeg|png|webp)~',$type)){ $info=@getimagesizefromstring($data);if(!$info||!in_array($info['mime'],['image/jpeg','image/png','image/webp'],true)||$info[0]*$info[1]>30000000)throw new RuntimeException('Menübild ungültig oder zu groß.');header('Content-Type: '.$info['mime']);echo $data;exit;}
     if(!preg_match('~text/html|application/xhtml~',$type)||strlen($data)>1800000)throw new RuntimeException('Kein auswertbares HTML oder Datei zu groß.');
     $result=extractData($data,$url);
     if($kind==='price'){$result['text']='';$result['links']=[];}
