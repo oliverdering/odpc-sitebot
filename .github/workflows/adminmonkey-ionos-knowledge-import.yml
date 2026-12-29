@@ -115,3 +115,12 @@ jobs:
           done
           echo "::error::Failed to publish synchronized snapshots"
           exit 1
+
+      - name: Preserve sanitized failed import receipt
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adminmonkey-import-failure-${{ github.run_id }}
+          path: adminmonkey/knowledge/database_import_failure.json
+          if-no-files-found: ignore
+          retention-days: 7

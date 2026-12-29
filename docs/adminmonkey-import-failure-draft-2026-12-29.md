@@ -11,3 +11,5 @@ Veröffentlichungsblocker: Der vorhandene Importer erstellt und entfernt seinen 
 Automatischer Retry wurde verworfen: Nach einem Gatewayfehler kann ein Batch schon übernommen worden sein. Eindeutige Versionsschlüssel schützen vor Duplikaten, verlorene Antwortzähler könnten aber neue Dokumentversionen falsch ausweisen. Dafür wären zusätzliche Bestätigungs-/Zählbelege erforderlich. Keine Wiederholung bis grün und keine Behauptung von null Teilimporten.
 
 Nächste Aufgabe: den vorhandenen Importweg innerhalb einer dafür freigegebenen Zuständigkeit separat untersuchen, dann kontrollierten Import mit aktuellem Datenbankbeleg bewerten. Der Entwurf ist durch Rücknahme der Code-/Testdateiänderungen reversibel. Kein Produktiv-Rollback nötig, weil er nicht aktiviert wurde.
+
+Im selben Entwurfsbranch sichert der bestehende Master den bereinigten Fehlerbeleg bei fehlgeschlagenem Lauf als siebentägiges Actions-Artefakt. Ohne Belegdatei wird nichts hochgeladen. Der Upload enthält keine früheren Datenbankzähler, URLs oder Secrets. Auch dieser Workflow-Zusatz ist nicht auf main aktiviert.
