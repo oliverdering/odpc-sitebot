@@ -1,11 +1,10 @@
 """Deploy only the new TellerFair directory; no WordPress files are touched."""
-import base64, concurrent.futures, hashlib, hmac, json, os, re, stat, time, urllib.parse
+import base64, hashlib, hmac, io, json, os, re, stat, time, urllib.parse, zipfile
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 import paramiko
 HERE=Path(__file__).parent
-ORIGIN='https://tellerfair-odpc.oliver-dering.chatgpt.site/'
 URL='https://odpc.de/tellerfair/'
 ROOT='/clickandbuilds/Dering'
 TARGET=ROOT+'/tellerfair'
@@ -19,22 +18,18 @@ def check_absent():
         if e.code==404:return
         raise
     raise RuntimeError('Existing public TellerFair URL; refusing overwrite')
-def fetch_asset(item):
-    path,digest=item
-    p=Path(path)
-    if p.is_absolute() or '..' in p.parts: raise RuntimeError('Invalid path')
-    for attempt in range(3):
-        try:
-            data=get(ORIGIN+urllib.parse.quote(path))
-            if hashlib.sha256(data).hexdigest()!=digest:raise RuntimeError('Asset hash mismatch: '+path)
-            return path,data
-        except Exception:
-            if attempt==2:raise
-            time.sleep(2)
 def prepare():
     manifest=json.loads((HERE/'manifest.json').read_text())
-    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
-        assets=dict(pool.map(fetch_asset,manifest.items()))
+    archive=b''.join(p.read_bytes() for p in sorted((HERE/'assets').glob('part-*')))
+    if hashlib.sha256(archive).hexdigest()!='0faa33b0a7e8b2db92a0671353374b688aa741341f0f9d3e19c5d9efa3436834':
+        raise RuntimeError('Archive SHA256 mismatch')
+    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+        if set(z.namelist())!=set(manifest):raise RuntimeError('Asset inventory mismatch')
+        assets={name:z.read(name) for name in manifest}
+    for path,data in assets.items():
+        p=Path(path)
+        if p.is_absolute() or '..' in p.parts or hashlib.sha256(data).hexdigest()!=manifest[path]:
+            raise RuntimeError('Asset integrity mismatch: '+path)
     print('Verified',len(assets),'assets against reviewed SHA256 manifest',flush=True)
     assets['index.html']=assets.pop('tellerfair.html').replace(b'src="/brand/',b'src="brand/')
     assets['app.js']=assets['app.js'].replace(b"fetch('/api/inspect?kind=",b"fetch('inspect.php?kind=")
