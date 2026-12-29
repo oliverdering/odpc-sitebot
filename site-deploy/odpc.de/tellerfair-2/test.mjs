@@ -71,3 +71,18 @@ let mockData={places:[['Polch',50.3,7.3,'town']],restaurants:[{name:'Hotel - Res
 env.fetch=async()=>({ok:true,json:async()=>mockData});
 vm.runInContext(app.slice(app.indexOf('let directoryPromise='),app.indexOf('function rankRestaurants('))+'\nglobalThis.directoryQA=directory;',env);
 let verified=await env.directoryQA();assert.ok(verified.restaurants.some(r=>r.name==='El Toro'&&r.website==='https://www.eltoro-polch.de/'&&r.approxCity));assert.equal(verified.restaurants.filter(r=>r.name.includes('Dalmacija')).length,1);assert.equal(verified.restaurants.find(r=>r.name.includes('Dalmacija')).coords[0],50.29849);console.log('PASS: curated records supplement dynamic database');
+
+// Role selector must precede the map and the business workspace, even on mobile.
+const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
+assert.ok(html.indexOf('id="perspectives"')<html.indexOf('id="quickCheck"'));
+assert.ok(html.indexOf('id="perspectives"')<html.indexOf('id="analyse"'));
+assert.equal([...html.matchAll(/data-mode="guest"/g)].length,1);assert.equal([...html.matchAll(/data-mode="business"/g)].length,1);
+assert.match(html,/body\[data-perspective="guest"\] \[data-business\],body\[data-perspective="business"\] \[data-guest\]/);
+assert.match(html,/id="quickCheck" data-guest/);assert.match(app,/data-business class="business-details"/);
+
+const roleEls=new Map(),modeButtons=['guest','business'].map(mode=>({dataset:{mode},classList:{toggle(_,value){this.active=value}},setAttribute(k,v){this[k]=v}}));
+const oldDoc=env.document;const roleDocument={body:{dataset:{}},getElementById(id){if(!roleEls.has(id))roleEls.set(id,{textContent:'',checked:false,open:false});return roleEls.get(id)},querySelectorAll(){return modeButtons}};
+env.document=roleDocument;env.window={location:{href:'https://odpc.de/tellerfair/?v=20261229-14'},history:{replaceState(_,__,url){env.window.location.href=String(url)}}};env.update=()=>{};
+vm.runInContext(app.slice(app.indexOf('let businessStrict=false;'),app.indexOf("$('location').oninput="))+'\nglobalThis.roleQA={setMode,chooseMode,modeFromURL};',env);
+const role=env.roleQA;role.setMode('guest');assert.equal(roleDocument.body.dataset.perspective,'guest');assert.equal(modeButtons[0]['aria-pressed'],'true');role.chooseMode('business');assert.equal(roleDocument.body.dataset.perspective,'business');assert.equal(roleEls.get('assumptions').open,true);assert.equal(modeButtons[1]['aria-pressed'],'true');assert.equal(role.modeFromURL(env.window.location.href),'business');roleEls.get('strictFresh').checked=true;role.chooseMode('guest');assert.equal(roleDocument.body.dataset.perspective,'guest');assert.equal(roleEls.get('strictFresh').checked,false);role.chooseMode('business');assert.equal(roleEls.get('strictFresh').checked,true);assert.equal(role.modeFromURL('https://odpc.de/tellerfair/'),'guest');assert.match(env.window.location.href,/v=20261229-14/);env.document=oldDoc;
+console.log('PASS: prominent role selector, separate guest/business views, direct URL, switched strict-mode state');
