@@ -16,10 +16,10 @@ def get(path):
 def api(url):
     return json.loads(get('inspect.php?'+urllib.parse.urlencode({'kind':'menu','url':url})))
 def qa():
-    assert b'app.js?v=20261229-6' in get('?qa='+str(time.time_ns()))
-    assert b'function startMenuSearch' in get('app.js?v=20261229-6')
-    assert b'function makeDish' in get('app.js?v=20261229-6')
-    directory=json.loads(get('restaurants.json?v=20261229-6'))
+    assert b'app.js?v=20261229-7' in get('?qa='+str(time.time_ns()))
+    assert b'function startMenuSearch' in get('app.js?v=20261229-7')
+    assert b'function makeDish' in get('app.js?v=20261229-7')
+    directory=json.loads(get('restaurants.json?v=20261229-7'))
     assert len(directory['restaurants'])>1000 and sum(bool(r['website']) for r in directory['restaurants'])>100
     assert any('Tante Lenchen' in r['name'] and 'tante-lenchen.odpc.de' in r['website'] for r in directory['restaurants'])
     assert len(directory['places'])>100 and sum(bool(r.get('coords')) for r in directory['restaurants'])>1000
