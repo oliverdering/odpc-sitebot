@@ -36,6 +36,7 @@ function makeDish(name='',price=0){
  }else if(/carbonara/.test(n)){ing=[I('Pasta trocken',125,2.3),I('Speck',75,12),I('Ei',60,4),I('Hartkäse',40,16)];minutes=13;
  }else if(/spätzle|nudel|pasta|spaghetti|gnocchi|risotto/.test(n)&&!/bolognese/.test(n)){ing=[I('Nudel-/Reisbasis',200,3),I('Gemüse / Sauce (Annahme)',180,4.5),I('Öl / Gewürze',20,5)];minutes=12;
  }else if(/knödel|auflauf|ofenkartoffel|reibekuchen|kartoffel/.test(n)){ing=[I(/knödel/.test(n)?'Knödel':'Kartoffeln',260,2.2,10),I('Gemüse',150,3.5),I(/vegan/.test(n)?'Pflanzliche Sauce':'Sauce / Käse (Annahme)',100,5)];minutes=13;
+ }else if(/(?:rumpsteak|hüftsteak|hochrippensteak|rindersteak|filetsteak|steak vom rind)/.test(n)&&!/salat.*(?:steak|streifen)/.test(n)){let m=n.match(/(\d{3})\s*g\b/),g=m?Number(m[1]):250;if(g<100||g>500)g=250;ing=[I('Rindfleisch',g,22,10),I(/pommes/.test(n)?'Pommes frites':/kroketten/.test(n)?'Kroketten':'Kartoffelbeilage (Annahme)',200,2.4,8),I('Kräuterbutter / Öl',30,8)];if(/salat/.test(n)&&!/ohne salat/.test(n))ing.push(I('Salat und Dressing',120,4.2,10));if(/gemüse/.test(n))ing.push(I('Gemüse',150,3.5,10));minutes=19;
  }else if(/pommes/.test(n)&&!/schnitzel|burger|wurst/.test(n)){ing=[I('Pommes',250,2.4),I('Öl / Gewürze',20,5)];minutes=6;
  }else if(/avocado|salat/.test(n)){ing=[I(/avocado/.test(n)?'Avocado und Gemüse':'Salat und Gemüse',250,4,12),I('Dressing',40,4)];if(/pute|hähnchen/.test(n))ing.push(I('Geflügelfleisch',130,10));else if(/garnelen|scampi/.test(n))ing.push(I('Garnelen',130,18));else if(/käse|parmesan/.test(n)&&!vegetarian)ing.push(I('Käse',80,10));minutes=10;
  }else if(vegetarian&&/pizza|pasta|nudel/.test(n)){ing=[I(/pizza/.test(n)?'Teig':'Pasta',200,2.5),I('Gemüse / Tomatensauce',200,3),I('Pflanzlicher Belag',100,7)];minutes=13;
@@ -47,12 +48,574 @@ function validBase(){return [['wage',0],['fixed',0],['volume',1],['energy',0],['
 function todayDE(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
 function priceCurrent(i){const t=todayDE();return Boolean(i.source?.trim()&&!/muster|unbelegt|modellschätzung/i.test(i.source)&&i.date&&i.date<=t&&(i.until?i.until>=t:i.date===t))}
 function calculate(d){let b=base(),valid=validBase()&&validNumber(d.minutes,0)&&[7,19].includes(d.vat)&&d.ing.length>0&&d.ing.every(i=>i.name.trim()&&validNumber(i.g,0.001)&&validNumber(i.price,0)&&validNumber(i.loss,0,99.99));if(!valid)return null;let goods=d.ing.reduce((s,i)=>s+i.g/1000*i.price/(1-i.loss/100),0),labor=Math.max(0,d.minutes)*b.wage/60,overhead=b.fixed/b.volume*(d.drink ? .35 : 1),energy=b.energy*(d.drink ? .25 : 1),cost=goods+labor+energy+overhead,vat=1+d.vat/100,target=cost/(1-b.margin)*vat,net=validNumber(d.price,0)?d.price/vat:NaN;return {goods,labor,overhead,energy:energy,cost,target,low:target*(1-b.uncertainty),high:target*(1+b.uncertainty),breakEven:cost*vat,profit:net-cost,net,margin:Number.isFinite(net)&&net>0?100*(net-cost)/net:null,factor:goods>0&&Number.isFinite(net)?net/goods:null}}
-const quickPresets=['Schnitzel mit Pommes und Salat','Spaghetti Bolognese','Pizza Salami','Pizza Margherita','Pizza Funghi','Spaghetti Carbonara','Currywurst mit Pommes','Cheeseburger mit Pommes','Rumpsteak mit Gemüse','Cordon Bleu','Gemischter Salat','Pommes frites','Tomatensuppe','Hähnchen mit Reis','Pils 0,3 l','Cappuccino'];
+/* Regional quick-check menu snapshots. Names and gross selling prices from the
+   linked public menus, checked 2026-12-29. No actual recipes or supplier costs
+   are inferred. Portions below are explicit model assumptions. */
+const quickGroups={
+  "Klassiker & Schnitzel": [
+    "Schnitzel Wiener Art mit Pommes und Salat",
+    "Jägerschnitzel mit Pommes und Salat",
+    "Paprikaschnitzel mit Pommes und Salat",
+    "Zwiebelschnitzel mit Pommes und Salat",
+    "Cordon Bleu mit Pommes und Salat",
+    "Rumpsteak 250 g mit Pommes und Salat",
+    "Hähnchenbrust mit Pommes und Salat",
+    "Schweinefilet in Pilzrahm mit Spätzle und Salat",
+    "Schweinebraten mit Semmelknödel und Rotkohl",
+    "Currywurst mit Pommes"
+  ],
+  "Pizza & Pasta": [
+    "Pizza Salami",
+    "Pizza Margherita",
+    "Pizza Funghi",
+    "Pizza Prosciutto",
+    "Pizza Hawaii",
+    "Pizza Tonno",
+    "Spaghetti Bolognese",
+    "Spaghetti Carbonara",
+    "Penne Arrabbiata",
+    "Lasagne al Forno"
+  ],
+  "Grill & Imbiss": [
+    "Cheeseburger mit Pommes",
+    "Double Cheeseburger mit Pommes",
+    "Drehspieß im Fladenbrot",
+    "Drehspießteller mit Pommes und Salat",
+    "Falafelteller mit Pommes und Salat",
+    "Gyrosteller mit Pommes und Salat",
+    "Ćevapčići mit Pommes und Djuvec-Reis",
+    "Grillteller mit Pommes und Djuvec-Reis"
+  ],
+  "Regionale Küche & Vegetarisch": [
+    "Himmel un Ääd",
+    "Ochsenbäckchen mit Kartoffelstampf und Möhren",
+    "Hirschgulasch mit Spätzle und Rotkohl",
+    "Zürcher Geschnetzeltes mit Rösti und Salat",
+    "Spinatknödel mit Tomatensugo",
+    "Semmelknödel in Pilzrahm",
+    "Kartoffelauflauf mit Brokkoli und Blumenkohl",
+    "Gemischter Salat mit Hähnchenbrust",
+    "Salat mit Ziegenkäse und Roter Bete"
+  ],
+  "Suppen & Beilagen": [
+    "Tomatencremesuppe",
+    "Gulaschsuppe",
+    "Kartoffelsuppe",
+    "Kürbis-Ingwer-Suppe",
+    "Maronensuppe",
+    "Pommes frites"
+  ]
+};
+const quickPresets=Object.values(quickGroups).flat();
+const quickMenus=[
+  {
+    "id": "leev",
+    "name": "Leev Marie",
+    "city": "Polch",
+    "postcode": "56751",
+    "address": "Am Bahnhof 5",
+    "website": "https://www.leev-marie.de/",
+    "source": "https://www.leev-marie.de/_files/ugd/88b6d1_62ecad4c25214a379b3daaab9f77153f.pdf",
+    "kind": "Kartenpreise",
+    "match": "leev marie",
+    "dishes": [
+      [
+        "Schnitzel mit Beilagensalat und Pommes (Beilage gewählt)",
+        24.9,
+        "Schnitzel Wiener Art mit Pommes und Salat"
+      ],
+      [
+        "Jägerschnitzel mit Beilagensalat und Pommes",
+        28.9,
+        "Jägerschnitzel mit Pommes und Salat"
+      ],
+      [
+        "Cordon Bleu mit Beilagensalat und Pommes",
+        28.9,
+        "Cordon Bleu mit Pommes und Salat"
+      ],
+      [
+        "Double Cheeseburger mit Pommes",
+        21.9,
+        "Double Cheeseburger mit Pommes"
+      ],
+      [
+        "Ochsenbäckchen mit Kartoffelstampf und Möhren",
+        29.9,
+        "Ochsenbäckchen mit Kartoffelstampf und Möhren"
+      ],
+      [
+        "Hirschgulasch mit Spätzle und Rotkohl",
+        28.9,
+        "Hirschgulasch mit Spätzle und Rotkohl"
+      ],
+      [
+        "Himmel un Ääd",
+        21.9,
+        "Himmel un Ääd"
+      ],
+      [
+        "Schweinefilet in Pilzrahm mit Spätzle und Salat",
+        27.9,
+        "Schweinefilet in Pilzrahm mit Spätzle und Salat"
+      ],
+      [
+        "Salat mit Ziegenkäse und Roter Bete",
+        19.9,
+        "Salat mit Ziegenkäse und Roter Bete"
+      ],
+      [
+        "Spinatknödel mit Tomatensugo",
+        21.9,
+        "Spinatknödel mit Tomatensugo"
+      ],
+      [
+        "Gulaschsuppe",
+        9.9,
+        "Gulaschsuppe"
+      ],
+      [
+        "Kartoffelsuppe",
+        8.9,
+        "Kartoffelsuppe"
+      ],
+      [
+        "Tomatencremesuppe",
+        8.9,
+        "Tomatencremesuppe"
+      ]
+    ]
+  },
+  {
+    "id": "eltoro",
+    "name": "El Toro",
+    "city": "Polch",
+    "postcode": "56751",
+    "address": "St. Georgenstraße 20–22",
+    "website": "https://www.eltoro-polch.de/",
+    "source": "https://www.eltoro-polch.de/",
+    "kind": "Online-Bestellpreise",
+    "match": "el toro",
+    "online": true,
+    "dishes": [
+      [
+        "Rumpsteak mit Pommes und Salat",
+        19.5,
+        "Rumpsteak mit Pommes und Salat"
+      ],
+      [
+        "Rumpsteak Jäger Art (200 g) mit Pommes und Salat",
+        22,
+        "Rumpsteak Jäger 200 g mit Pommes und Salat"
+      ],
+      [
+        "Pizza Salami",
+        8.5,
+        "Pizza Salami"
+      ],
+      [
+        "Pizza Margherita",
+        6.5,
+        "Pizza Margherita"
+      ],
+      [
+        "Pizza Funghi",
+        8.5,
+        "Pizza Funghi"
+      ],
+      [
+        "Pizza Prosciutto",
+        8.5,
+        "Pizza Prosciutto"
+      ],
+      [
+        "Pizza Hawaii",
+        8.5,
+        "Pizza Hawaii"
+      ],
+      [
+        "Pizza Tonno",
+        8.5,
+        "Pizza Tonno"
+      ],
+      [
+        "Chicken Curry mit Basmatireis",
+        13.5,
+        "Chicken Curry mit Reis"
+      ],
+      [
+        "Hähnchensalat",
+        9.5,
+        "Hähnchensalat El Toro"
+      ]
+    ]
+  },
+  {
+    "id": "dalmacija",
+    "name": "Dalmacija",
+    "city": "Polch",
+    "postcode": "56751",
+    "address": "Marktplatz 9",
+    "website": "https://dalmacijapolch.wordpress.com/",
+    "source": "https://drive.google.com/file/d/16TFoff2G-njttLZVGrkx-MLNNPULjWEm/view?usp=sharing",
+    "kind": "Sommerkarte 2026 – historische Preisangaben",
+    "match": "dalmacija",
+    "historic": true,
+    "dishes": [
+      [
+        "Ćevapčići (6 Stück) mit Pommes und Djuvec-Reis",
+        19.9,
+        "Ćevapčići mit Pommes und Djuvec-Reis"
+      ],
+      [
+        "Grillteller mit Pommes und Djuvec-Reis",
+        23.8,
+        "Grillteller mit Pommes und Djuvec-Reis"
+      ],
+      [
+        "Rumpsteak 220 g mit Pommes und Kräuterbutter",
+        31.5,
+        "Rumpsteak 220 g mit Pommes"
+      ],
+      [
+        "Rumpsteak 320 g mit Pommes und Kräuterbutter",
+        34.5,
+        "Rumpsteak 320 g mit Pommes"
+      ],
+      [
+        "Schnitzel Wiener Art mit Pommes",
+        18.5,
+        "Schnitzel Wiener Art mit Pommes"
+      ],
+      [
+        "Cordon Bleu mit Pommes",
+        19.9,
+        "Cordon Bleu mit Pommes"
+      ],
+      [
+        "Cheeseburger mit Pommes",
+        18.2,
+        "Cheeseburger mit Pommes"
+      ],
+      [
+        "Tomatensuppe",
+        6.2,
+        "Tomatencremesuppe"
+      ],
+      [
+        "Lachsfilet mit Kartoffeln",
+        26.8,
+        "Lachsfilet mit Kartoffeln"
+      ]
+    ]
+  },
+  {
+    "id": "kebap",
+    "name": "Polcher Kebap Haus",
+    "city": "Polch",
+    "postcode": "56751",
+    "address": "Vormaystraße 24",
+    "website": "https://www.polcher-kebap-haus.de/",
+    "source": "https://www.polcher-kebap-haus.de/",
+    "kind": "Online-Bestellpreise",
+    "match": "polcher keb",
+    "online": true,
+    "dishes": [
+      [
+        "Drehspieß im Fladenbrot",
+        8.5,
+        "Drehspieß im Fladenbrot"
+      ],
+      [
+        "Drehspießteller mit Pommes und Salat (Beilage gewählt)",
+        13.5,
+        "Drehspießteller mit Pommes und Salat"
+      ],
+      [
+        "Falafelteller mit Pommes und Salat (Beilage gewählt)",
+        12.5,
+        "Falafelteller mit Pommes und Salat"
+      ],
+      [
+        "Spaghetti Bologna",
+        10.5,
+        "Spaghetti Bolognese"
+      ],
+      [
+        "Spaghetti Carbonara (Sahne, Schinken, Ei)",
+        11.5,
+        "Spaghetti Carbonara mit Sahne und Schinken"
+      ],
+      [
+        "Schnitzel Wiener Art mit Pommes und Salat",
+        13,
+        "Schnitzel Wiener Art mit Pommes und Salat"
+      ],
+      [
+        "Jägerschnitzel mit Pommes und Salat",
+        14.5,
+        "Jägerschnitzel mit Pommes und Salat"
+      ],
+      [
+        "Pommes frites",
+        3.5,
+        "Pommes frites"
+      ]
+    ]
+  },
+  {
+    "id": "piazza",
+    "name": "La Piazza",
+    "city": "Mayen",
+    "postcode": "56727",
+    "address": "Am Brückentor 21",
+    "website": "https://lapiazza-mayen.de/",
+    "source": "https://lapiazza-mayen.de/wp-content/uploads/2026/02/Ristorante-La-Piazza_Speisekarte-A5.pdf",
+    "kind": "Veröffentlichte Speisekarte (PDF)",
+    "match": "la piazza",
+    "dishes": [
+      [
+        "Schnitzel Wiener Art mit Pommes und Salat",
+        17,
+        "Schnitzel Wiener Art mit Pommes und Salat"
+      ],
+      [
+        "Jägerschnitzel mit Pommes und Salat",
+        19.5,
+        "Jägerschnitzel mit Pommes und Salat"
+      ],
+      [
+        "Pizza Salami",
+        11,
+        "Pizza Salami"
+      ],
+      [
+        "Pizza Margherita",
+        9,
+        "Pizza Margherita"
+      ],
+      [
+        "Pizza Hawaii",
+        13,
+        "Pizza Hawaii"
+      ],
+      [
+        "Spaghetti Bolognese",
+        14,
+        "Spaghetti Bolognese"
+      ],
+      [
+        "Spaghetti Carbonara",
+        15,
+        "Spaghetti Carbonara"
+      ],
+      [
+        "Penne Arrabbiata",
+        13,
+        "Penne Arrabbiata"
+      ],
+      [
+        "Lasagne al Forno",
+        13,
+        "Lasagne al Forno mit Schinken"
+      ],
+      [
+        "Hähnchenbrust mit Pommes und Salat",
+        19,
+        "Hähnchenbrust mit Pommes und Salat"
+      ],
+      [
+        "Bistecca Griglia mit Rosmarinkartoffeln und Gemüse",
+        29,
+        "Rumpsteak mit Rosmarinkartoffeln und Gemüse"
+      ],
+      [
+        "Tomatensuppe",
+        6.5,
+        "Tomatencremesuppe"
+      ]
+    ]
+  },
+  {
+    "id": "lenchen",
+    "name": "Café Tante Lenchen",
+    "city": "Lahnstein",
+    "postcode": "56112",
+    "address": "Auf Ahl 2",
+    "website": "https://tante-lenchen.odpc.de/",
+    "source": "https://tante-lenchen.odpc.de/speisekarte/",
+    "kind": "Winterkarte ab 1.11.2026",
+    "match": "tante lenchen",
+    "dishes": [
+      [
+        "Schweineschnitzel Wiener Art mit Pommes und Salat",
+        18.5,
+        "Schnitzel Wiener Art mit Pommes und Salat"
+      ],
+      [
+        "Schweineschnitzel mit Schmorzwiebeln und Pommes, Salat",
+        18.5,
+        "Zwiebelschnitzel mit Pommes und Salat"
+      ],
+      [
+        "Schweineschnitzel mit Jalapeño, Paprika, Pommes und Salat",
+        18.5,
+        "Paprikaschnitzel mit Pommes und Salat"
+      ],
+      [
+        "Schweineschnitzel mit Champignons, Pommes und Salat",
+        19.5,
+        "Jägerschnitzel mit Pommes und Salat"
+      ],
+      [
+        "Zürcher Kalbsgeschnetzeltes mit Rösti und Salat",
+        21.5,
+        "Zürcher Geschnetzeltes mit Rösti und Salat"
+      ],
+      [
+        "Schweinebraten mit Semmelknödel und Rotkohl",
+        18.5,
+        "Schweinebraten mit Semmelknödel und Rotkohl"
+      ],
+      [
+        "Semmelknödel in Champignon-Cognac-Sahnesauce",
+        14.5,
+        "Semmelknödel in Pilzrahm"
+      ],
+      [
+        "Kartoffelauflauf mit Brokkoli und Blumenkohl",
+        16.5,
+        "Kartoffelauflauf mit Brokkoli und Blumenkohl"
+      ],
+      [
+        "Kürbis-Ingwer-Suppe",
+        9.5,
+        "Kürbis-Ingwer-Suppe"
+      ],
+      [
+        "Gulaschsuppe",
+        10.5,
+        "Gulaschsuppe"
+      ],
+      [
+        "Maronensuppe",
+        9.5,
+        "Maronensuppe"
+      ]
+    ]
+  }
+];
+const Q=(name,g,price,loss=0)=>ingredient(name,g,price,loss);
+const fries=()=>Q('Pommes frites',200,2.4,5), sideSalad=()=>Q('Beilagensalat mit Dressing',120,4.2,10),
+ oil=()=>Q('Öl und Gewürze',20,5), rice=()=>Q('Djuvec-Reis, gekocht',170,2.5);
+const schnitzel=(salad=true,extra=[])=>[Q('Schweineschnitzel',200,9.5,5),Q('Panade und Ei',65,3.8),oil(),fries(),...(salad?[sideSalad()]:[]),...extra];
+const steak=(g,salad=true,veg=false,extra=[])=>[Q('Rumpsteak',g,22,10),veg?Q('Rosmarinkartoffeln',230,2.5,10):fries(),...(veg?[Q('Gemüse',150,3.5,10)]:salad?[sideSalad()]:[]),Q('Kräuterbutter',30,8),oil(),...extra];
+const pizza=(extra=[])=>[Q('Pizzateig',250,1.8),Q('Tomatensauce',90,2.5),Q('Käse',110,8),...extra];
+const burger=(g=150)=>[Q('Rindfleischpatty',g,10,5),Q('Briochebrötchen',85,4),Q('Käse',g>200?60:30,8),Q('Salat, Zwiebeln, Sauce, Gurken',100,6),fries()];
+const kebap=(plate=false,veggie=false)=>[Q(veggie?'Falafel':'Drehspießfleisch (Annahme)',plate?180:140,veggie?6:9,8),Q('Salat, Gemüse, Sauce',120,4.5),plate?fries():Q('Fladenbrot',100,3),oil()];
+const quickRecipes={
+ 'Schnitzel Wiener Art mit Pommes und Salat':[16,schnitzel()],
+ 'Schnitzel Wiener Art mit Pommes':[16,schnitzel(false)],
+ 'Jägerschnitzel mit Pommes und Salat':[18,schnitzel(true,[Q('Champignons und Rahmsauce',150,5,8)])],
+ 'Paprikaschnitzel mit Pommes und Salat':[18,schnitzel(true,[Q('Paprika-Tomatensauce',140,4,8)])],
+ 'Zwiebelschnitzel mit Pommes und Salat':[18,schnitzel(true,[Q('Röstzwiebeln und Sauce',100,4,10)])],
+ 'Cordon Bleu mit Pommes und Salat':[19,schnitzel(true,[Q('Schinken und Käse',85,9)])],
+ 'Cordon Bleu mit Pommes':[19,schnitzel(false,[Q('Schinken und Käse',85,9)])],
+ 'Rumpsteak 250 g mit Pommes und Salat':[19,steak(250)],
+ 'Rumpsteak mit Pommes und Salat':[19,steak(200)],
+ 'Rumpsteak Jäger 200 g mit Pommes und Salat':[20,steak(200,true,false,[Q('Champignons und Zwiebeln',120,4.5,8)])],
+ 'Rumpsteak 220 g mit Pommes':[19,steak(220,false)],
+ 'Rumpsteak 320 g mit Pommes':[21,steak(320,false)],
+ 'Rumpsteak mit Rosmarinkartoffeln und Gemüse':[20,steak(250,false,true)],
+ 'Hähnchenbrust mit Pommes und Salat':[16,[Q('Hähnchenbrust',210,10,8),fries(),sideSalad(),oil()]],
+ 'Schweinefilet in Pilzrahm mit Spätzle und Salat':[20,[Q('Schweinefilet',220,13,8),Q('Spätzle, gekocht',200,2.5),Q('Pilzrahmsauce',150,5,8),sideSalad(),oil()]],
+ 'Schweinebraten mit Semmelknödel und Rotkohl':[18,[Q('Schweinebraten',220,10,12),Q('Semmelknödel',200,3),Q('Rotkohl',180,2.5),Q('Bratensauce',100,4)]],
+ 'Currywurst mit Pommes':[10,[Q('Bratwurst',180,7.5,5),fries(),Q('Currysauce',100,3.5),oil()]],
+ 'Pizza Salami':[14,pizza([Q('Salami',65,12)])],
+ 'Pizza Margherita':[12,pizza([Q('Basilikum und Öl',15,8)])],
+ 'Pizza Funghi':[13,pizza([Q('Champignons',100,4,5)])],
+ 'Pizza Prosciutto':[13,pizza([Q('Kochschinken',80,8)])],
+ 'Pizza Hawaii':[13,pizza([Q('Kochschinken',80,8),Q('Ananas',100,3)])],
+ 'Pizza Tonno':[14,pizza([Q('Thunfisch',90,12),Q('Zwiebeln',50,2)])],
+ 'Spaghetti Bolognese':[13,[Q('Pasta trocken',125,2.3),Q('Hackfleisch',120,10.5,5),Q('Tomaten und Gemüse',200,2.8,8),Q('Parmesan und Öl',30,12)]],
+ 'Spaghetti Carbonara':[13,[Q('Pasta trocken',125,2.3),Q('Speck',75,12),Q('Ei',60,4),Q('Hartkäse',40,16)]],
+ 'Spaghetti Carbonara mit Sahne und Schinken':[13,[Q('Pasta trocken',125,2.3),Q('Kochschinken',90,8),Q('Ei',60,4),Q('Sahne',100,4.5)]],
+ 'Penne Arrabbiata':[11,[Q('Penne trocken',125,2.3),Q('Tomatensauce',200,2.5),Q('Knoblauch, Chili und Olivenöl',30,7)]],
+ 'Lasagne al Forno':[16,[Q('Nudelplatten',120,3),Q('Hackfleisch',130,10.5,5),Q('Tomatensauce',150,2.5),Q('Béchamelsauce',110,4),Q('Käse',65,8)]],
+ 'Lasagne al Forno mit Schinken':[16,[Q('Nudelplatten',120,3),Q('Hackfleisch',110,10.5,5),Q('Tomatensauce',150,2.5),Q('Béchamelsauce',110,4),Q('Kochschinken',40,8),Q('Käse',65,8)]],
+ 'Cheeseburger mit Pommes':[15,burger()],
+ 'Double Cheeseburger mit Pommes':[17,burger(300)],
+ 'Drehspieß im Fladenbrot':[8,kebap()],
+ 'Drehspießteller mit Pommes und Salat':[12,kebap(true)],
+ 'Falafelteller mit Pommes und Salat':[12,kebap(true,true)],
+ 'Gyrosteller mit Pommes und Salat':[15,[Q('Gyrosfleisch',220,10,8),fries(),sideSalad(),Q('Tzatziki',100,4),oil()]],
+ 'Ćevapčići mit Pommes und Djuvec-Reis':[16,[Q('Ćevapčići aus gemischtem Hackfleisch',210,10,8),fries(),rice(),Q('Zwiebeln und Ajvar',60,4),oil()]],
+ 'Grillteller mit Pommes und Djuvec-Reis':[20,[Q('Gemischtes Grillfleisch (Annahme)',320,14,10),fries(),rice(),Q('Zwiebeln und Ajvar',60,4),oil()]],
+ 'Himmel un Ääd':[16,[Q('Blutwurst',180,9,5),Q('Kartoffelstampf',250,2.5),Q('Apfel',160,2.6,10),Q('Zwiebeln',100,2.5),oil()]],
+ 'Ochsenbäckchen mit Kartoffelstampf und Möhren':[22,[Q('Ochsenbäckchen',250,18,15),Q('Kartoffelstampf',230,2.5),Q('Möhren',140,2,10),Q('Rotweinjus',120,6)]],
+ 'Hirschgulasch mit Spätzle und Rotkohl':[22,[Q('Hirschfleisch',230,24,10),Q('Spätzle, gekocht',200,2.5),Q('Rotkohl',160,2.5),Q('Waldpilzsauce',140,5)]],
+ 'Zürcher Geschnetzeltes mit Rösti und Salat':[19,[Q('Kalbfleisch',200,24,8),Q('Rösti',220,3),Q('Pilze und Rahmsauce',160,5),sideSalad()]],
+ 'Spinatknödel mit Tomatensugo':[16,[Q('Spinatknödel',270,4.5),Q('Tomatensugo',150,3),Q('Parmesan',30,16)]],
+ 'Semmelknödel in Pilzrahm':[15,[Q('Semmelknödel',260,3),Q('Champignons',160,4,8),Q('Sahne und Gewürze',120,5),oil()]],
+ 'Kartoffelauflauf mit Brokkoli und Blumenkohl':[16,[Q('Kartoffeln',260,2,10),Q('Brokkoli und Blumenkohl',200,3.5,10),Q('Sahne',120,4),Q('Käse',70,8)]],
+ 'Gemischter Salat mit Hähnchenbrust':[12,[Q('Gemischter Salat',250,4,12),Q('Hähnchenbrust',150,10,8),Q('Dressing',45,5),Q('Brot',70,3)]],
+ 'Hähnchensalat El Toro':[12,[Q('Gemischter Salat',250,4,12),Q('Hähnchenbrust',140,10,8),Q('Käse, Oliven und Ananas',90,6),Q('Dressing',45,5)]],
+ 'Salat mit Ziegenkäse und Roter Bete':[12,[Q('Blattsalat',200,4,12),Q('Ziegenkäse',100,13),Q('Rote Bete',120,2.5),Q('Dressing',45,5)]],
+ 'Tomatencremesuppe':[8,[Q('Tomaten',230,2.5,8),Q('Brühe und Sahne',170,3),oil()]],
+ 'Gulaschsuppe':[9,[Q('Rindfleisch',130,16,8),Q('Paprika, Zwiebeln und Kartoffeln',180,3,10),Q('Brühe und Gewürze',180,2.5)]],
+ 'Kartoffelsuppe':[8,[Q('Kartoffeln',220,2,10),Q('Suppengemüse, Brühe und Sahne',200,3.5),oil()]],
+ 'Kürbis-Ingwer-Suppe':[8,[Q('Kürbis',240,3,10),Q('Ingwer, Brühe und Sahne',180,4),oil()]],
+ 'Maronensuppe':[8,[Q('Maronen',140,9,5),Q('Brühe und Sahne',230,3.5),oil()]],
+ 'Pommes frites':[6,[Q('Pommes frites',250,2.4,5),oil()]],
+ 'Chicken Curry mit Reis':[15,[Q('Hähnchenbrust',210,10,8),Q('Basmatireis, gekocht',220,2.5),Q('Currysauce',170,4.5),oil()]],
+ 'Lachsfilet mit Kartoffeln':[18,[Q('Lachsfilet',200,22,8),Q('Kartoffeln',240,2,10),Q('Butter und Gewürze',25,8)]]
+};
+function makeQuickDish(model,name=model,price=NaN){
+ const rec=quickRecipes[model];
+ if(!rec)return makeDish(name,price);
+ return{id:++seq,name,price,vat:7,minutes:rec[0],ing:rec[1].map(x=>({...x})),drink:false,estimated:true,confirmed:false};
+}
 function guestAssessment(d,c){if(!c||!validNumber(d.price,.01))return {key:'gray',label:'Noch nicht bewertbar'};if(d.price<c.low)return {key:'green',label:'Günstig'};if(d.price>c.high)return {key:'red',label:'Eher teuer'};return {key:'orange',label:'Fairer Preis'}}
 function guestOverview(d,c){let a=guestAssessment(d,c);return '<div class="guest-numbers">'+metric('Kartenpreis',validNumber(d.price,.01)?eur(d.price):'–')+metric('Fair geschätzt',c?eur(c.target):'–','target')+'</div><div class="guest-grade '+a.key+'"><span aria-hidden="true">●</span> '+a.label+'</div>'+(!c?'<p class="muted guest-hint">Für dieses Gericht fehlt eine passende Rezeptvorlage.</p>':!validNumber(d.price,.01)?'<p class="muted guest-hint">Kartenpreis eingeben, um die Ampel zu sehen.</p>':'')}
 function guestExplanation(d,c){if(!c)return '<p>Eine verlässliche Schätzung ist ohne Rezeptannahme nicht möglich. Im Gastronomiemodus können Zutaten ergänzt werden.</p>';let vat=c.target*d.vat/(100+d.vat),profit=c.target-vat-c.cost;return '<p>Geschätzte Zusammensetzung des fairen Preises pro Portion:</p><dl class="guest-costs">'+[['Zutaten',c.goods],['Personal',c.labor],['Energie & Wasser',c.energy],['Miete & sonstige Kosten',c.overhead],['Gewinnreserve',profit],['Umsatzsteuer',vat]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+eur(v)+'</dd></div>').join('')+'</dl><p>Faire Orientierungs-Spanne: <b>'+eur(c.low)+' – '+eur(c.high)+'</b>. Modellwerte, keine geprüften Einkaufspreise oder tatsächlichen Kosten dieses Betriebs.</p>'}
-function updateQuick(){if(!quickDish)return;let raw=$('quickPrice').value.trim().replace(',','.');quickDish.price=raw===''?NaN:Number(raw);let c=calculate(quickDish);$('quickOverview').innerHTML=guestOverview(quickDish,c);$('quickBreakdown').innerHTML=guestExplanation(quickDish,c)}
-function initQuick(){let select=$('quickDish');select.innerHTML=quickPresets.map(n=>'<option>'+esc(n)+'</option>').join('');const choose=()=>{quickDish=makeDish(select.value,NaN);$('quickPrice').value='';$('quickExampleNote').hidden=true;updateQuick()};select.onchange=choose;$('quickPrice').oninput=()=>{$('quickExampleNote').hidden=true;updateQuick()};$('quickForm').onsubmit=e=>{e.preventDefault();updateQuick();$('quickOverview').focus()};$('quickExample').onclick=()=>{$('quickPrice').value=({'Schnitzel mit Pommes und Salat':'19,90','Spaghetti Bolognese':'13,90','Pizza Salami':'12,90'})[select.value]||String((calculate(quickDish)?.target||12).toFixed(2)).replace('.',',');$('quickExampleNote').hidden=false;updateQuick()};choose()}
+function updateQuick(){
+ const out=$('quickOverview'),breakdown=$('quickBreakdown');
+ if(!quickDish){out.innerHTML='<div class="guest-numbers">'+metric('Kartenpreis','–')+metric('Fair geschätzt','–','target')+'</div><p class="muted">Wähle ein Gericht aus.</p>';breakdown.innerHTML='';return}
+ let raw=$('quickPrice').value.trim().replace(',','.');quickDish.price=raw===''?NaN:Number(raw);
+ let c=calculate(quickDish);
+ out.innerHTML=guestOverview(quickDish,c);
+ breakdown.innerHTML=guestExplanation(quickDish,c)+'<p class="muted"><b>Angenommene Portion:</b> '+quickDish.ing.map(i=>esc(i.name)+' '+Math.round(i.g)+' g').join(' · ')+'</p>';
+}
+function initQuick(){
+ const choice=$('quickMenu'),select=$('quickDish'),price=$('quickPrice'),source=$('quickMenuInfo'),note=$('quickPriceNote'),full=$('quickFullMenu');
+ choice.innerHTML='<option value="">Eigenen Preis prüfen (ohne Restaurant)</option>'+quickMenus.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name+' · '+r.city)+'</option>').join('');
+ const menu=()=>quickMenus.find(r=>r.id===choice.value);
+ const selected=()=>menu()?.dishes.find(d=>d[0]===select.value);
+ const clear=()=>{quickDish=null;price.value='';price.placeholder='Preis eingeben';note.textContent='';note.hidden=true;updateQuick()};
+ const choose=()=>{
+  clear();
+  if(!select.value)return;
+  const r=menu(),row=selected();
+  if(r&&!row)return;
+  quickDish=makeQuickDish(row?row[2]:select.value,select.value);
+  if(row){if(!r.historic)price.value=row[1].toFixed(2).replace('.',',');
+   note.hidden=false;note.textContent=r.historic?'Veröffentlichter Sommerpreis: '+eur(row[1])+'. Aktuellen Kartenpreis bitte eingeben.':r.online?'Online-Bestellpreis: '+eur(row[1])+' · vor Ort ggf. abweichend. Vergleich mit Restaurant-Modell.':'Veröffentlichter Kartenpreis: '+eur(row[1])+' · bei Bedarf korrigieren.'}
+  updateQuick();
+ };
+ const changeMenu=()=>{
+  clear();const r=menu();
+  select.innerHTML='<option value="">Gericht auswählen</option>'+(r?r.dishes.map(d=>'<option value="'+esc(d[0])+'">'+esc(d[0])+' · '+eur(d[1])+'</option>').join(''):Object.entries(quickGroups).map(([group,names])=>'<optgroup label="'+esc(group)+'">'+names.map(n=>'<option>'+esc(n)+'</option>').join('')+'</optgroup>').join(''));
+  select.value='';source.hidden=!r;full.hidden=!r;
+  if(r)source.innerHTML=esc(r.kind)+' · geprüft 29.12.2026 · <a target="_blank" rel="noopener" href="'+esc(r.source)+'">Originalspeisekarte öffnen ↗</a>'+(r.historic?' · Aktualität im Dezember nicht bestätigt.':' · Preise können sich ändern.');
+  else source.innerHTML='';
+ };
+ choice.onchange=changeMenu;
+ select.onchange=choose;
+ price.oninput=()=>{const r=menu();if(r){note.hidden=false;note.textContent='Eigene Preiseingabe · ursprüngliche Karte siehe Quelle.'}else{note.hidden=true;note.textContent=''}updateQuick()};
+ $('quickForm').onsubmit=e=>{e.preventDefault();updateQuick();$('quickOverview').focus()};
+ full.onclick=()=>{const r=menu();if(r){selectRestaurant({name:r.name,city:r.city,postcode:r.postcode,address:r.address,website:r.website,menu:r.online?r.website:r.source});$('analyse').scrollIntoView({behavior:'smooth'})}};
+ choice.value='';changeMenu();
+}
 function field(label,key,v,type='number',extra=''){return '<label>'+label+'<input data-field="'+key+'" type="'+type+'" value="'+esc(v)+'" '+extra+'></label>'}
 function ingredientHTML(i,index){return '<div class="ingredient" data-index="'+index+'">'+field('Zutat','name',i.name,'text')+field('Gramm netto','g',i.g,'number','min="0" step="1"')+field('€/kg netto','price',i.price,'number','min="0" step=".01"')+field('Verlust %','loss',i.loss,'number','min="0" max="99" step="1"')+'<label class="widesource">Preisquelle / Beleg<input data-field="source" placeholder="Angebot / Rechnung" value="'+esc(i.source)+'"></label><label>Preisdatum<input data-field="date" type="date" value="'+esc(i.date)+'"></label><label>Gültig bis (optional)<input data-field="until" type="date" value="'+esc(i.until)+'"></label><button class="remove" data-action="removeIng" title="Zutat löschen">×</button><span class="ingredient-cost" aria-label="Zutatenkosten pro Portion"></span><div class="price-actions"><span class="source-badge"></span><a class="price-search" target="_blank" rel="noopener">Aktuelle Angebote suchen</a><button class="secondary" data-action="pricePanel">Produktlink prüfen</button></div><div class="price-check" hidden><label>Öffentlicher Produktlink<input class="price-url-input" type="url" placeholder="https://…"></label><button class="secondary" data-action="checkPrice">Preis jetzt abrufen</button><div class="price-result" role="status"></div></div></div>'}
 function dishHTML(d){return '<article class="dish" data-id="'+d.id+'"><div class="dish-title"><h3>'+esc(d.name||'Neues Gericht')+'</h3><button data-business data-action="delete" title="Gericht löschen">×</button></div><div data-guest class="guest-card"><div class="guest-overview"></div><details class="guest-explanation"><summary>Wie setzt sich der Preis zusammen?</summary><div class="guest-breakdown"></div></details><details class="guest-correction"><summary>Kartenpreis korrigieren</summary>'+field('Kartenpreis €','price',d.price,'number','min="0.01" step=".01"')+'</details></div><div data-business class="metrics"></div><div data-business class="costbar"></div><div data-business class="calc-status"></div><details data-business class="business-details"><summary>Rezeptur, Preisquellen & Annahmen bearbeiten</summary><div class="fields">'+field('Gericht','name',d.name,'text')+field('Kartenpreis brutto €','price',d.price,'number','min="0" step=".01"')+field('Personalminuten','minutes',d.minutes,'number','min="0" step=".5"')+'<label>MwSt.<select data-field="vat"><option value="7" '+(d.vat===7?'selected':'')+'>7 %</option><option value="19" '+(d.vat===19?'selected':'')+'>19 %</option></select></label></div><p class="muted">Gramm verzehrfertiger Anteil; Preis netto pro kg. Für Stückware den Kilopreis umrechnen. Jede Rezeptur vor Verwendung prüfen.</p><div class="ingredients">'+d.ing.map(ingredientHTML).join('')+'</div><button class="secondary" data-action="addIng" style="margin-top:12px">+ Zutat</button><label style="margin-top:12px"><input type="checkbox" data-field="confirmed" '+(d.confirmed?'checked':'')+' style="width:auto;margin-right:6px"> Rezeptur und Mengen selbst geprüft</label></details></article>'}
@@ -119,7 +682,7 @@ const normalizeSearch=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]
 function isGoogleLink(url){try{let h=new URL(url).hostname;return /^(?:(?:www|maps)\.)?google\.(?:com|de|at|ch)$|^maps\.app\.goo\.gl$|^goo\.gl$/i.test(h)}catch{return false}}
 function mapsName(url){try{let u=new URL(url),p=u.pathname.match(/\/maps\/place\/([^/]+)/);let q=p?decodeURIComponent(p[1].replace(/\+/g,' ')):u.searchParams.get('query')||u.searchParams.get('q');return q&&!/^[-\d.,\s]+$/.test(q)?q.trim():''}catch{return ''}}
 let directoryPromise=null,searchCounter=0,selectedRestaurant=null,geoLocation=null,menuBusy=false;
-async function directory(){if(!directoryPromise)directoryPromise=fetch('restaurants.json?v=20261229-5').then(r=>{if(!r.ok)throw Error('Restaurantverzeichnis nicht erreichbar');return r.json()}).then(data=>{for(let r of data.restaurants){if(/dalmacija/i.test(r.name)&&normalizeSearch(r.city)==='polch'){r.website='https://dalmacijapolch.wordpress.com/';r.menu='';r.source='Restaurantwebsite (geprüft 29.12.2026)';r.fallbackMenu='https://www.speisekarte.de/polch/restaurant/hotel_und_restaurant_dalmacija/speisekarte'}}return data}).catch(e=>{directoryPromise=null;throw e});return directoryPromise}
+async function directory(){if(!directoryPromise)directoryPromise=fetch('restaurants.json?v=20261229-5').then(r=>{if(!r.ok)throw Error('Restaurantverzeichnis nicht erreichbar');return r.json()}).then(data=>{for(const r of quickMenus){let found=data.restaurants.find(x=>normalizeSearch(x.city)===normalizeSearch(r.city)&&normalizeSearch(x.name).includes(normalizeSearch(r.match)));if(found){Object.assign(found,{website:r.website,menu:r.online?r.website:r.source,address:r.address,postcode:r.postcode,city:r.city,source:'Originalspeisekarte (geprüft 29.12.2026)'});}else{let center=placeCenter(data,r.postcode+' '+r.city);data.restaurants.push({name:r.name,city:r.city,postcode:r.postcode,address:r.address,website:r.website,menu:r.online?r.website:r.source,category:'restaurant',source:'Originalspeisekarte (geprüft 29.12.2026)',...(center?{coords:center,approxCity:true}:{})})}}return data}).catch(e=>{directoryPromise=null;throw e});return directoryPromise}
 function rankRestaurants(rows,query,location){const q=normalizeSearch(query),loc=normalizeSearch(location),words=q.split(' ').filter(x=>x.length>1&&!['restaurant','cafe','gaststatte','in'].includes(x));return rows.map(r=>{let n=normalizeSearch(r.name),a=normalizeSearch([r.city,r.postcode,r.address].join(' ')),all=n+' '+a;let score=n===q?100:n.includes(q)||q.startsWith(n+' ')?75:words.length&&words.every(w=>all.includes(w))&&words.some(w=>n.includes(w))?45:0;if(!score&&(!words.length||['restaurants','cafes','gastronomie'].includes(q))&&loc&&a.includes(loc))score=30;if(!score)return null;score+=loc&&a.includes(loc)?20:0;score+=r.website||r.menu?5:0;return {r,score}}).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,15).map(x=>x.r)}
 function externalGoogle(q){return 'https://www.google.com/search?q='+encodeURIComponent(q+' Speisekarte')}
 function distanceKm(a,b){const rad=Math.PI/180,dy=(b[0]-a[0])*rad,dx=(b[1]-a[1])*rad,h=Math.sin(dy/2)**2+Math.cos(a[0]*rad)*Math.cos(b[0]*rad)*Math.sin(dx/2)**2;return 6371*2*Math.asin(Math.min(1,Math.sqrt(h)))}
