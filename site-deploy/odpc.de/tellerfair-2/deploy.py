@@ -17,18 +17,19 @@ def api(url):
     return json.loads(get('inspect.php?'+urllib.parse.urlencode({'kind':'menu','url':url})))
 def qa():
     page=get('?qa='+str(time.time_ns()))
-    assert b'app.js?v=20261229-15' in page
+    assert b'app.js?v=20261229-16' in page
     assert b'id="perspectives"' in page and page.index(b'id="perspectives"') < page.index(b'id="quickCheck"')
     assert b'data-mode="guest"' in page and b'data-mode="business"' in page
-    assert b'function startMenuSearch' in get('app.js?v=20261229-15')
-    assert b'function guestAssessment' in get('app.js?v=20261229-15')
-    assert b'function sameRestaurantWebsite' in get('app.js?v=20261229-15') and b'id="quickFallback"' in page
-    assert b'const quickMenus=' in get('app.js?v=20261229-15')
-    assert b'function quickOpenMap' in get('app.js?v=20261229-15')
+    assert b'function startMenuSearch' in get('app.js?v=20261229-16')
+    assert b'function guestAssessment' in get('app.js?v=20261229-16')
+    assert b'function quickProgressMenu' in get('app.js?v=20261229-16')
+    assert b'function sameRestaurantWebsite' in get('app.js?v=20261229-16') and b'id="quickFallback"' in page
+    assert b'const quickMenus=' in get('app.js?v=20261229-16')
+    assert b'function quickOpenMap' in get('app.js?v=20261229-16')
     assert b'OpenStreetMap' in get('datenschutz.html')
-    assert hashlib.sha256(get('locations-de.json.gz?v=20261229-15')).digest()==hashlib.sha256((HERE/'locations-de.json.gz').read_bytes()).digest()
-    assert hashlib.sha256(get('app.js?v=20261229-15')).digest()==hashlib.sha256((HERE/'app.js').read_bytes()).digest()
-    directory=json.loads(get('restaurants.json?v=20261229-15'))
+    assert hashlib.sha256(get('locations-de.json.gz?v=20261229-16')).digest()==hashlib.sha256((HERE/'locations-de.json.gz').read_bytes()).digest()
+    assert hashlib.sha256(get('app.js?v=20261229-16')).digest()==hashlib.sha256((HERE/'app.js').read_bytes()).digest()
+    directory=json.loads(get('restaurants.json?v=20261229-16'))
     assert len(directory['restaurants'])>1000 and sum(bool(r['website']) for r in directory['restaurants'])>100
     assert any('Tante Lenchen' in r['name'] and 'tante-lenchen.odpc.de' in r['website'] for r in directory['restaurants'])
     assert len(directory['places'])>100 and sum(bool(r.get('coords')) for r in directory['restaurants'])>1000
