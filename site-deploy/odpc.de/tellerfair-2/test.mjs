@@ -34,29 +34,39 @@ let steak=makeQuickDish('Rumpsteak 250 g mit Pommes und Salat');assert.ok(steak.
 for(const m of quickMenus){assert.match(m.source,/^https:\/\//);assert.equal(new Set(m.dishes.map(d=>d[0])).size,m.dishes.length,m.name);for(const [name,price,model] of m.dishes){assert.ok(price>0);assert.ok(quickRecipes[model],m.name+' '+name+' lacks explicit recipe');const d=makeQuickDish(model,name,price);assert.ok(calculate(d)?.target>0);assert.equal(d.vat,7);assert.ok(d.ing.every(i=>i.source.includes('Modellschätzung')));}}
 console.log('PASS:',quickPresets.length,'standard dishes,',quickMenus.reduce((n,r)=>n+r.dishes.length,0),'regional menu entries, steak sides, model tax, traffic-light boundaries');
 
-// Regression: price belongs only to selected dish/restaurant, not the next dish.
-// Persist mock controls to exercise actual event handlers and rendered verdict.
-const controls=new Map(),realLookup=env.document.getElementById;
-env.document.getElementById=id=>{
-  if(!id.startsWith('quick'))return realLookup(id);
-  if(!controls.has(id))controls.set(id,{value:'',placeholder:'',hidden:true,innerHTML:'',textContent:'',focus(){}});
-  return controls.get(id);
-};
-vm.runInContext(app.slice(app.indexOf('function metric('),app.indexOf('function renderStats('))+'\ninitQuick()',env);
-const ctrl=id=>controls.get(id);
-const selectRestaurantQuick=id=>{ctrl('quickMenu').value=id;ctrl('quickMenu').onchange()};
-const selectDish=name=>{ctrl('quickDish').value=name;ctrl('quickDish').onchange()};
-const expectEmpty=()=>{assert.equal(ctrl('quickPrice').value,'');assert.equal(ctrl('quickPrice').placeholder,'Preis eingeben');assert.doesNotMatch(ctrl('quickOverview').innerHTML,/guest-grade (orange|green|red)/)};
-expectEmpty();selectDish('Schnitzel Wiener Art mit Pommes und Salat');expectEmpty();ctrl('quickPrice').value='19,90';ctrl('quickPrice').oninput();assert.doesNotMatch(ctrl('quickOverview').innerHTML,/Noch nicht bewertbar/);
-selectDish('Pizza Salami');expectEmpty();assert.match(ctrl('quickOverview').innerHTML,/guest-grade gray/);assert.doesNotMatch(ctrl('quickOverview').innerHTML,/19,90/);
-selectRestaurantQuick('eltoro');expectEmpty();assert.match(ctrl('quickMenuInfo').innerHTML,/eltoro-polch.de/);selectDish('Pizza Salami');assert.equal(ctrl('quickPrice').value,'8,50');assert.match(ctrl('quickPriceNote').textContent,/Online-Bestellpreis/);
-selectDish('Rumpsteak Jäger Art (200 g) mit Pommes und Salat');assert.equal(ctrl('quickPrice').value,'22,00');assert.match(ctrl('quickBreakdown').innerHTML,/Rumpsteak 200 g/);assert.match(ctrl('quickBreakdown').innerHTML,/Beilagensalat/);
-selectRestaurantQuick('piazza');expectEmpty();selectDish('Pizza Salami');assert.equal(ctrl('quickPrice').value,'11,00');ctrl('quickPrice').value='12,50';ctrl('quickPrice').oninput();assert.match(ctrl('quickPriceNote').textContent,/Eigene Preiseingabe/);selectDish('Schnitzel Wiener Art mit Pommes und Salat');assert.equal(ctrl('quickPrice').value,'17,00');
-selectRestaurantQuick('dalmacija');expectEmpty();selectDish('Ćevapčići (6 Stück) mit Pommes und Djuvec-Reis');expectEmpty();assert.match(ctrl('quickPriceNote').textContent,/Sommerpreis: 19,90/);
-selectRestaurantQuick('');expectEmpty();selectDish('Pizza Salami');expectEmpty();assert.equal(ctrl('quickPriceNote').hidden,true);
-console.log('PASS: independent manual and sourced prices, restaurant switching, historical reference and source handling');
 
+// UI state model: no hard-coded restaurant choices; select dynamically, transfer
+// each published price including an explicitly labelled old menu. A new search
+// or dish cannot inherit another restaurant's price.
+const controls=new Map(),realLookup=env.document.getElementById;
+const elem=()=>({value:'',placeholder:'',hidden:true,disabled:false,innerHTML:'',textContent:'',children:[],focus(){},replaceChildren(...args){this.children=args;this.textContent=''},append(...args){this.children.push(...args);this.textContent+=args.map(x=>typeof x==='string'?x:x.textContent||'').join('')},get options(){return Array.from(this.innerHTML.matchAll(/<option(?: value="([^"]*)")?>([^<]*)<\/option>/g)).map(m=>({value:m[1]??m[2]}))}});
+env.document.createElement=()=>elem();env.document.createTextNode=t=>String(t);
+env.document.getElementById=id=>{
+ if(!id.startsWith('quick'))return realLookup(id);
+ if(!controls.has(id))controls.set(id,elem());
+ return controls.get(id);
+};
+vm.runInContext(app.slice(app.indexOf('function metric('),app.indexOf('function renderStats('))+'\ninitQuick();globalThis.quickQA={quickBeginRestaurant,quickIngestMenu,quickOwnPrice,quickCoords,quickMapOptions,quickSnapshotMenu,quickDECenter};',env);
+const ctrl=id=>controls.get(id), flow=env.quickQA;
+const expectEmpty=()=>{assert.equal(ctrl('quickPrice').value,'');assert.equal(ctrl('quickPrice').placeholder,'Preis eingeben');assert.doesNotMatch(ctrl('quickOverview').innerHTML,/guest-grade (orange|green|red)/)};
+const choose=value=>{ctrl('quickDish').value=value;ctrl('quickDish').onchange()};
+assert.doesNotMatch(ctrl('quickMenu').innerHTML,/El Toro|Dalmacija/);
+choose('Schnitzel Wiener Art mit Pommes und Salat');ctrl('quickPrice').value='19,90';ctrl('quickPrice').oninput();choose('Pizza Salami');expectEmpty();assert.doesNotMatch(ctrl('quickOverview').innerHTML,/19,90/);
+const dynamic=[{name:'El Toro',city:'Polch',coords:[50.3,7.3]},{name:'Dalmacija',city:'Polch',coords:[50.3,7.31]},{name:'Testrestaurant',city:'Mayen',coords:[50.32,7.22]}];flow.quickMapOptions(dynamic);assert.match(ctrl('quickMenu').innerHTML,/El Toro/);assert.match(ctrl('quickMenu').innerHTML,/Testrestaurant/);assert.doesNotMatch(ctrl('quickMenu').innerHTML,/Leev Marie/);
+flow.quickBeginRestaurant(dynamic[0]);expectEmpty();choose('m2');assert.equal(ctrl('quickPrice').value,'8,50');choose('m1');assert.equal(ctrl('quickPrice').value,'22,00');assert.match(ctrl('quickBreakdown').innerHTML,/Rumpsteak 200 g/);
+flow.quickBeginRestaurant(dynamic[1]);expectEmpty();choose('m3');assert.equal(ctrl('quickPrice').value,'34,50');assert.match(ctrl('quickPriceNote').textContent,/heutige Gültigkeit nicht bestätigt/);assert.match(ctrl('quickOverview').innerHTML,/historischem Kartenpreis/);assert.match(ctrl('quickBreakdown').innerHTML,/Rumpsteak 320 g/);
+ctrl('quickPrice').value='36,00';ctrl('quickPrice').oninput();assert.doesNotMatch(ctrl('quickOverview').innerHTML,/historischem Kartenpreis/);
+flow.quickBeginRestaurant(dynamic[2]);expectEmpty();assert.equal(ctrl('quickDish').disabled,true);
+flow.quickIngestMenu([makeDish('Pizza Salami',11),makeDish('Schnitzel mit Pommes und Salat',18.5)],'https://example.test/menu');
+assert.equal(ctrl('quickDish').disabled,false);choose('i0');assert.equal(ctrl('quickPrice').value,'11,00');choose('i1');assert.equal(ctrl('quickPrice').value,'18,50');
+flow.quickIngestMenu([makeDish('Pizza Salami',11),makeDish('Schnitzel mit Pommes und Salat',18.5),makeDish('Currywurst mit Pommes',9.5)],'https://example.test/menu');assert.equal(ctrl('quickPrice').value,'18,50');
+assert.deepEqual(Array.from(flow.quickCoords('https://www.google.com/maps/place/X/@50.298,7.31,15z')), [50.298,7.31]);
+assert.deepEqual(Array.from(flow.quickCoords('https://www.google.com/maps/place/X/data=!3d50.3!4d7.32')), [50.3,7.32]);
+assert.equal(flow.quickCoords('https://www.google.com/maps/place/X'),null);
+assert.deepEqual(Array.from(flow.quickDECenter([['10115','Berlin','Land Berlin',52.5323,13.3846]],'10115 Berlin')),[52.5323,13.3846]);assert.equal(flow.quickDECenter([['12345','Neustadt','A',50,7],['23456','Neustadt','B',53,11]],'Neustadt'),null);
+flow.quickOwnPrice();expectEmpty();choose('Pizza Salami');expectEmpty();
+console.log('PASS: dynamic restaurant choices, actual price transfers, historical price comparison, parsed menus, Google Maps coordinates, no stale prices');
 let mockData={places:[['Polch',50.3,7.3,'town']],restaurants:[{name:'Hotel - Restaurant Dalmacija',city:'Polch',coords:[50.29849,7.3134]}]};
 env.fetch=async()=>({ok:true,json:async()=>mockData});
 vm.runInContext(app.slice(app.indexOf('let directoryPromise='),app.indexOf('function rankRestaurants('))+'\nglobalThis.directoryQA=directory;',env);
-let verified=await env.directoryQA();assert.ok(verified.restaurants.some(r=>r.name==='El Toro'&&r.website==='https://www.eltoro-polch.de/'&&r.approxCity));assert.equal(verified.restaurants.filter(r=>r.name.includes('Dalmacija')).length,1);assert.equal(verified.restaurants.find(r=>r.name.includes('Dalmacija')).coords[0],50.29849);console.log('PASS: curated restaurants integrated without overwriting existing coordinates');
+let verified=await env.directoryQA();assert.ok(verified.restaurants.some(r=>r.name==='El Toro'&&r.website==='https://www.eltoro-polch.de/'&&r.approxCity));assert.equal(verified.restaurants.filter(r=>r.name.includes('Dalmacija')).length,1);assert.equal(verified.restaurants.find(r=>r.name.includes('Dalmacija')).coords[0],50.29849);console.log('PASS: curated records supplement dynamic database');

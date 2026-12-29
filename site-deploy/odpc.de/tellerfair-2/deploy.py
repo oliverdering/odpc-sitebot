@@ -7,7 +7,7 @@ import paramiko
 HERE=Path(__file__).parent
 ROOT='/clickandbuilds/Dering/tellerfair'
 URL='https://odpc.de/tellerfair/'
-FILES=('inspect.php','app.js','index.html')
+FILES=('inspect.php','app.js','index.html','datenschutz.html','locations-de.json.gz')
 def get(path):
     try:
         with urlopen(Request(URL+path,headers={'User-Agent':'TellerFair-release-QA','Cache-Control':'no-cache'}),timeout=35) as r:return r.read()
@@ -16,12 +16,15 @@ def get(path):
 def api(url):
     return json.loads(get('inspect.php?'+urllib.parse.urlencode({'kind':'menu','url':url})))
 def qa():
-    assert b'app.js?v=20261229-10' in get('?qa='+str(time.time_ns()))
-    assert b'function startMenuSearch' in get('app.js?v=20261229-10')
-    assert b'function guestAssessment' in get('app.js?v=20261229-10')
-    assert b'const quickMenus=' in get('app.js?v=20261229-10')
-    assert hashlib.sha256(get('app.js?v=20261229-10')).digest()==hashlib.sha256((HERE/'app.js').read_bytes()).digest()
-    directory=json.loads(get('restaurants.json?v=20261229-10'))
+    assert b'app.js?v=20261229-11' in get('?qa='+str(time.time_ns()))
+    assert b'function startMenuSearch' in get('app.js?v=20261229-11')
+    assert b'function guestAssessment' in get('app.js?v=20261229-11')
+    assert b'const quickMenus=' in get('app.js?v=20261229-11')
+    assert b'function quickOpenMap' in get('app.js?v=20261229-11')
+    assert b'OpenStreetMap' in get('datenschutz.html')
+    assert hashlib.sha256(get('locations-de.json.gz?v=20261229-11')).digest()==hashlib.sha256((HERE/'locations-de.json.gz').read_bytes()).digest()
+    assert hashlib.sha256(get('app.js?v=20261229-11')).digest()==hashlib.sha256((HERE/'app.js').read_bytes()).digest()
+    directory=json.loads(get('restaurants.json?v=20261229-11'))
     assert len(directory['restaurants'])>1000 and sum(bool(r['website']) for r in directory['restaurants'])>100
     assert any('Tante Lenchen' in r['name'] and 'tante-lenchen.odpc.de' in r['website'] for r in directory['restaurants'])
     assert len(directory['places'])>100 and sum(bool(r.get('coords')) for r in directory['restaurants'])>1000
@@ -60,7 +63,7 @@ def main():
             for name in FILES:
                 try: st=sftp.lstat(ROOT+'/'+name)
                 except FileNotFoundError:
-                    if name!='restaurants.json':raise
+                    if name not in ('restaurants.json','locations-de.json.gz'):raise
                     old[name]=None;continue
                 if not stat.S_ISREG(st.st_mode):raise RuntimeError('Unexpected live file type')
                 with sftp.open(ROOT+'/'+name,'rb') as f:old[name]=f.read()
