@@ -81,6 +81,16 @@ try {
     http_response_code(503);echo json_encode(['status'=>'unavailable']);
 }
 """
+FAILURE_RECEIPT=Path("adminmonkey/knowledge/database_import_failure.json")
+def write_failure_receipt(error, path=None):
+    """Record an unconfirmed request without persisting credentials, URLs or stale totals."""
+    report={"status":"failed", "http_status":error.code,
+        "database_state":"unknown_after_interrupted_request",
+        "snapshot_published":False, "official_microsoft_certification":False}
+    target=FAILURE_RECEIPT if path is None else Path(path)
+    target.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    return report
+
 def main():
     needed=['ODPC_SFTP_PASSWORD','AMK_DB_HOST','AMK_DB_NAME','AMK_DB_USER','AMK_DB_PASSWORD']
     missing=[k for k in needed if not os.environ.get(k)]
@@ -152,6 +162,10 @@ def main():
             'official_microsoft_certification':False}
         Path('adminmonkey/knowledge/database_progress.json').write_text(json.dumps(report,indent=2)+'\n')
         print('PASS: AdminMonkey knowledge imported:',json.dumps(report))
+    except HTTPError as exc:
+        write_failure_receipt(exc)
+        print('FAIL: import not confirmed; database state unknown; HTTP',exc.code)
+        raise
     finally:
         if sf:
             try:
