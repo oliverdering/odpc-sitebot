@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-30",
+  "source_sha": "5c1121821ec54b09b8a109e80d9f3c94f887c10f",
+  "qa_sha": "6712175e9b72f67ccbbabc32911704919f71a1e2",
+  "run": 52708483008,
+  "artifact": 18223543535,
+  "artifact_sha256": "cea247ef850ac79caedbcc3c44bb97878351ec2498ad0e1918e1f88e81949b99",
+  "live_version": "0.14.14",
+  "product_changes": 0,
+  "full_suite": {
+    "passed": 71,
+    "failed": 1
+  },
+  "task_scenarios": {
+    "individual_passed": 18,
+    "aggregate_passed": 2
+  },
+  "header_modal_passed": 2,
+  "endpoints_passed": 38,
+  "dialog_runtime_tests_passed": 76,
+  "release_guard_tests_passed": 19,
+  "new_coverage": "Mobile modal scrolling and 500px viewport through real Header entry; all prior assertions retained.",
+  "remaining_failure": "Mobile floating Connector intercepted by utility dock language selector; independently reported red.",
+  "no_sftp_upload": true,
+  "layout_css_logos_unchanged": true
+}
