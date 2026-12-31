@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-31",
+  "source_sha": "b751be733c6cfb0af296ed02064b9334fb15a30a",
+  "qa_sha": "de9b34a8b5a68f4323357996bf7c8a8cf2749952",
+  "run": 52927363042,
+  "artifact": 18314342025,
+  "artifact_sha256": "ccfa6c54e2098b0855adc339e600f6070dffa79b97671a7be70e923a8cb9a3eb",
+  "live_version": "0.14.14",
+  "product_changes_activated": 0,
+  "full_suite": {
+    "passed": 71,
+    "failed": 1
+  },
+  "task_scenarios": {
+    "individual_passed": 18,
+    "aggregate_passed": 2
+  },
+  "header_modal_passed": 2,
+  "endpoints_passed": 38,
+  "dialog_runtime_tests_passed": 76,
+  "release_guard_tests_passed": 19,
+  "remaining_standard_failure": "Mobile floating Connector intercepted by utility dock language selector.",
+  "additional_finding_outside_standard_suite": "Real browser: AdminMonkey card present, Academy section absent; matching live source reproduces parser-time lifecycle gap.",
+  "draft_not_activated": true,
+  "no_sftp_upload": true,
+  "layout_css_logos_unchanged": true
+}
