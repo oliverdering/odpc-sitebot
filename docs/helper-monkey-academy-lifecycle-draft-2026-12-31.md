@@ -1,0 +1,13 @@
+# Academy-Lebenszyklus: getesteter Entwurf, 31.12.2026
+
+Neu live beobachtet auf ai.odpc.de/start/: eine AdminMonkey-Premiumkarte, aber keine Academy-Sektion im gerenderten DOM. Der unveränderte Academy-Scripttext ist in der HTTP-Antwort vorhanden und entspricht dem Repository-Stand. Es handelt sich nicht um einen fehlenden Importnachweis; die Anzeige wird gar nicht eingefügt.
+
+Ursache im reproduzierten Quellstand: Der Premiumkarten-Handler registriert während des Parsens seine Einfügung für DOMContentLoaded. Der danach sofort ausgeführte Academy-Handler findet die Karte noch nicht und kehrt zurück. Der Entwurf registriert seine Einfügung ebenfalls für DOMContentLoaded, in der bestehenden Reihenfolge nach dem Premiumhandler. Bei schon geladenem Dokument wird sofort eingefügt. Die vorhandene Duplikatprüfung bleibt erhalten. Keine Stylesheets, Texte, Logos, Datenquellen oder Kompetenzwerte geändert.
+
+Fünf Offline-Lebenszyklusprüfungen mit ausdrücklich synthetischem DOM und fetch: spätere Karte während Parserphase, sofortiges Einfügen nach Laden, wiederholte Ereignisse ohne Doppelpanel/-request, fehlende Karte und ehrliche Meldung bei Datenabruffehler. Unveränderter Originalscript: drei bestanden, zwei fehlgeschlagen. Entwurf: fünf bestanden. Die echten aus der PHP-Datei extrahierten Scripts werden ausgeführt. Kein echter Browser-, Account-, Modell- oder Zertifizierungstest des Entwurfs.
+
+Veröffentlichung bleibt aus: Die Wiederherstellung würde auf der öffentlichen Seite eine bislang unsichtbare zusätzliche Sektion samt Lernzahlen einblenden. Der Auftrag hält Layout und Markenbild fest und verlangt private Meldung der Lern-/Kompetenzdaten. Diese Sichtbarkeitsentscheidung wird nicht durch einen automatischen Full-Module-Deploy vorweggenommen. Außerdem löst der bestehende Global-UI-Workflow bei Push dieses Produktdateipfads auch auf Branches aus; der Entwurfscommit ist ausdrücklich mit skip ci markiert. Kein Merge, kein Workflowstart und kein SFTP-Upload. Der Code bleibt überprüfbar und reversibel gesichert.
+
+Nächste Aufgabe: festlegen, ob die bisher fehlende öffentliche Academy-Anzeige innerhalb der bestehenden Layout-/Datengrenzen wiederhergestellt werden soll. Erst danach kontrollierten Ein-Datei-Release mit vorherigem Serverabgleich, Dateisicherung/Rollback und tatsächlicher Desktop-/Mobilprüfung dieser Sektion durchführen. Der Entwurf beansprucht keine Live-Reparatur.
+
+Grenze: PHP ist lokal nicht installiert; php -l konnte hier nicht ausgeführt werden. Die Änderung liegt ausschließlich im eingebetteten JavaScript. Dessen tatsächlicher Scripttext wird in den Offline-Tests geparst und ausgeführt; eine PHP-/Live-Abnahme des Entwurfs wird nicht behauptet.

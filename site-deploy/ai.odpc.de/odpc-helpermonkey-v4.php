@@ -233,6 +233,7 @@ add_action('wp_footer', function () {
  <script id="amk-academy-dashboard">
  (function(){
   'use strict';
+  function insert(){
   var card=document.querySelector('[data-product="adminmonkey"]');
   if(!card||document.getElementById('amk-academy'))return;
   var section=document.createElement('section');
@@ -260,6 +261,8 @@ add_action('wp_footer', function () {
    document.getElementById('amk-reviewed').textContent=String(sources.filter(function(s){return s.review_status==='approved'}).length);
    document.getElementById('amk-updated').textContent='Wissensindex aus GitHub geladen · Prüfungsfortschritt derzeit nicht bewertet.';
   }).catch(function(){document.getElementById('amk-updated').textContent='Wissensindex momentan nicht erreichbar; keine Fortschrittswerte erfunden.'});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',insert);else insert();
  })();
  </script>
  <?php

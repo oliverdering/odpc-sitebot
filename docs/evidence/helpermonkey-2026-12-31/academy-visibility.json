@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-31",
+  "url": "https://ai.odpc.de/start/",
+  "observation": "Real rendered DOM in cloud browser",
+  "academy_sections": 0,
+  "adminmonkey_cards": 1,
+  "live_academy_script_matches_repository_baseline": true,
+  "draft_not_activated": true,
+  "synthetic_lifecycle_baseline": {
+    "passed": 3,
+    "failed": 2
+  },
+  "synthetic_lifecycle_draft": {
+    "passed": 5,
+    "failed": 0
+  },
+  "limits": "Fixture DOM/fetch only; no patched live page, physical audio, account, model or certification test."
+}
