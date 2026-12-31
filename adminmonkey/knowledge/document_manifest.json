@@ -45468,6 +45468,364 @@
       "mapped_tracks": [
         "AZ-104"
       ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/container-instances/using-azure-container-registry-mi",
+      "sha256": "3dc68eb2c54aeb881afbd52ea4e98692f9f519b5891301d9bdd919a925dc08b3",
+      "captured_at": "2026-12-31T14:49:15.337915+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-application-gateway",
+      "sha256": "22d5d49aae2204a386742017057750b70a87d7e18351488d04cc434e31b1d165",
+      "captured_at": "2026-12-31T14:49:15.549365+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-troubleshooting",
+      "sha256": "a2794db3569f6db79f588b563c8d38994465f9bcc08bef0991fb78c83e09095e",
+      "captured_at": "2026-12-31T14:49:15.817867+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-quickstart",
+      "sha256": "4156f1953e1eed79384339c8db19a9a30da8fcae3f4da201d61669a2183e7ecd",
+      "captured_at": "2026-12-31T14:49:15.991436+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/openshift/concepts-classic-hosted-control-planes-comparison",
+      "sha256": "ef47b4c07fc9fbf1e7b2e6c7da1d807eafe0b167c82c4ec602a5049cfffe763c",
+      "captured_at": "2026-12-31T14:49:16.167627+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/openshift/create-cluster",
+      "sha256": "909cc9180ce865cfbac7fdfca3e377b9b86b3fe3b26453641f1a44344fc5c342",
+      "captured_at": "2026-12-31T14:49:16.467156+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/openshift/quickstart-create-default-hosted-cluster",
+      "sha256": "d757a4d887b0d8d44454bf69dd548f1600bb280ff69ffb4320eb3fb3fc8120b8",
+      "captured_at": "2026-12-31T14:49:16.663428+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-apis-tools",
+      "sha256": "669758e95620c03eb09a10c6ab956d5940b1f9be9426a082f88e626f83675fa8",
+      "captured_at": "2026-12-31T14:49:16.915771+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/topics/high-performance-computing/",
+      "sha256": "ef4427edb7fa08c18c8ae16708ad3c18b81f05068d66be25c7eaa043b522e7d9",
+      "captured_at": "2026-12-31T14:49:17.552496+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cyclecloud/overview-ccws",
+      "sha256": "72177c78719f5ba8df4c2f12a8d113d979fd6c668df62c77c8eef80b2acfbe61",
+      "captured_at": "2026-12-31T14:49:18.737918+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-capacity-planning",
+      "sha256": "1842739f1a5d626d91ccf09485774d0e99d15ea4dcb5139cea133f1dceb65d2a",
+      "captured_at": "2026-12-31T14:49:19.278282+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/cyclecloud/concepts/plan-and-size-hpc-clusters",
+      "sha256": "b14963a808bd5a238bfe3d6015c1e05922143c1e5cc64e4bf2442f3f13f25d9e",
+      "captured_at": "2026-12-31T14:49:19.924037+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-mpi",
+      "sha256": "b2e9c94d14947351eece1636b6ccf2a3bf570524e3e613725cbc2eae9ccc58b5",
+      "captured_at": "2026-12-31T14:49:20.152888+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/message-passing-interface/microsoft-mpi",
+      "sha256": "95064124c8c065b0118591eb2db1fbb49df2cb9bda5358202f31e5f465e5b651",
+      "captured_at": "2026-12-31T14:49:20.461273+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": []
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes-hpc",
+      "sha256": "947ef140afb44410610e29e1edc03263af8d03e616f45768ea30e423d54c25bb",
+      "captured_at": "2026-12-31T14:49:20.925171+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes-gpu",
+      "sha256": "947ef140afb44410610e29e1edc03263af8d03e616f45768ea30e423d54c25bb",
+      "captured_at": "2026-12-31T14:49:21.181432+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-rendering-service",
+      "sha256": "33b290083364cf46be18d24b0a7243788981bd73c79e5ef56c83221123042689",
+      "captured_at": "2026-12-31T14:49:21.432791+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/data-factory/transform-data-using-dotnet-custom-activity",
+      "sha256": "504132f5d5c11f9ffd7f40c0dd002456a0b37f373d80fe6f6334b99fc81c0f1a",
+      "captured_at": "2026-12-31T14:49:21.987141+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/jobs-and-tasks",
+      "sha256": "b65c79cf1054f250eb181b1c01b672b55ffd06bb2ecd197a0ebc6f664fe4bf2c",
+      "captured_at": "2026-12-31T14:49:22.246223+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-spot-vms",
+      "sha256": "dab77a0b11eb7e47c98d83cae413264f0b9b378ffb15c70e99882f062f80646f",
+      "captured_at": "2026-12-31T14:49:22.438696+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-automatic-scaling",
+      "sha256": "e74d54f8363eb6c16c6559dcf5e04b719e599792e3d210809e2d5ae3f7eb8e71",
+      "captured_at": "2026-12-31T14:49:22.734157+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-efficient-list-queries",
+      "sha256": "7245f9275114f517a394c7b5695562994d3122c7e53b369c77495f5ae809870a",
+      "captured_at": "2026-12-31T14:49:22.944732+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-parallel-node-tasks",
+      "sha256": "c8609017958800fb4caaecb90d3753079d461e1fe698453aff7bc9ab9be1d610",
+      "captured_at": "2026-12-31T14:49:23.142717+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-job-prep-release",
+      "sha256": "fc4f0eaabfaa9c2c752018c4b358a01b81a2763edfd1fdfcda79a11ff5c3cfcc",
+      "captured_at": "2026-12-31T14:49:23.349895+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-service-workflow-features",
+      "sha256": "43225eafe0aec87a3523353ac987fb288daea5273a7000270a31e731acb71c03",
+      "captured_at": "2026-12-31T14:49:23.917500+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/quick-create-cli",
+      "sha256": "0d1bd73d1881e96b02a51b5fc512f557c375d475d2abdfd6b3a3be17449db673",
+      "captured_at": "2026-12-31T14:49:24.159383+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/quick-create-portal",
+      "sha256": "b9267f6f90c472cbbb64e130c2b08ea54eaa9f65674eba002d92473d2091b9c1",
+      "captured_at": "2026-12-31T14:49:24.409273+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/quick-run-dotnet",
+      "sha256": "91e66a83ef424c1e8728c04379c86a049f4399ddcee13230de84808e1b70fc62",
+      "captured_at": "2026-12-31T14:49:24.677160+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/quick-run-python",
+      "sha256": "27b39e5eaa378e5c95676b480160cc231a8a0c25f1300189480fb62498f0b863",
+      "captured_at": "2026-12-31T14:49:24.923350+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/quick-create-template",
+      "sha256": "26f271f6ecc73e8648f84636d39ec9d6871ce73ed4d83afc8e9dcbaf92a78eeb",
+      "captured_at": "2026-12-31T14:49:25.251179+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/tutorial-parallel-python",
+      "sha256": "66bdd87eaffe7da97dbac76922579f9420f11e14b3df541fac4de2eb57dd2b16",
+      "captured_at": "2026-12-31T14:49:25.426530+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/tutorial-parallel-dotnet",
+      "sha256": "497a51f0f045200357b08f8cfafda0b5a7f9a9383723abe0bd2a5f921be3a8a3",
+      "captured_at": "2026-12-31T14:49:25.748339+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/tutorial-batch-functions",
+      "sha256": "ab19a02db2cca8b9f5ad1e43a68d6a3c9ec0b2df059105268482d692f9e66090",
+      "captured_at": "2026-12-31T14:49:25.941661+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/batch/tutorial-run-python-batch-azure-data-factory",
+      "sha256": "d3a15b43f905e93e2514acedbe24b20ceb2e1d9fa71fe8b7d2d097ad190c01c0",
+      "captured_at": "2026-12-31T14:49:26.136380+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-vmware/native-introduction",
+      "sha256": "2a36f4d38b332eeb5676227740b424024cd51f38dea7aafe45e5c0a825089c95",
+      "captured_at": "2026-12-31T14:49:26.692722+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-vmware/request-host-quota-azure-vmware-solution",
+      "sha256": "9f9e0891ce5a96a6915547beadbef9b7e2ff5724d5a4f2e43f9f0ce9de87dd71",
+      "captured_at": "2026-12-31T14:49:26.920355+00:00",
+      "depth": 3,
+      "review_status": "manufacturer_verified",
+      "mapped_tracks": [
+        "AZ-104"
+      ]
     }
   ],
   "seen": [
@@ -45698,6 +46056,7 @@
     "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/presence-microsoft-365-power-platform",
     "https://learn.microsoft.com/en-us/azure/architecture/solutions/microsoft-365-scenarios",
     "https://learn.microsoft.com/en-us/azure/architecture/topics/high-performance-computing",
+    "https://learn.microsoft.com/en-us/azure/architecture/topics/high-performance-computing/",
     "https://learn.microsoft.com/en-us/azure/architecture/virtual-desktop/virtual-desktop-get-started",
     "https://learn.microsoft.com/en-us/azure/architecture/virtual-machines/baseline-landing-zone",
     "https://learn.microsoft.com/en-us/azure/automation/automation-runbook-execution",
@@ -45814,6 +46173,8 @@
     "https://learn.microsoft.com/en-us/azure/azure-vmware/configure-site-to-site-vpn-gateway",
     "https://learn.microsoft.com/en-us/azure/azure-vmware/enable-managed-snat-for-workloads",
     "https://learn.microsoft.com/en-us/azure/azure-vmware/introduction",
+    "https://learn.microsoft.com/en-us/azure/azure-vmware/native-introduction",
+    "https://learn.microsoft.com/en-us/azure/azure-vmware/request-host-quota-azure-vmware-solution",
     "https://learn.microsoft.com/en-us/azure/azure-vmware/tutorial-scale-private-cloud",
     "https://learn.microsoft.com/en-us/azure/backup/",
     "https://learn.microsoft.com/en-us/azure/backup/azure-data-lake-storage-backup-overview",
@@ -45826,9 +46187,29 @@
     "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview",
     "https://learn.microsoft.com/en-us/azure/bastion/bastion-sku-comparison",
     "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings",
+    "https://learn.microsoft.com/en-us/azure/batch/batch-apis-tools",
+    "https://learn.microsoft.com/en-us/azure/batch/batch-automatic-scaling",
+    "https://learn.microsoft.com/en-us/azure/batch/batch-capacity-planning",
+    "https://learn.microsoft.com/en-us/azure/batch/batch-efficient-list-queries",
+    "https://learn.microsoft.com/en-us/azure/batch/batch-job-prep-release",
+    "https://learn.microsoft.com/en-us/azure/batch/batch-mpi",
+    "https://learn.microsoft.com/en-us/azure/batch/batch-parallel-node-tasks",
     "https://learn.microsoft.com/en-us/azure/batch/batch-pool-compute-intensive-sizes",
+    "https://learn.microsoft.com/en-us/azure/batch/batch-rendering-service",
+    "https://learn.microsoft.com/en-us/azure/batch/batch-service-workflow-features",
+    "https://learn.microsoft.com/en-us/azure/batch/batch-spot-vms",
     "https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview",
+    "https://learn.microsoft.com/en-us/azure/batch/jobs-and-tasks",
     "https://learn.microsoft.com/en-us/azure/batch/nodes-and-pools",
+    "https://learn.microsoft.com/en-us/azure/batch/quick-create-cli",
+    "https://learn.microsoft.com/en-us/azure/batch/quick-create-portal",
+    "https://learn.microsoft.com/en-us/azure/batch/quick-create-template",
+    "https://learn.microsoft.com/en-us/azure/batch/quick-run-dotnet",
+    "https://learn.microsoft.com/en-us/azure/batch/quick-run-python",
+    "https://learn.microsoft.com/en-us/azure/batch/tutorial-batch-functions",
+    "https://learn.microsoft.com/en-us/azure/batch/tutorial-parallel-dotnet",
+    "https://learn.microsoft.com/en-us/azure/batch/tutorial-parallel-python",
+    "https://learn.microsoft.com/en-us/azure/batch/tutorial-run-python-batch-azure-data-factory",
     "https://learn.microsoft.com/en-us/azure/bot-service/",
     "https://learn.microsoft.com/en-us/azure/bot-service/bot-builder-webchat-customization",
     "https://learn.microsoft.com/en-us/azure/bot-service/rest-api/bot-framework-rest-direct-line-3-0-authentication",
@@ -45880,6 +46261,7 @@
     "https://learn.microsoft.com/en-us/azure/container-apps/vnet-custom",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instance-ngroups/container-instances-about-ngroups",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-ai-sandboxes",
+    "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-application-gateway",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-confidential-overview",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-container-groups",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-enclaves",
@@ -45888,8 +46270,10 @@
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-managed-identity",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-nat-gateway",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview",
+    "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-quickstart",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-spot-containers-overview",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-standby-pool-overview",
+    "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-troubleshooting",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-virtual-network-concepts",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-virtual-nodes",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-vnet",
@@ -45898,6 +46282,7 @@
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-volume-gitrepo",
     "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-volume-secret",
     "https://learn.microsoft.com/en-us/azure/container-instances/monitor-azure-container-instances",
+    "https://learn.microsoft.com/en-us/azure/container-instances/using-azure-container-registry-mi",
     "https://learn.microsoft.com/en-us/azure/container-registry/",
     "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-vnet",
     "https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-configure-vnet-service-endpoint",
@@ -45912,7 +46297,10 @@
     "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/view-all-accounts",
     "https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/save-compute-costs-reservations",
     "https://learn.microsoft.com/en-us/azure/cost-management-billing/understand/analyze-unexpected-charges",
+    "https://learn.microsoft.com/en-us/azure/cyclecloud/concepts/plan-and-size-hpc-clusters",
     "https://learn.microsoft.com/en-us/azure/cyclecloud/overview",
+    "https://learn.microsoft.com/en-us/azure/cyclecloud/overview-ccws",
+    "https://learn.microsoft.com/en-us/azure/data-factory/transform-data-using-dotnet-custom-activity",
     "https://learn.microsoft.com/en-us/azure/data-lake-store/data-lake-store-disaster-recovery-guidance",
     "https://learn.microsoft.com/en-us/azure/data-lake-store/data-lake-store-network-security",
     "https://learn.microsoft.com/en-us/azure/databricks/scenarios/what-is-azure-databricks",
@@ -46110,10 +46498,13 @@
     "https://learn.microsoft.com/en-us/azure/notification-hubs",
     "https://learn.microsoft.com/en-us/azure/notification-hubs/",
     "https://learn.microsoft.com/en-us/azure/nutanix/about-nc2-on-azure",
+    "https://learn.microsoft.com/en-us/azure/openshift/concepts-classic-hosted-control-planes-comparison",
     "https://learn.microsoft.com/en-us/azure/openshift/concepts-networking",
+    "https://learn.microsoft.com/en-us/azure/openshift/create-cluster",
     "https://learn.microsoft.com/en-us/azure/openshift/howto-gpu-workloads",
     "https://learn.microsoft.com/en-us/azure/openshift/intro-openshift",
     "https://learn.microsoft.com/en-us/azure/openshift/openshift-faq",
+    "https://learn.microsoft.com/en-us/azure/openshift/quickstart-create-default-hosted-cluster",
     "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-networking",
     "https://learn.microsoft.com/en-us/azure/private-link",
     "https://learn.microsoft.com/en-us/azure/private-link/availability",
@@ -46346,6 +46737,8 @@
     "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes-compute",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes-general",
+    "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes-gpu",
+    "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes-hpc",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes-memory",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes-previous-gen",
     "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/cobalt-overview",
@@ -48424,6 +48817,7 @@
     "https://learn.microsoft.com/en-us/mem/configmgr/core/understand/introduction",
     "https://learn.microsoft.com/en-us/mem/intune/configuration/administrative-templates-configure-edge",
     "https://learn.microsoft.com/en-us/mem/intune/developer/reports-ref-devices",
+    "https://learn.microsoft.com/en-us/message-passing-interface/microsoft-mpi",
     "https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/calendaring/open-shared-calendar",
     "https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility",
     "https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/api/ai-services/interaction-export/resources/aiinteraction",
@@ -50557,150 +50951,6 @@
     "https://learn.microsoft.com/en-us/windows/win32/wer/windows-error-reporting"
   ],
   "queue": [
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/container-instances/using-azure-container-registry-mi",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-application-gateway",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-troubleshooting",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-quickstart",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/openshift/concepts-classic-hosted-control-planes-comparison",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/openshift/create-cluster",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/openshift/quickstart-create-default-hosted-cluster",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-apis-tools",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/architecture/topics/high-performance-computing/",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/cyclecloud/overview-ccws",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-capacity-planning",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/cyclecloud/concepts/plan-and-size-hpc-clusters",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-mpi",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/message-passing-interface/microsoft-mpi",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes-hpc",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes-gpu",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-rendering-service",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/data-factory/transform-data-using-dotnet-custom-activity",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/jobs-and-tasks",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-spot-vms",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-automatic-scaling",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-efficient-list-queries",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-parallel-node-tasks",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-job-prep-release",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/batch-service-workflow-features",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/quick-create-cli",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/quick-create-portal",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/quick-run-dotnet",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/quick-run-python",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/quick-create-template",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/tutorial-parallel-python",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/tutorial-parallel-dotnet",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/tutorial-batch-functions",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/batch/tutorial-run-python-batch-azure-data-factory",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-vmware/native-introduction",
-      "depth": 3
-    },
-    {
-      "url": "https://learn.microsoft.com/en-us/azure/azure-vmware/request-host-quota-azure-vmware-solution",
-      "depth": 3
-    },
     {
       "url": "https://learn.microsoft.com/en-us/azure/azure-vmware/architecture-storage",
       "depth": 3
@@ -60132,10 +60382,10 @@
   ],
   "last_batch": {
     "attempted": 36,
-    "documents_total": 5084,
+    "documents_total": 5120,
     "new_documents": 36,
     "quarantined": 0,
-    "queued": 2393,
+    "queued": 2357,
     "failures": []
   }
 }
