@@ -36,6 +36,11 @@ for(const [name,viewport]of [['desktop',{width:1440,height:1000}],['mobile',{wid
  const start=Date.now();const res=await page.goto('https://ai.odpc.de/?hm_qa='+Date.now(),{waitUntil:'networkidle'});assert.equal(res.status(),200);assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('#odpc-voice').getAttribute('data-version'),'0.14.14','post-release live dialog version');
  assert.equal(await page.locator('.hm-header img').evaluate(e=>e.complete&&e.naturalWidth>0),true);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+ // Keep the unresolved Academy visibility decision separate from pass/fail and never collect learner totals here.
+ const academyVisibility=await page.evaluate(()=>({adminCards:document.querySelectorAll('[data-product="adminmonkey"]').length,academySections:document.querySelectorAll('#amk-academy').length,academyScriptPresent:!!document.getElementById('amk-academy-dashboard')}));
+ report.observations=report.observations||[];
+ report.observations.push({name:'AdminMonkey Academy public visibility',device:name,...academyVisibility,status:academyVisibility.academySections?'visible':'open',scope:'DOM visibility only; learner totals and competence are not assessed'});
+ console.log('ACADEMY_VISIBILITY',JSON.stringify({device:name,...academyVisibility}));
  await page.screenshot({path:out+'/'+name+'-home.png',fullPage:true});pass(name+' homepage layout',{viewport,dialogVersion:await page.locator('#odpc-voice').getAttribute('data-version'),loadToNetworkIdleMs:Date.now()-start});
  const faq=page.locator('#fragen');assert.equal(await faq.getAttribute('data-faq-version'),'2026-10-30');
  assert.equal(await faq.locator('h3').count(),7);const faqItems=faq.locator('details');assert((await faqItems.count())>=40);
