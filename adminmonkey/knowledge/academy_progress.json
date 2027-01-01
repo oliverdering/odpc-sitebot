@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T14:49:38.567827+00:00",
+  "generated_at": "2027-01-01T15:16:14.423095+00:00",
   "product": "AdminMonkey Academy",
   "certification_expansion": {
     "candidate_exam_codes": 42,
@@ -45,25 +45,25 @@
   "certification_issuer": "ODPC",
   "official_microsoft_certification": false,
   "knowledge": {
-    "documents_collected": 5120,
-    "manufacturer_verified": 5120,
+    "documents_collected": 5156,
+    "manufacturer_verified": 5156,
     "review": {
       "unreviewed": 0,
-      "approved": 5120,
+      "approved": 5156,
       "rejected": 0
     },
     "last_batch": {
       "attempted": 36,
-      "documents_total": 5120,
+      "documents_total": 5156,
       "new_documents": 36,
       "quarantined": 0,
-      "queued": 2357,
+      "queued": 2321,
       "failures": []
     }
   },
   "retrieval_staging": {
-    "chunked_documents": 5120,
-    "chunks_prepared": 26024,
+    "chunked_documents": 5156,
+    "chunks_prepared": 26314,
     "retrieval_quality_verified": false,
     "agent_answers_verified": 0,
     "note": "Ephemeral, provenance-checked chunk preparation; no searchable production index yet."
@@ -87,7 +87,7 @@
     },
     {
       "track": "AZ-104",
-      "manufacturer_verified_sources": 1161,
+      "manufacturer_verified_sources": 1193,
       "knowledge_coverage": "source_count_only_not_learning_objective_coverage",
       "practice_scenarios_available": 4,
       "agent_answers_evaluated": 0,
