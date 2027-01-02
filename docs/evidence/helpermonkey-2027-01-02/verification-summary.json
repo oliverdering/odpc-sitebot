@@ -1,0 +1,27 @@
+{
+  "date": "2027-01-02",
+  "source_sha": "ed8ee6781010c378a25695a16080f30cc3b8d1e7",
+  "qa_sha": "ef34ba871955ec0c634151f90da3d3519286b184",
+  "qa_blob_sha": "3efc30021c2cdb3359cf4150ad2c796cd6d623d5",
+  "run": 53110842475,
+  "run_attempt": 2,
+  "artifact": 18454596761,
+  "artifact_sha256": "4f9e35ef42a5544293631abdff50d27359549a832a77a3cb617064dbc4d3a413",
+  "full_suite": {
+    "passed": 71,
+    "failed": 1
+  },
+  "individual_scenarios_passed": 18,
+  "aggregate_scenarios_passed": 2,
+  "header_modal_passed": 2,
+  "endpoint_checks_passed": 38,
+  "dialog_runtime_tests_passed": 76,
+  "release_guard_tests_passed": 19,
+  "public_version": "0.14.14",
+  "product_changes_activated": 0,
+  "academy_observations_separate_from_pass_fail": true,
+  "layout_css_logos_unchanged": true,
+  "no_new_learning_cycle": true,
+  "no_sftp_upload": true,
+  "drafts_not_activated": true
+}
